@@ -75,9 +75,28 @@ public class BattleSystem : MonoBehaviour
         }
     }
 
+    IEnumerator PlayerHeal()
+    {
+        playerUnit.currentHP += 10;
+
+        if (playerUnit.currentHP > playerUnit.maxHP)
+        {
+            playerUnit.currentHP = playerUnit.maxHP;
+        }
+
+        playerHUD.SetHP(playerUnit.currentHP);
+        
+        dialogueText.text = "Te bebes un monster, YUMMY!";
+
+        yield return new WaitForSeconds(3f);
+
+        state = BattleState.ENEMYTURN;
+        StartCoroutine(EnemyTurn());
+    }
+
     IEnumerator EnemyTurn()
     {
-        dialogueText.text = enemyUnit.unitName + " esta atacando "; 
+        dialogueText.text = enemyUnit.unitName + " está atacando "; 
 
         yield return new WaitForSeconds(1f);
 
@@ -105,6 +124,14 @@ public class BattleSystem : MonoBehaviour
             return;
 
         StartCoroutine(PlayerAttack());
+    }
+
+    public void OnHealButton()
+    {
+        if (state != BattleState.PLAYERTURN)
+            return;
+
+        StartCoroutine(PlayerHeal());
     }
 
     void EndBattle()
