@@ -26,7 +26,6 @@ public class PlayerController : MonoBehaviour
         animator.SetFloat("Horizontal", x);
         animator.SetFloat("Vertical", y);
         animator.SetFloat("Speed", direccionMov.sqrMagnitude);
-
     }
 
 }
