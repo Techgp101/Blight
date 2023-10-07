@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public enum BattleState { START, PLAYERTURN, ENEMYTURN, WON, LOST }
 
@@ -19,11 +20,27 @@ public class BattleSystem : MonoBehaviour
 
     public BattleHUD playerHUD, enemyHUD;
 
+    [SerializeField] RawImage selectionArrow;
+    int selectionArrowIndex = 0;
+
     void Start()
     {
         state = BattleState.START;
         StartCoroutine(SetUpBattle());
         
+    }
+    void Update()
+    {
+        if(state == BattleState.PLAYERTURN)
+        {
+            selectionArrow.enabled = true;
+            MoveSelectionArrow();
+            PressSpace();
+        }
+        else
+        {
+            selectionArrow.enabled = false;
+        }
     }
 
     IEnumerator SetUpBattle()
@@ -132,6 +149,49 @@ public class BattleSystem : MonoBehaviour
             return;
 
         StartCoroutine(PlayerHeal());
+    }
+
+    void MoveSelectionArrow()
+    {
+        int maxIndexSelArrow = 2;
+
+        Vector3[] selecArrowPos = new Vector3[maxIndexSelArrow];
+        selecArrowPos[0] = new Vector3(530, 45, 0);
+        selecArrowPos[1] = new Vector3(750, 45, 0);
+
+        selectionArrow.rectTransform.position = selecArrowPos[selectionArrowIndex];
+
+        if(Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow))
+        {
+            selectionArrowIndex++;
+            if(selectionArrowIndex > maxIndexSelArrow - 1)
+            {
+                selectionArrowIndex = 0;
+            }
+        }
+        else if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow))
+        {
+            selectionArrowIndex--;
+            if (selectionArrowIndex <  0)
+            {
+                selectionArrowIndex = maxIndexSelArrow - 1;
+            }
+        }
+    }
+
+    void PressSpace()
+    {
+        if(Input.GetKeyDown(KeyCode.Space))
+        {
+            if(selectionArrowIndex == 0)
+            {
+                OnAttackButton();
+            }
+            else if(selectionArrowIndex == 1)
+            {
+                OnHealButton();
+            }
+        }
     }
 
     void EndBattle()
