@@ -20,6 +20,8 @@ public class UnitSO : ScriptableObject
     public int maxDefense;
     public int currentDefense;
 
+    [SerializeField] List<int> actions = new List<int>();
+
     public void PrintName()
     {
         Debug.Log(unitName);
