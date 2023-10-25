@@ -5,25 +5,35 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "New Unit", menuName = "Unit")]
 public class UnitSO : ScriptableObject
 {
-    public string unitName;
-    public int idUnit;
+    [SerializeField] string unitName;
+    [SerializeField] int idUnit;
     //public string description;
 
     //public loQueSea artwork;
 
-    public int maxHealth;
-    public int currentHealth;
+    [SerializeField] int maxHealth;
+    [SerializeField] int currentHealth;
 
-    public int maxAttack;
-    public int currentAttack;
+    [SerializeField] int maxAttack;
+    [SerializeField] int currentAttack;
 
-    public int maxDefense;
-    public int currentDefense;
+    [SerializeField] int maxDefense;
+    [SerializeField] int currentDefense;
 
-    [SerializeField] List<int> actions = new List<int>();
+    [SerializeField] List<AbilitySO> abilitiesList = new List<AbilitySO>();
+
+    public string UnitName { get => unitName; set => unitName = value; }
+    public int CurrentHealth { get => currentHealth; set => currentHealth = value; }
+    public int CurrentAttack { get => currentAttack; set => currentAttack = value; }
+    public List<AbilitySO> AbilitiesList { get => abilitiesList; set => abilitiesList = value; }
 
     public void PrintName()
     {
         Debug.Log(unitName);
+    }
+
+    public void OnAction()
+    {
+        abilitiesList[0].UseThisAbility();
     }
 }

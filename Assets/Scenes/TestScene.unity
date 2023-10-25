@@ -484,7 +484,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f91790c528d64540bb2007b69d39a0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lobo: {fileID: 11400000, guid: 631a86e3800d38b4f9b51a4ad76f35bb, type: 2}
+  lobo: {fileID: 11400000, guid: c6c64da609dc7de4eabd835927266a56, type: 2}
+  name2: 
+  hp: 0
+  attackStat: 0
+  abilitiesList: []
 --- !u!65 &352458344
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -9,15 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 40bf6434f9cd9064db9e8a72e6ca1226, type: 3}
-  m_Name: Wolf
+  m_Script: {fileID: 11500000, guid: c78180a360660ea44a5f523209ec21b3, type: 3}
+  m_Name: Bite
   m_EditorClassIdentifier: 
-  unitName: 
-  idUnit: 0
-  maxHealth: 0
-  currentHealth: 0
-  maxAttack: 0
-  currentAttack: 0
-  maxDefense: 0
-  currentDefense: 0
-  actions: 250900007b000000
+  abilityName: Bite
+  abilityDescription: The user bites with their mouth causing damage to a single
+    target
+  abilityDamage: 20
