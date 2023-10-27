@@ -26,7 +26,7 @@ public class EPicCubo : MonoBehaviour
         attackStat = lobo.CurrentAttack;
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            lobo.OnAction();
+            //lobo.OnAction();
         }
     }
 

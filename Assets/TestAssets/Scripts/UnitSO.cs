@@ -30,10 +30,5 @@ public class UnitSO : ScriptableObject
     public void PrintName()
     {
         Debug.Log(unitName);
-    }
-
-    public void OnAction()
-    {
-        abilitiesList[0].UseThisAbility();
-    }
+    }  
 }

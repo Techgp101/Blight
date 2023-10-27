@@ -15,7 +15,7 @@ MonoBehaviour:
   unitName: Bird
   idUnit: 0
   maxHealth: 0
-  currentHealth: 0
+  currentHealth: 500
   maxAttack: 0
   currentAttack: 0
   maxDefense: 0

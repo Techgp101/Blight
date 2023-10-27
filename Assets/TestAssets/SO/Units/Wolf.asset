@@ -21,5 +21,5 @@ MonoBehaviour:
   maxDefense: 0
   currentDefense: 0
   abilitiesList:
-  - {fileID: 11400000, guid: 2154965636c847e488b576c4c72acdc7, type: 2}
-  - {fileID: 11400000, guid: 2ed7136c66365df4996653a5182b966f, type: 2}
+  - {fileID: 11400000, guid: ab71cf91203377a419f3910bb62bb558, type: 2}
+  - {fileID: 11400000, guid: d2204c71d1ff00840b8560ae6b06f7c7, type: 2}

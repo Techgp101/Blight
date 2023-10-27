@@ -10,17 +10,26 @@ public class Unit : MonoBehaviour
     public float damage;
 
     public float maxHP;
-    public float currentHP;
+    private float currentHP;
+    [SerializeField] List<AbilitySO> abilitiesList = new List<AbilitySO>();
+
+    public float CurrentHP { get => CurrentHP; set => CurrentHP = value; }
+    public List<AbilitySO> AbilitiesList { get => abilitiesList; set => abilitiesList = value; }
 
     public bool TakeDamage(float damage)
     {
-        currentHP -= damage;
+        CurrentHP -= damage;
 
-        if(currentHP <= 0 )
+        if(CurrentHP <= 0 )
         {
             return true;
         }
         else
             return false;
+    }
+
+    public void OnAction()
+    {
+        abilitiesList[0].UseThisAbility();
     }
 }

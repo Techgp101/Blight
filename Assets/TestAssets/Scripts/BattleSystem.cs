@@ -75,7 +75,7 @@ public class BattleSystem : MonoBehaviour
     {
         bool isDead = enemyUnit.TakeDamage(playerUnit.damage);
 
-        enemyHUD.SetHP(enemyUnit.currentHP);
+        enemyHUD.SetHP(enemyUnit.CurrentHP);
         dialogueText.text = "Acertaste el ataque, crazy";
 
         yield return new WaitForSeconds(2f);
@@ -94,14 +94,14 @@ public class BattleSystem : MonoBehaviour
 
     IEnumerator PlayerHeal()
     {
-        playerUnit.currentHP += 10;
+        playerUnit.CurrentHP += 10;
 
-        if (playerUnit.currentHP > playerUnit.maxHP)
+        if (playerUnit.CurrentHP > playerUnit.maxHP)
         {
-            playerUnit.currentHP = playerUnit.maxHP;
+            playerUnit.CurrentHP = playerUnit.maxHP;
         }
 
-        playerHUD.SetHP(playerUnit.currentHP);
+        playerHUD.SetHP(playerUnit.CurrentHP);
         
         dialogueText.text = "Te bebes un monster, YUMMY!";
 
@@ -119,7 +119,7 @@ public class BattleSystem : MonoBehaviour
 
         bool isDead = playerUnit.TakeDamage(enemyUnit.damage);
 
-        playerHUD.SetHP(playerUnit.currentHP);
+        playerHUD.SetHP(playerUnit.CurrentHP);
 
         yield return new WaitForSeconds(1f);
 

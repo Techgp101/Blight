@@ -4,18 +4,19 @@ using Unity.VisualScripting;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New Ability", menuName = "Ability")]
-public class AbilitySO : ScriptableObject
+public abstract class AbilitySO : ScriptableObject
 {
-    [SerializeField] private string abilityName;
-    [SerializeField] private string abilityDescription;
+    [SerializeField] protected string abilityName;
+    [SerializeField] protected string abilityDescription;
 
-    [SerializeField] private int abilityDamage;
-
-    public string AbilityName { get => abilityName;}
-
-    public void UseThisAbility()
+    Transform tr;
+    Transform tr2;
+    void Update()
     {
-      UnitSO parentSO =  CreateInstance<UnitSO>();
-        parentSO.CurrentAttack *= 2;
+
     }
+
+    public string AbilityName { get => abilityName; set => abilityName = value; }
+
+    public abstract void UseThisAbility(params Transform[] targets);
 }
