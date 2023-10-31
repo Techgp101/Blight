@@ -14,10 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unitName: Bird
   idUnit: 0
-  maxHealth: 0
+  maxHealth: 500
   currentHealth: 500
   maxAttack: 0
-  currentAttack: 0
+  currentAttack: 5
   maxDefense: 0
   currentDefense: 0
-  abilitiesList: []
+  abilitiesList:
+  - {fileID: 11400000, guid: ab71cf91203377a419f3910bb62bb558, type: 2}

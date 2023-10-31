@@ -238,6 +238,8 @@ MonoBehaviour:
   damage: 0
   maxHP: 0
   currentHP: 0
+  abilitiesList: []
+  enemyPrueba: {fileID: 1127186257}
 --- !u!1 &599648031
 GameObject:
   m_ObjectHideFlags: 0
@@ -608,6 +610,8 @@ MonoBehaviour:
   damage: 0
   maxHP: 0
   currentHP: 0
+  abilitiesList: []
+  enemyPrueba: {fileID: 2059521369}
 --- !u!1 &2059521365
 GameObject:
   m_ObjectHideFlags: 0
@@ -723,6 +727,8 @@ MonoBehaviour:
   damage: 0
   maxHP: 0
   currentHP: 0
+  abilitiesList: []
+  enemyPrueba: {fileID: 2130684210}
 --- !u!1 &2130684206
 GameObject:
   m_ObjectHideFlags: 0
@@ -838,3 +844,5 @@ MonoBehaviour:
   damage: 0
   maxHP: 0
   currentHP: 0
+  abilitiesList: []
+  enemyPrueba: {fileID: 268211837}

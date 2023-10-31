@@ -11,9 +11,9 @@ public class BattleHUD : MonoBehaviour
 
     public void SetHUD(Unit unit)
     {
-        nameText.text = unit.unitName;
-        levelText.text = "Lvl " + unit.unitLevel;
-        hpSlider.maxValue = unit.maxHP;
+        nameText.text = unit.UnitName;
+        levelText.text = "Lvl " + unit.UnitLevel;
+        hpSlider.maxValue = unit.MaxHP;
         hpSlider.value = unit.CurrentHP;
     }
 

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unitName: Wolf
   idUnit: 0
-  maxHealth: 0
+  maxHealth: 10
   currentHealth: 10
   maxAttack: 0
   currentAttack: 12

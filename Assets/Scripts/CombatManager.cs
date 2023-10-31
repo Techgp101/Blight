@@ -15,7 +15,10 @@ public class CombatManager : MonoBehaviour
 
         for(int i = 0; i < maxEnemyUnits; i++)
         {
-            enemyUnits[i].unitName = enemiesList[i].UnitName;
+            enemyUnits[i].UnitName = enemiesList[i].UnitName;
+            enemyUnits[i].Damage = enemiesList[i].CurrentAttack;
+            enemyUnits[i].MaxHP = enemiesList[i].CurrentHealth;
+            enemyUnits[i].CurrentHP = enemyUnits[i].MaxHP;
 
             enemyUnits[i].AbilitiesList = enemiesList[i].AbilitiesList;            
         }
@@ -25,9 +28,13 @@ public class CombatManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.F))
+        if(Input.GetKeyDown(KeyCode.E))
         {
-            enemyUnits[0].OnAction();
+            //enemyUnits[0].OnAction();
+            for(int i = 0; i < maxEnemyUnits; i++)
+            {
+                enemyUnits[i].OnAction();
+            }
         }
     }
 }

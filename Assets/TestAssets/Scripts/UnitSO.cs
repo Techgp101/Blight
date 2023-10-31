@@ -24,6 +24,7 @@ public class UnitSO : ScriptableObject
 
     public string UnitName { get => unitName; set => unitName = value; }
     public int CurrentHealth { get => currentHealth; set => currentHealth = value; }
+    public int MaxHealth { get => maxHealth; set => maxHealth = value; }
     public int CurrentAttack { get => currentAttack; set => currentAttack = value; }
     public List<AbilitySO> AbilitiesList { get => abilitiesList; set => abilitiesList = value; }
 

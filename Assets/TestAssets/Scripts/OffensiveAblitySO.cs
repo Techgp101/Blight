@@ -11,7 +11,7 @@ public class OffensiveAblitySO : AbilitySO
     {
         for(int i = 0; i < targets.Length; i++)
         {
-            targets[0].GetComponent<Unit>().CurrentHP -= abilityDamage;
+            targets[i].GetComponent<Unit>().CurrentHP -= abilityDamage;
         }
     }
 }

@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unitName: Rock
   idUnit: 0
-  maxHealth: 0
+  maxHealth: 12
   currentHealth: 0
   maxAttack: 0
-  currentAttack: 0
+  currentAttack: 1
   maxDefense: 0
   currentDefense: 0
   abilitiesList: []

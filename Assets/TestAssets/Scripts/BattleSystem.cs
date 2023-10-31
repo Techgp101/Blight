@@ -55,7 +55,7 @@ public class BattleSystem : MonoBehaviour
         
         enemyUnit= enemyGo.GetComponent<Unit>();
 
-        dialogueText.text = "Apareció un '" + enemyUnit.unitName + "' de la nada...";
+        dialogueText.text = "Apareció un '" + enemyUnit.UnitName + "' de la nada...";
 
         playerHUD.SetHUD(playerUnit);
         enemyHUD.SetHUD(enemyUnit);
@@ -73,7 +73,7 @@ public class BattleSystem : MonoBehaviour
 
     IEnumerator PlayerAttack()
     {
-        bool isDead = enemyUnit.TakeDamage(playerUnit.damage);
+        bool isDead = enemyUnit.TakeDamage(playerUnit.Damage);
 
         enemyHUD.SetHP(enemyUnit.CurrentHP);
         dialogueText.text = "Acertaste el ataque, crazy";
@@ -96,9 +96,9 @@ public class BattleSystem : MonoBehaviour
     {
         playerUnit.CurrentHP += 10;
 
-        if (playerUnit.CurrentHP > playerUnit.maxHP)
+        if (playerUnit.CurrentHP > playerUnit.MaxHP)
         {
-            playerUnit.CurrentHP = playerUnit.maxHP;
+            playerUnit.CurrentHP = playerUnit.MaxHP;
         }
 
         playerHUD.SetHP(playerUnit.CurrentHP);
@@ -113,11 +113,11 @@ public class BattleSystem : MonoBehaviour
 
     IEnumerator EnemyTurn()
     {
-        dialogueText.text = enemyUnit.unitName + " está atacando "; 
+        dialogueText.text = enemyUnit.UnitName + " está atacando "; 
 
         yield return new WaitForSeconds(1f);
 
-        bool isDead = playerUnit.TakeDamage(enemyUnit.damage);
+        bool isDead = playerUnit.TakeDamage(enemyUnit.Damage);
 
         playerHUD.SetHP(playerUnit.CurrentHP);
 

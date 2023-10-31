@@ -14,10 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unitName: Fish
   idUnit: 0
-  maxHealth: 0
+  maxHealth: 40
   currentHealth: 0
   maxAttack: 0
-  currentAttack: 0
+  currentAttack: 50
   maxDefense: 0
   currentDefense: 0
-  abilitiesList: []
+  abilitiesList:
+  - {fileID: 11400000, guid: ab71cf91203377a419f3910bb62bb558, type: 2}
