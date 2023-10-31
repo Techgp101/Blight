@@ -11,25 +11,25 @@ public class UnitSO : ScriptableObject
 
     //public loQueSea artwork;
 
-    [SerializeField] int maxHealth;
+    [SerializeField] int baseHealth;
     [SerializeField] int currentHealth;
 
     [SerializeField] int maxAttack;
-    [SerializeField] int currentAttack;
+    [SerializeField] int baseAttack;
 
     [SerializeField] int maxDefense;
     [SerializeField] int currentDefense;
+    [SerializeField] int baseDefense;
+    [SerializeField] int baseSpeed;
 
     [SerializeField] List<AbilitySO> abilitiesList = new List<AbilitySO>();
 
     public string UnitName { get => unitName; set => unitName = value; }
-    public int CurrentHealth { get => currentHealth; set => currentHealth = value; }
-    public int MaxHealth { get => maxHealth; set => maxHealth = value; }
-    public int CurrentAttack { get => currentAttack; set => currentAttack = value; }
+    //public int CurrentHealth { get => currentHealth; set => currentHealth = value; }
+    public int BaseHealth { get => baseHealth; set => baseHealth = value; }
+    public int BaseAttack { get => baseAttack; set => baseAttack = value; }
+    public int BaseDefense { get => baseDefense; set => baseDefense = value; }
+    public int BaseSpeed { get => baseSpeed; set => baseSpeed = value; }
     public List<AbilitySO> AbilitiesList { get => abilitiesList; set => abilitiesList = value; }
 
-    public void PrintName()
-    {
-        Debug.Log(unitName);
-    }  
 }

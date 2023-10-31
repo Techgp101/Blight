@@ -15,15 +15,15 @@ public class EPicCubo : MonoBehaviour
     void Start()
     {
         name2 = lobo.UnitName;
-        hp = lobo.CurrentHealth;
-        attackStat = lobo.CurrentAttack;
+       // hp = lobo.CurrentHealth;
+       // attackStat = lobo.CurrentAttack;
         abilitiesList = lobo.AbilitiesList;
         Debug.Log(lobo.AbilitiesList[1].AbilityName);
     }
 
     private void Update()
     {
-        attackStat = lobo.CurrentAttack;
+        //attackStat = lobo.CurrentAttack;
         if (Input.GetKeyDown(KeyCode.Space))
         {
             //lobo.OnAction();

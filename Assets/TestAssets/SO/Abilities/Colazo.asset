@@ -14,4 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   abilityName: 12ee
   abilityDescription: qwe
+  isOffensive: 1
+  isOnArea: 1
   abilityDamage: 12
