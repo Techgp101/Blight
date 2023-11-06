@@ -11,6 +11,9 @@ public class CombatManager : MonoBehaviour
 
     [SerializeField] List<UnitSO> enemiesList;
 
+    [SerializeField] Transform enemyTr, enemyTr2, enemyTr3, enemyTr4;
+    [SerializeField] Transform playerTr, playerTr2, playerTr3, playerTr4;
+
     public int MaxEnemyUnits { get => maxEnemyUnits; set => maxEnemyUnits = value; }
     public int MaxPlayerUnits { get => maxPlayerUnits; set => maxPlayerUnits = value; }
 
@@ -23,7 +26,10 @@ public class CombatManager : MonoBehaviour
             enemyUnits[i].UnitName = enemiesList[i].UnitName;
             //enemyUnits[i].Damage = enemiesList[i].CurrentAttack;
             //enemyUnits[i].MaxHP = enemiesList[i].CurrentHealth;
-            enemyUnits[i].CurrentHP = enemyUnits[i].MaxHP;
+            enemyUnits[i].CurrentHP = enemiesList[i].BaseHealth;
+            enemyUnits[i].MaxHP = enemiesList[i].BaseHealth;
+            enemyUnits[i].CurrentAttack = enemiesList[i].BaseAttack;
+            enemyUnits[i].InitialAttack = enemiesList[i].BaseAttack;
 
             enemyUnits[i].AbilitiesList = enemiesList[i].AbilitiesList;            
         }
@@ -36,10 +42,11 @@ public class CombatManager : MonoBehaviour
         if(Input.GetKeyDown(KeyCode.E))
         {
             //enemyUnits[0].OnAction();
-            for(int i = 0; i < maxEnemyUnits; i++)
-            {
-                //enemyUnits[i].OnAction(trcompi1, trcompi2, );
-            }
+            //for(int i = 0; i < maxEnemyUnits; i++)
+            //{
+            //    enemyUnits[i].OnAction(enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
+            //}
+            enemyUnits[0].OnAction(enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
         }
     }
 }

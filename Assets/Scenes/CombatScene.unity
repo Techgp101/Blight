@@ -236,10 +236,18 @@ MonoBehaviour:
   unitName: 
   unitLevel: 0
   damage: 0
-  maxHP: 0
+  currentAttack: 0
+  initialAttack: 0
+  currentMagicPower: 0
+  initialMagicPower: 0
   currentHP: 0
+  maxHP: 0
+  currentDefense: 0
+  initialDefense: 0
+  currentSpeed: 0
+  initialSpeed: 0
   abilitiesList: []
-  enemyPrueba: {fileID: 1127186257}
+  combatManager: {fileID: 0}
 --- !u!1 &599648031
 GameObject:
   m_ObjectHideFlags: 0
@@ -489,12 +497,21 @@ MonoBehaviour:
   - {fileID: 2130684211}
   - {fileID: 268211838}
   maxEnemyUnits: 0
+  maxPlayerUnits: 0
   enemiesList:
   - {fileID: 11400000, guid: c6c64da609dc7de4eabd835927266a56, type: 2}
   - {fileID: 11400000, guid: db0b0d131a995e149bac5b0632fe1ccb, type: 2}
   - {fileID: 11400000, guid: 9bb09bcdd3baeeb4587625e0adc10c54, type: 2}
   - {fileID: 11400000, guid: 9d7eb053b56b98b40bfbf7b6321f16c9, type: 2}
   - {fileID: 11400000, guid: 1b6c654a18597344294ce1f08ac0ef75, type: 2}
+  enemyTr: {fileID: 1127186257}
+  enemyTr2: {fileID: 2059521369}
+  enemyTr3: {fileID: 2130684210}
+  enemyTr4: {fileID: 268211837}
+  playerTr: {fileID: 0}
+  playerTr2: {fileID: 0}
+  playerTr3: {fileID: 0}
+  playerTr4: {fileID: 0}
 --- !u!1 &1127186253
 GameObject:
   m_ObjectHideFlags: 0
@@ -608,10 +625,18 @@ MonoBehaviour:
   unitName: 
   unitLevel: 0
   damage: 0
-  maxHP: 0
+  currentAttack: 0
+  initialAttack: 0
+  currentMagicPower: 0
+  initialMagicPower: 0
   currentHP: 0
+  maxHP: 0
+  currentDefense: 0
+  initialDefense: 0
+  currentSpeed: 0
+  initialSpeed: 0
   abilitiesList: []
-  enemyPrueba: {fileID: 2059521369}
+  combatManager: {fileID: 1045800422}
 --- !u!1 &2059521365
 GameObject:
   m_ObjectHideFlags: 0
@@ -725,10 +750,18 @@ MonoBehaviour:
   unitName: 
   unitLevel: 0
   damage: 0
-  maxHP: 0
+  currentAttack: 0
+  initialAttack: 0
+  currentMagicPower: 0
+  initialMagicPower: 0
   currentHP: 0
+  maxHP: 0
+  currentDefense: 0
+  initialDefense: 0
+  currentSpeed: 0
+  initialSpeed: 0
   abilitiesList: []
-  enemyPrueba: {fileID: 2130684210}
+  combatManager: {fileID: 0}
 --- !u!1 &2130684206
 GameObject:
   m_ObjectHideFlags: 0
@@ -842,7 +875,15 @@ MonoBehaviour:
   unitName: 
   unitLevel: 0
   damage: 0
-  maxHP: 0
+  currentAttack: 0
+  initialAttack: 0
+  currentMagicPower: 0
+  initialMagicPower: 0
   currentHP: 0
+  maxHP: 0
+  currentDefense: 0
+  initialDefense: 0
+  currentSpeed: 0
+  initialSpeed: 0
   abilitiesList: []
-  enemyPrueba: {fileID: 268211837}
+  combatManager: {fileID: 0}

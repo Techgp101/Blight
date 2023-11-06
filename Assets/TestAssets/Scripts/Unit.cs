@@ -12,6 +12,9 @@ public class Unit : MonoBehaviour
     [SerializeField] int currentAttack;
     [SerializeField] int initialAttack;
 
+    [SerializeField] int currentMagicPower;
+    [SerializeField] int initialMagicPower;
+
     [SerializeField] int currentHP;
     [SerializeField] int maxHP;
 
@@ -23,19 +26,24 @@ public class Unit : MonoBehaviour
 
     [SerializeField] List<AbilitySO> abilitiesList = new List<AbilitySO>();
 
-    [SerializeField] Transform enemyTr, enemyTr2, enemyTr3, enemyTr4;
-    [SerializeField] Transform playerTr, playerTr2, playerTr3, playerTr4;
+    //[SerializeField] Transform enemyTr, enemyTr2, enemyTr3, enemyTr4;
+    //[SerializeField] Transform playerTr, playerTr2, playerTr3, playerTr4;
 
     [SerializeField] CombatManager combatManager;
 
     public string UnitName { get => unitName; set => unitName = value; }
     public int UnitLevel { get => unitLevel; set => unitLevel = value; }
     public int Damage { get => damage; set => damage = value; }
-    public int MaxHP { get => maxHP; set => maxHP = value; }
     public int CurrentHP { get => currentHP; set => currentHP = value; }
+    public int InitialAttack { get => initialAttack; set => initialAttack = value; }
+    public int CurrentAttack { get => currentAttack; set => currentAttack = value; }
+    public int CurrentMagicPower { get => currentMagicPower; set => currentMagicPower = value; }
+    public int CurrentDefense { get => currentDefense; set => currentDefense = value; }
+    public int CurrentSpeed { get => currentSpeed; set => currentSpeed = value; }
+    public int MaxHP { get => maxHP; set => maxHP = value; }
     public List<AbilitySO> AbilitiesList { get => abilitiesList; set => abilitiesList = value; }
 
-    private void Awake()
+    private void Start()
     {
         
     }
@@ -52,63 +60,45 @@ public class Unit : MonoBehaviour
         return false;
     }
 
-    public void OnAction()
+    public void OnAction(Transform _enemyTr, Transform _enemyTr2, Transform _enemyTr3, Transform _enemyTr4, Transform _playerTr, Transform _playerTr2, Transform _playerTr3, Transform _playerTr4)
     {
         int usedAbilityIndex = Random.Range(0, abilitiesList.Count);
-        //abilitiesList[usedAbilityIndex].UseThisAbility(enemyTr, enemyTr2, enemyTr3, enemyTr4);
-        //abilitiesList[usedAbilityIndex].UseThisAbility(targets);
-        if(abilitiesList[usedAbilityIndex].IsOffensive)
+        usedAbilityIndex = 1;
+        if(abilitiesList[usedAbilityIndex].IsTargetingEnemies)
         {
-            if(abilitiesList[usedAbilityIndex].IsOnArea)
-            {
-                abilitiesList[usedAbilityIndex].UseThisAbility(playerTr, playerTr2, playerTr3, playerTr4);
-            }
-            else
-            {
-                int targetIndex = Random.Range(0, combatManager.MaxPlayerUnits);
-                switch(targetIndex)
-                {
-                    case 0:
-                        abilitiesList[usedAbilityIndex].UseThisAbility(playerTr);
-                    break;
-                    case 1:
-                        abilitiesList[usedAbilityIndex].UseThisAbility(playerTr2);
-                    break;
-                    case 2:
-                        abilitiesList[usedAbilityIndex].UseThisAbility(playerTr3);
-                    break;
-                    case 3:
-                        abilitiesList[usedAbilityIndex].UseThisAbility(playerTr4);
-                    break;
-                }
-            }
+            UseAbilityOn(usedAbilityIndex, _playerTr, _playerTr2, _playerTr3, _playerTr4);           
+        }
+        else
+        {           
+            UseAbilityOn(usedAbilityIndex, _enemyTr, _enemyTr2, _enemyTr3, _enemyTr4);
+        }
+    }
+
+    void UseAbilityOn(int _usedAbilityIndex, Transform tr, Transform tr2, Transform tr3, Transform tr4)
+    {
+        if (abilitiesList[_usedAbilityIndex].IsOnArea)
+        {
+            abilitiesList[_usedAbilityIndex].UseThisAbility(tr, tr2, tr3, tr4);
         }
         else
         {
-            if (abilitiesList[usedAbilityIndex].IsOnArea)
+            int targetIndex = Random.Range(0, combatManager.MaxPlayerUnits);
+            switch (targetIndex)
             {
-                abilitiesList[usedAbilityIndex].UseThisAbility(enemyTr, enemyTr2, enemyTr3, enemyTr4);
-            }
-            else
-            {
-                int targetIndex = Random.Range(0, combatManager.MaxEnemyUnits);
-                switch (targetIndex)
-                {
-                    case 0:
-                        abilitiesList[usedAbilityIndex].UseThisAbility(enemyTr);
-                        break;
-                    case 1:
-                        abilitiesList[usedAbilityIndex].UseThisAbility(enemyTr2);
-                        break;
-                    case 2:
-                        abilitiesList[usedAbilityIndex].UseThisAbility(enemyTr3);
-                        break;
-                    case 3:
-                        abilitiesList[usedAbilityIndex].UseThisAbility(enemyTr4);
-                        break;
-                }
+                case 0:
+                    abilitiesList[_usedAbilityIndex].UseThisAbility(tr);
+                    break;
+                case 1:
+                    abilitiesList[_usedAbilityIndex].UseThisAbility(tr2);
+                    break;
+                case 2:
+                    abilitiesList[_usedAbilityIndex].UseThisAbility(tr3);
+                    break;
+                case 3:
+                    abilitiesList[_usedAbilityIndex].UseThisAbility(tr4);
+                    break;
             }
         }
-       // abilitiesList[usedAbilityIndex].UseThisAbility();
     }
+
 }

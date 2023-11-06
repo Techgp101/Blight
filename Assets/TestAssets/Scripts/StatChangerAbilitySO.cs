@@ -1,0 +1,45 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "New StatChangerAblity", menuName = "StatChangerAbility")]
+public class StatChangerAbilitySO : AbilitySO
+{
+    [SerializeField] private float changeAmount;
+
+    [SerializeField] private bool changingAttackStat;
+    [SerializeField] private bool changingMagicPowerStat;
+    [SerializeField] private bool changingDefenseStat;
+    [SerializeField] private bool changingSpeedStat;
+    public override void UseThisAbility(params Transform[] targets)
+    {
+        if(changingAttackStat)
+        {
+            for(int i = 0; i < targets.Length; i++)
+            {
+                targets[i].GetComponent<Unit>().CurrentAttack = (int)Mathf.Round(targets[i].GetComponent<Unit>().CurrentAttack * changeAmount);
+            }
+        }
+        if(changingMagicPowerStat)
+        {
+            for (int i = 0; i < targets.Length; i++)
+            {
+                targets[i].GetComponent<Unit>().CurrentMagicPower = (int)Mathf.Round(targets[i].GetComponent<Unit>().CurrentMagicPower * changeAmount);
+            }
+        }
+        if(changingDefenseStat)
+        {
+            for (int i = 0; i < targets.Length; i++)
+            {
+                targets[i].GetComponent<Unit>().CurrentDefense = (int)Mathf.Round(targets[i].GetComponent<Unit>().CurrentDefense * changeAmount);
+            }
+        }
+        if(changingSpeedStat)
+        {
+            for (int i = 0; i < targets.Length; i++)
+            {
+                targets[i].GetComponent<Unit>().CurrentSpeed = (int)Mathf.Round(targets[i].GetComponent<Unit>().CurrentSpeed * changeAmount);
+            }
+        }
+    }
+}

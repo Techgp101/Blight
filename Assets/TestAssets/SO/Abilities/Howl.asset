@@ -9,9 +9,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c78180a360660ea44a5f523209ec21b3, type: 3}
+  m_Script: {fileID: 11500000, guid: 36cb058771941e84fa96bec79835c653, type: 3}
   m_Name: Howl
   m_EditorClassIdentifier: 
   abilityName: Howl
-  abilityDescription: The user boosts his attack stat
-  abilityDamage: 0
+  abilityDescription: Aullido que sube el ataque de todas las unidad aliadas
+  isTargetingEnemies: 0
+  isOnArea: 1
+  changeAmount: 1.25
+  changingAttackStat: 1
+  changingMagicPowerStat: 0
+  changingDefenseStat: 0
+  changingSpeedStat: 0
