@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "New HealingAblity", menuName = "HealingAbility")]
@@ -10,7 +11,7 @@ public class HealingAbilitySO : AbilitySO
     {
         for (int i = 0; i < targets.Length; i++)
         {
-            targets[i].GetComponent<Unit>().CurrentHP += healingPower;
+            targets[i].GetComponent<Unit>().CurrentHP += (healingPower * this.GetComponent<Unit>().CurrentMagicPower);            
         }
     }
 }

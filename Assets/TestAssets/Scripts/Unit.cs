@@ -9,14 +9,15 @@ public class Unit : MonoBehaviour
 
     [SerializeField] int damage;
 
+    [SerializeField] int currentHP;
+    [SerializeField] int maxHP;
+
     [SerializeField] int currentAttack;
     [SerializeField] int initialAttack;
 
     [SerializeField] int currentMagicPower;
     [SerializeField] int initialMagicPower;
 
-    [SerializeField] int currentHP;
-    [SerializeField] int maxHP;
 
     [SerializeField] int currentDefense;
     [SerializeField] int initialDefense;
@@ -37,8 +38,11 @@ public class Unit : MonoBehaviour
     public int CurrentHP { get => currentHP; set => currentHP = value; }
     public int InitialAttack { get => initialAttack; set => initialAttack = value; }
     public int CurrentAttack { get => currentAttack; set => currentAttack = value; }
+    public int InitialMagicPower { get => initialMagicPower; set => initialMagicPower = value; }
     public int CurrentMagicPower { get => currentMagicPower; set => currentMagicPower = value; }
+    public int InitialDefense { get => initialDefense; set => initialDefense = value; }
     public int CurrentDefense { get => currentDefense; set => currentDefense = value; }
+    public int InitialSpeed { get => initialSpeed; set => initialSpeed = value; }
     public int CurrentSpeed { get => currentSpeed; set => currentSpeed = value; }
     public int MaxHP { get => maxHP; set => maxHP = value; }
     public List<AbilitySO> AbilitiesList { get => abilitiesList; set => abilitiesList = value; }

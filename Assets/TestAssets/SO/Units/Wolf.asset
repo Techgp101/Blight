@@ -13,15 +13,12 @@ MonoBehaviour:
   m_Name: Wolf
   m_EditorClassIdentifier: 
   unitName: Wolf
-  idUnit: 0
-  baseHealth: 10
-  currentHealth: 0
-  maxAttack: 0
+  unitID: 1
+  baseHealth: 70
   baseAttack: 10
-  maxDefense: 0
-  currentDefense: 0
+  baseMagicPower: 2
   baseDefense: 7
   baseSpeed: 15
   abilitiesList:
   - {fileID: 11400000, guid: ab71cf91203377a419f3910bb62bb558, type: 2}
-  - {fileID: 11400000, guid: 2ed7136c66365df4996653a5182b966f, type: 2}
+  - {fileID: 11400000, guid: 5ec3367b0d135704588f87a34753e421, type: 2}

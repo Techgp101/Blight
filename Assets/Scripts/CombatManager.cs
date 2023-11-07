@@ -21,18 +21,7 @@ public class CombatManager : MonoBehaviour
     {
         maxEnemyUnits = Random.Range(2, 5);
 
-        for(int i = 0; i < maxEnemyUnits; i++)
-        {
-            enemyUnits[i].UnitName = enemiesList[i].UnitName;
-            //enemyUnits[i].Damage = enemiesList[i].CurrentAttack;
-            //enemyUnits[i].MaxHP = enemiesList[i].CurrentHealth;
-            enemyUnits[i].CurrentHP = enemiesList[i].BaseHealth;
-            enemyUnits[i].MaxHP = enemiesList[i].BaseHealth;
-            enemyUnits[i].CurrentAttack = enemiesList[i].BaseAttack;
-            enemyUnits[i].InitialAttack = enemiesList[i].BaseAttack;
-
-            enemyUnits[i].AbilitiesList = enemiesList[i].AbilitiesList;            
-        }
+        InitializeEnemies();
 
     }
 
@@ -47,6 +36,33 @@ public class CombatManager : MonoBehaviour
             //    enemyUnits[i].OnAction(enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
             //}
             enemyUnits[0].OnAction(enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
+        }
+    }
+
+    void InitializeEnemies()
+    {
+        int unitIndex = 0;
+        for (int i = 0; i < maxEnemyUnits; i++)
+        {
+            unitIndex = Random.Range(0, enemiesList.Count);
+            enemyUnits[i].UnitName = enemiesList[unitIndex].UnitName;
+
+            enemyUnits[i].CurrentHP = enemiesList[unitIndex].BaseHealth;
+            enemyUnits[i].MaxHP = enemiesList[unitIndex].BaseHealth;
+
+            enemyUnits[i].InitialAttack = enemiesList[unitIndex].BaseAttack;
+            enemyUnits[i].CurrentAttack = enemiesList[unitIndex].BaseAttack;
+
+            enemyUnits[i].InitialMagicPower = enemiesList[unitIndex].BaseMagicPower;
+            enemyUnits[i].CurrentMagicPower = enemiesList[unitIndex].BaseMagicPower;
+
+            enemyUnits[i].InitialDefense = enemiesList[unitIndex].BaseDefense;
+            enemyUnits[i].CurrentDefense = enemiesList[unitIndex].BaseDefense;
+
+            enemyUnits[i].InitialSpeed = enemiesList[unitIndex].BaseSpeed;
+            enemyUnits[i].CurrentSpeed = enemiesList[unitIndex].BaseSpeed;
+
+            enemyUnits[i].AbilitiesList = enemiesList[unitIndex].AbilitiesList;
         }
     }
 }

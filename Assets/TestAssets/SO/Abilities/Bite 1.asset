@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Bite 1
   m_EditorClassIdentifier: 
   abilityName: Bite
-  abilityDescription: Te muerde no hay de otra
-  isOffensive: 1
+  abilityDescription: Te muerde, no hay de otra
+  isTargetingEnemies: 0
   isOnArea: 0
   abilityDamage: 50
+  magicAttack: 0
