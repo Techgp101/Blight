@@ -7,11 +7,11 @@ using UnityEngine;
 public class HealingAbilitySO : AbilitySO
 {
     [SerializeField] private int healingPower;
-    public override void UseThisAbility(params Transform[] targets)
+    public override void UseThisAbility(Unit caster, params Transform[] targets)
     {
         for (int i = 0; i < targets.Length; i++)
         {
-            targets[i].GetComponent<Unit>().CurrentHP += (healingPower * this.GetComponent<Unit>().CurrentMagicPower);            
+            targets[i].GetComponent<Unit>().CurrentHP += (healingPower * caster.GetComponent<Unit>().CurrentMagicPower);            
         }
     }
 }

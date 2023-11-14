@@ -15,5 +15,5 @@ MonoBehaviour:
   abilityName: Hiperpocion
   abilityDescription: Bro te cura, en plan, como pokemon u know
   isTargetingEnemies: 0
-  isOnArea: 1
+  isOnArea: 0
   healingPower: 200

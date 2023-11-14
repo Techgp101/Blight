@@ -53,14 +53,6 @@ public class Unit : MonoBehaviour
     }
     public bool TakeDamage(int damage)
     {
-        //CurrentHP -= damage;
-
-        //if(CurrentHP <= 0 )
-        //{
-        //    return true;
-        //}
-        //else
-        //    return false;
         return false;
     }
 
@@ -82,7 +74,7 @@ public class Unit : MonoBehaviour
     {
         if (abilitiesList[_usedAbilityIndex].IsOnArea)
         {
-            abilitiesList[_usedAbilityIndex].UseThisAbility(tr, tr2, tr3, tr4);
+            abilitiesList[_usedAbilityIndex].UseThisAbility(this, tr, tr2, tr3, tr4);
         }
         else
         {
@@ -90,16 +82,16 @@ public class Unit : MonoBehaviour
             switch (targetIndex)
             {
                 case 0:
-                    abilitiesList[_usedAbilityIndex].UseThisAbility(tr);
+                    abilitiesList[_usedAbilityIndex].UseThisAbility(this, tr);
                     break;
                 case 1:
-                    abilitiesList[_usedAbilityIndex].UseThisAbility(tr2);
+                    abilitiesList[_usedAbilityIndex].UseThisAbility(this, tr2);
                     break;
                 case 2:
-                    abilitiesList[_usedAbilityIndex].UseThisAbility(tr3);
+                    abilitiesList[_usedAbilityIndex].UseThisAbility(this, tr3);
                     break;
                 case 3:
-                    abilitiesList[_usedAbilityIndex].UseThisAbility(tr4);
+                    abilitiesList[_usedAbilityIndex].UseThisAbility(this, tr4);
                     break;
             }
         }

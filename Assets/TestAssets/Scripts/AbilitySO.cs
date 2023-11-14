@@ -11,16 +11,11 @@ public abstract class AbilitySO : ScriptableObject
     [SerializeField] protected bool isTargetingEnemies;
     [SerializeField] protected bool isOnArea;
 
-    Transform tr;
-    Transform tr2;
-    void Update()
-    {
 
-    }
 
     public string AbilityName { get => abilityName; set => abilityName = value; }
     public bool IsTargetingEnemies { get => isTargetingEnemies; set => isTargetingEnemies = value; }
     public bool IsOnArea { get => isOnArea; set => isOnArea = value; }
 
-    public abstract void UseThisAbility(params Transform[] targets);
+    public abstract void UseThisAbility(Unit caster, params Transform[] targets);
 }

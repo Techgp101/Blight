@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   abilityName: Bite
   abilityDescription: Te muerde, no hay de otra
-  isTargetingEnemies: 0
-  isOnArea: 0
+  isTargetingEnemies: 1
+  isOnArea: 1
   abilityDamage: 50
   magicAttack: 0

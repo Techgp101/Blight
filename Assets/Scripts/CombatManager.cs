@@ -45,24 +45,25 @@ public class CombatManager : MonoBehaviour
         for (int i = 0; i < maxEnemyUnits; i++)
         {
             unitIndex = Random.Range(0, enemiesList.Count);
-            enemyUnits[i].UnitName = enemiesList[unitIndex].UnitName;
+            //enemyUnits[i].UnitName = enemiesList[unitIndex].UnitName;
+            enemyUnits[i].UnitName = enemiesList[i].UnitName;
 
-            enemyUnits[i].CurrentHP = enemiesList[unitIndex].BaseHealth;
-            enemyUnits[i].MaxHP = enemiesList[unitIndex].BaseHealth;
+            enemyUnits[i].CurrentHP = enemiesList[i].BaseHealth;
+            enemyUnits[i].MaxHP = enemiesList[i].BaseHealth;
 
-            enemyUnits[i].InitialAttack = enemiesList[unitIndex].BaseAttack;
-            enemyUnits[i].CurrentAttack = enemiesList[unitIndex].BaseAttack;
+            enemyUnits[i].InitialAttack = enemiesList[i].BaseAttack;
+            enemyUnits[i].CurrentAttack = enemiesList[i].BaseAttack;
 
-            enemyUnits[i].InitialMagicPower = enemiesList[unitIndex].BaseMagicPower;
-            enemyUnits[i].CurrentMagicPower = enemiesList[unitIndex].BaseMagicPower;
+            enemyUnits[i].InitialMagicPower = enemiesList[i].BaseMagicPower;
+            enemyUnits[i].CurrentMagicPower = enemiesList[i].BaseMagicPower;
 
-            enemyUnits[i].InitialDefense = enemiesList[unitIndex].BaseDefense;
-            enemyUnits[i].CurrentDefense = enemiesList[unitIndex].BaseDefense;
+            enemyUnits[i].InitialDefense = enemiesList[i].BaseDefense;
+            enemyUnits[i].CurrentDefense = enemiesList[i].BaseDefense;
 
-            enemyUnits[i].InitialSpeed = enemiesList[unitIndex].BaseSpeed;
-            enemyUnits[i].CurrentSpeed = enemiesList[unitIndex].BaseSpeed;
+            enemyUnits[i].InitialSpeed = enemiesList[i].BaseSpeed;
+            enemyUnits[i].CurrentSpeed = enemiesList[i].BaseSpeed;
 
-            enemyUnits[i].AbilitiesList = enemiesList[unitIndex].AbilitiesList;
+            enemyUnits[i].AbilitiesList = enemiesList[i].AbilitiesList;
         }
     }
 }

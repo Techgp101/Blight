@@ -11,7 +11,7 @@ public class StatChangerAbilitySO : AbilitySO
     [SerializeField] private bool changingMagicPowerStat;
     [SerializeField] private bool changingDefenseStat;
     [SerializeField] private bool changingSpeedStat;
-    public override void UseThisAbility(params Transform[] targets)
+    public override void UseThisAbility(Unit caster, params Transform[] targets)
     {
         if(changingAttackStat)
         {
