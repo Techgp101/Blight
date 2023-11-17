@@ -8,4 +8,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/CombatScene.unity
+    guid: a148b9f3bdc733948bf288b23079e36e
+  - enabled: 1
+    path: Assets/Scenes/OctopathSiEs.unity
+    guid: ff0d62c4505d8a845bac9544ca9f84bb
   m_configObjects: {}

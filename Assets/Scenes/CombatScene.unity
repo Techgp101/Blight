@@ -137,7 +137,7 @@ GameObject:
   - component: {fileID: 268211835}
   - component: {fileID: 268211834}
   m_Layer: 0
-  m_Name: Unit3
+  m_Name: EnemySlot4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -526,7 +526,7 @@ GameObject:
   - component: {fileID: 1127186255}
   - component: {fileID: 1127186254}
   m_Layer: 0
-  m_Name: Unit0
+  m_Name: EnemySlot1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -651,7 +651,7 @@ GameObject:
   - component: {fileID: 2059521367}
   - component: {fileID: 2059521366}
   m_Layer: 0
-  m_Name: Unit1
+  m_Name: EnemySlot2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -776,7 +776,7 @@ GameObject:
   - component: {fileID: 2130684208}
   - component: {fileID: 2130684207}
   m_Layer: 0
-  m_Name: Unit2
+  m_Name: EnemySlot3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
