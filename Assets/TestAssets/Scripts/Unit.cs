@@ -4,10 +4,9 @@ using UnityEngine;
 
 public class Unit : MonoBehaviour
 {
+    #region Variables
     [SerializeField] string unitName;
-    [SerializeField] int unitLevel;
-
-    [SerializeField] int damage;
+    [SerializeField] string unitEXP;
 
     [SerializeField] int currentHP;
     [SerializeField] int maxHP;
@@ -17,7 +16,6 @@ public class Unit : MonoBehaviour
 
     [SerializeField] int currentMagicPower;
     [SerializeField] int initialMagicPower;
-
 
     [SerializeField] int currentDefense;
     [SerializeField] int initialDefense;
@@ -31,10 +29,10 @@ public class Unit : MonoBehaviour
     //[SerializeField] Transform playerTr, playerTr2, playerTr3, playerTr4;
 
     [SerializeField] CombatManager combatManager;
+    #endregion
 
+    #region Encapsulation
     public string UnitName { get => unitName; set => unitName = value; }
-    public int UnitLevel { get => unitLevel; set => unitLevel = value; }
-    public int Damage { get => damage; set => damage = value; }
     public int CurrentHP { get => currentHP; set => currentHP = value; }
     public int InitialAttack { get => initialAttack; set => initialAttack = value; }
     public int CurrentAttack { get => currentAttack; set => currentAttack = value; }
@@ -46,15 +44,13 @@ public class Unit : MonoBehaviour
     public int CurrentSpeed { get => currentSpeed; set => currentSpeed = value; }
     public int MaxHP { get => maxHP; set => maxHP = value; }
     public List<AbilitySO> AbilitiesList { get => abilitiesList; set => abilitiesList = value; }
+    #endregion
 
     private void Start()
     {
         
     }
-    public bool TakeDamage(int damage)
-    {
-        return false;
-    }
+ 
 
     public void OnAction(Transform _enemyTr, Transform _enemyTr2, Transform _enemyTr3, Transform _enemyTr4, Transform _playerTr, Transform _playerTr2, Transform _playerTr3, Transform _playerTr4)
     {

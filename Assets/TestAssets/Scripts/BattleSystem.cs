@@ -8,20 +8,21 @@ public enum BattleState { START, PLAYERTURN, ENEMYTURN, WON, LOST }
 
 public class BattleSystem : MonoBehaviour
 {
+    public bool isDead; //tu debes morir
 
+    #region Variables
     public BattleState state;
-
     public GameObject playerPrefab, enemyPrefab;
+
+    private Unit playerUnit, enemyUnit;
     public Transform playerBattleStation, enemyBattleStation;
 
-    Unit playerUnit, enemyUnit;
-
     public TMP_Text dialogueText;
-
     public BattleHUD playerHUD, enemyHUD;
+    private int selectionArrowIndex;
+    [SerializeField] private RawImage selectionArrow;
 
-    [SerializeField] RawImage selectionArrow;
-    int selectionArrowIndex = 0;
+    #endregion
 
     void Start()
     {
@@ -73,7 +74,7 @@ public class BattleSystem : MonoBehaviour
 
     IEnumerator PlayerAttack()
     {
-        bool isDead = enemyUnit.TakeDamage(playerUnit.Damage);
+        //bool isDead = enemyUnit.TakeDamage(playerUnit.Damage);
 
         enemyHUD.SetHP(enemyUnit.CurrentHP);
         dialogueText.text = "Acertaste el ataque, crazy";
@@ -117,7 +118,7 @@ public class BattleSystem : MonoBehaviour
 
         yield return new WaitForSeconds(1f);
 
-        bool isDead = playerUnit.TakeDamage(enemyUnit.Damage);
+        //bool isDead = playerUnit.TakeDamage(enemyUnit.Damage);
 
         playerHUD.SetHP(playerUnit.CurrentHP);
 

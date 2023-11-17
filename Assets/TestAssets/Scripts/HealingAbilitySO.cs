@@ -11,7 +11,11 @@ public class HealingAbilitySO : AbilitySO
     {
         for (int i = 0; i < targets.Length; i++)
         {
-            targets[i].GetComponent<Unit>().CurrentHP += (healingPower * caster.GetComponent<Unit>().CurrentMagicPower);            
+            targets[i].GetComponent<Unit>().CurrentHP += (healingPower * caster.GetComponent<Unit>().CurrentMagicPower);
+            if (targets[i].GetComponent<Unit>().CurrentHP > targets[i].GetComponent<Unit>().MaxHP)
+            {
+                targets[i].GetComponent<Unit>().CurrentHP = targets[i].GetComponent<Unit>().MaxHP;
+            }
         }
     }
 }
