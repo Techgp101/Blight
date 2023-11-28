@@ -5,9 +5,12 @@ using UnityEngine;
 public class CombatManager : MonoBehaviour
 {
     [SerializeField] private Unit[] enemyUnits = new Unit[4];
+    [SerializeField] private Unit[] playableyUnits = new Unit[4];
 
-    [SerializeField] private int maxEnemyUnits;
-    [SerializeField] private int maxPlayerUnits;
+    [SerializeField] private static int maxEnemyUnits;
+    [SerializeField] private static int maxPlayerUnits;
+
+    [SerializeField] List<Unit> unitsList = new List<Unit>();
 
     [SerializeField] List<UnitSO> enemiesList;
 
@@ -23,6 +26,18 @@ public class CombatManager : MonoBehaviour
 
         InitializeEnemies();
 
+        for(int i = 0; i < maxEnemyUnits + maxPlayerUnits; i++)
+        {
+            if(i < maxEnemyUnits)
+            {
+                unitsList[i] = enemyUnits[i];
+            }
+            else
+            {
+                unitsList[i] = playableyUnits[i - maxEnemyUnits];
+            }
+            
+        }
     }
 
     // Update is called once per frame

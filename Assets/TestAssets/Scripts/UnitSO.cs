@@ -20,6 +20,8 @@ public class UnitSO : ScriptableObject
     [SerializeField] int baseDefense;
     [SerializeField] int baseSpeed;
 
+    [SerializeField] int givenEXP;   
+
     [SerializeField] List<AbilitySO> abilitiesList = new List<AbilitySO>();
     #endregion
 

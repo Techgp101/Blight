@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83111ffd5bcc00f4b9254382576f286f, type: 3}
+  m_Name: Justine
+  m_EditorClassIdentifier: 
+  unitName: Justine
+  characterIndex: 1
+  charcterLevel: 3
+  baseHealth: 2000
+  baseAttack: 5
+  baseMagicPower: 8
+  baseDefense: 6
+  baseSpeed: 2
+  currentEXP: 10
+  levelUpEXP: 100
+  abilitiesList:
+  - {fileID: 11400000, guid: d02c994793c011d4c990f8ca7ae20e17, type: 2}
+  - {fileID: 11400000, guid: d02c994793c011d4c990f8ca7ae20e17, type: 2}
+  - {fileID: 11400000, guid: d02c994793c011d4c990f8ca7ae20e17, type: 2}
+  - {fileID: 11400000, guid: d02c994793c011d4c990f8ca7ae20e17, type: 2}
+  - {fileID: 11400000, guid: d02c994793c011d4c990f8ca7ae20e17, type: 2}
+  - {fileID: 11400000, guid: d02c994793c011d4c990f8ca7ae20e17, type: 2}
+  - {fileID: 11400000, guid: d02c994793c011d4c990f8ca7ae20e17, type: 2}
+  - {fileID: 11400000, guid: d02c994793c011d4c990f8ca7ae20e17, type: 2}
+  - {fileID: 11400000, guid: d02c994793c011d4c990f8ca7ae20e17, type: 2}
+  - {fileID: 11400000, guid: d02c994793c011d4c990f8ca7ae20e17, type: 2}
+  - {fileID: 11400000, guid: d02c994793c011d4c990f8ca7ae20e17, type: 2}
