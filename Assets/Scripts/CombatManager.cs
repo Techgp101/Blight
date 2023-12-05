@@ -4,15 +4,18 @@ using UnityEngine;
 
 public class CombatManager : MonoBehaviour
 {
-    [SerializeField] private Unit[] enemyUnits = new Unit[4];
-    [SerializeField] private Unit[] playableyUnits = new Unit[4];
+    [SerializeField] private int maxEnemyUnits;
+    [SerializeField] private int maxPlayerUnits;
+    [SerializeField] private int currentZone;
 
-    [SerializeField] private static int maxEnemyUnits;
-    [SerializeField] private static int maxPlayerUnits;
+
+    [SerializeField] private EnemyUnit[] enemyUnits = new EnemyUnit[4];
+    [SerializeField] private PlayableUnit[] playableUnits = new PlayableUnit[4];
+
+
+    [SerializeField] List<EnemyUnitSO> enemiesList;
 
     [SerializeField] List<Unit> unitsList = new List<Unit>();
-
-    [SerializeField] List<UnitSO> enemiesList;
 
     [SerializeField] Transform enemyTr, enemyTr2, enemyTr3, enemyTr4;
     [SerializeField] Transform playerTr, playerTr2, playerTr3, playerTr4;
@@ -24,20 +27,10 @@ public class CombatManager : MonoBehaviour
     {
         maxEnemyUnits = Random.Range(2, 5);
 
+        DeactivateExtraUnits();
         InitializeEnemies();
 
-        for(int i = 0; i < maxEnemyUnits + maxPlayerUnits; i++)
-        {
-            if(i < maxEnemyUnits)
-            {
-                unitsList[i] = enemyUnits[i];
-            }
-            else
-            {
-                unitsList[i] = playableyUnits[i - maxEnemyUnits];
-            }
-            
-        }
+        
     }
 
     // Update is called once per frame
@@ -45,40 +38,80 @@ public class CombatManager : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.E))
         {
-            //enemyUnits[0].OnAction();
-            //for(int i = 0; i < maxEnemyUnits; i++)
-            //{
-            //    enemyUnits[i].OnAction(enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
-            //}
-            enemyUnits[0].OnAction(enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
+            int usedAbilityIndex = 0, targetIndex = 0;
+            enemyUnits[0].OnAction(usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
         }
     }
 
+    void DeactivateExtraUnits()
+    {
+        if(maxEnemyUnits < 4)
+        {
+            enemyTr4.gameObject.SetActive(false);
+
+            if(maxEnemyUnits < 3)
+            {
+                enemyTr3.gameObject.SetActive(false);
+            }
+        }
+    }
     void InitializeEnemies()
     {
         int unitIndex = 0;
         for (int i = 0; i < maxEnemyUnits; i++)
         {
             unitIndex = Random.Range(0, enemiesList.Count);
-            //enemyUnits[i].UnitName = enemiesList[unitIndex].UnitName;
-            enemyUnits[i].UnitName = enemiesList[i].UnitName;
+            while(enemiesList[unitIndex].UnitID != currentZone)
+            {
+                unitIndex = Random.Range(0, enemiesList.Count);
+            }
 
-            enemyUnits[i].CurrentHP = enemiesList[i].BaseHealth;
-            enemyUnits[i].MaxHP = enemiesList[i].BaseHealth;
+            enemyUnits[i].UnitName = enemiesList[unitIndex].UnitName;
 
-            enemyUnits[i].InitialAttack = enemiesList[i].BaseAttack;
-            enemyUnits[i].CurrentAttack = enemiesList[i].BaseAttack;
+            enemyUnits[i].CurrentHP = enemiesList[unitIndex].BaseHealth;
+            enemyUnits[i].MaxHP = enemiesList[unitIndex].BaseHealth;
 
-            enemyUnits[i].InitialMagicPower = enemiesList[i].BaseMagicPower;
-            enemyUnits[i].CurrentMagicPower = enemiesList[i].BaseMagicPower;
+            enemyUnits[i].InitialAttack = enemiesList[unitIndex].BaseAttack;
+            enemyUnits[i].CurrentAttack = enemiesList[unitIndex].BaseAttack;
 
-            enemyUnits[i].InitialDefense = enemiesList[i].BaseDefense;
-            enemyUnits[i].CurrentDefense = enemiesList[i].BaseDefense;
+            enemyUnits[i].InitialMagicPower = enemiesList[unitIndex].BaseMagicPower;
+            enemyUnits[i].CurrentMagicPower = enemiesList[unitIndex].BaseMagicPower;
 
-            enemyUnits[i].InitialSpeed = enemiesList[i].BaseSpeed;
-            enemyUnits[i].CurrentSpeed = enemiesList[i].BaseSpeed;
+            enemyUnits[i].InitialDefense = enemiesList[unitIndex].BaseDefense;
+            enemyUnits[i].CurrentDefense = enemiesList[unitIndex].BaseDefense;
 
-            enemyUnits[i].AbilitiesList = enemiesList[i].AbilitiesList;
+            enemyUnits[i].InitialMagicDefense = enemiesList[unitIndex].BaseMagicDefense;
+            enemyUnits[i].CurrentMagicDefense = enemiesList[unitIndex].BaseMagicDefense;
+
+            enemyUnits[i].InitialSpeed = enemiesList[unitIndex].BaseSpeed;
+            enemyUnits[i].CurrentSpeed = enemiesList[unitIndex].BaseSpeed;
+
+            enemyUnits[i].IsPlayable = false;
+
+            enemyUnits[i].GivenExp = enemiesList[unitIndex].GivenEXP;
+
+            enemyUnits[i].AbilitiesList = enemiesList[unitIndex].AbilitiesList;
+        }
+    }
+
+    void InitializeCharacters()
+    {
+
+    }
+
+    void SetTurnOrder()
+    {
+        for (int i = 0; i < maxEnemyUnits + maxPlayerUnits; i++)
+        {
+            if (i < maxEnemyUnits)
+            {
+                unitsList[i] = enemyUnits[i];
+            }
+            else
+            {
+                unitsList[i] = playableUnits[i - maxEnemyUnits];
+            }
+
         }
     }
 }

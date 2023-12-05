@@ -9,15 +9,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 40bf6434f9cd9064db9e8a72e6ca1226, type: 3}
-  m_Name: Deer
+  m_Script: {fileID: 11500000, guid: 3bd8bebb9df490c4c958f00879045e4e, type: 3}
+  m_Name: 2_Pajaro
   m_EditorClassIdentifier: 
-  unitName: Deer
-  unitID: 1
-  baseHealth: 500
-  baseAttack: 40
+  unitName: Pajaro
+  baseHealth: 400
+  baseAttack: 30
   baseMagicPower: 30
-  baseDefense: 80
-  baseSpeed: 100
+  baseDefense: 30
+  baseMagicDefense: 30
+  baseSpeed: 30
+  isPlayable: 0
   abilitiesList:
   - {fileID: 11400000, guid: 1656da7c1e6e1f44191be6711d869a24, type: 2}
+  unitID: 2
+  description: Pajra treinta
+  givenEXP: 30

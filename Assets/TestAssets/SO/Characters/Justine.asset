@@ -13,15 +13,13 @@ MonoBehaviour:
   m_Name: Justine
   m_EditorClassIdentifier: 
   unitName: Justine
-  characterIndex: 1
-  charcterLevel: 3
   baseHealth: 2000
   baseAttack: 5
   baseMagicPower: 8
   baseDefense: 6
+  baseMagicDefense: 0
   baseSpeed: 2
-  currentEXP: 10
-  levelUpEXP: 100
+  isPlayable: 1
   abilitiesList:
   - {fileID: 11400000, guid: d02c994793c011d4c990f8ca7ae20e17, type: 2}
   - {fileID: 11400000, guid: d02c994793c011d4c990f8ca7ae20e17, type: 2}
@@ -34,3 +32,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d02c994793c011d4c990f8ca7ae20e17, type: 2}
   - {fileID: 11400000, guid: d02c994793c011d4c990f8ca7ae20e17, type: 2}
   - {fileID: 11400000, guid: d02c994793c011d4c990f8ca7ae20e17, type: 2}
+  characterIndex: 1
+  characterLevel: 5
+  currentEXP: 10
+  levelUpEXP: 100

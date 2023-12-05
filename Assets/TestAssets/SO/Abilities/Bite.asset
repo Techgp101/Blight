@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 77b3937ad11f65548a82aa74695e098c, type: 3}
-  m_Name: Bite 1
+  m_Name: Bite
   m_EditorClassIdentifier: 
   abilityName: Bite
   abilityDescription: Te muerde, no hay de otra

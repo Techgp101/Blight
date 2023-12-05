@@ -9,16 +9,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 40bf6434f9cd9064db9e8a72e6ca1226, type: 3}
-  m_Name: Wolf
+  m_Script: {fileID: 11500000, guid: 3bd8bebb9df490c4c958f00879045e4e, type: 3}
+  m_Name: 1_Gato
   m_EditorClassIdentifier: 
-  unitName: Wolf
-  unitID: 1
-  baseHealth: 70
-  baseAttack: 10
-  baseMagicPower: 2
-  baseDefense: 7
-  baseSpeed: 15
+  unitName: Gato
+  baseHealth: 300
+  baseAttack: 20
+  baseMagicPower: 50
+  baseDefense: 15
+  baseMagicDefense: 35
+  baseSpeed: 60
+  isPlayable: 0
   abilitiesList:
-  - {fileID: 11400000, guid: ab71cf91203377a419f3910bb62bb558, type: 2}
+  - {fileID: 11400000, guid: d2204c71d1ff00840b8560ae6b06f7c7, type: 2}
   - {fileID: 11400000, guid: 5ec3367b0d135704588f87a34753e421, type: 2}
+  unitID: 2
+  description: Gato de prueba
+  givenEXP: 90
