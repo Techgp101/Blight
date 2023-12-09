@@ -12,8 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77b3937ad11f65548a82aa74695e098c, type: 3}
   m_Name: Colazo
   m_EditorClassIdentifier: 
-  abilityName: 12ee
-  abilityDescription: qwe
-  isOffensive: 1
+  abilityName: Colazo
+  abilityDescription: Te pega con la cola
+  isTargetingEnemies: 1
   isOnArea: 1
+  usesMana: 0
+  manaCost: 2
   abilityDamage: 12
+  magicAttack: 0

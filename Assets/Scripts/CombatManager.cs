@@ -1,9 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
+using UnityEngine.UI;
 
 public class CombatManager : MonoBehaviour
 {
+    #region Variables
     [SerializeField] private int maxEnemyUnits;
     [SerializeField] private int maxPlayerUnits;
     [SerializeField] private int currentZone;
@@ -21,10 +24,25 @@ public class CombatManager : MonoBehaviour
     [SerializeField] Transform enemyTr, enemyTr2, enemyTr3, enemyTr4;
     [SerializeField] Transform playerTr, playerTr2, playerTr3, playerTr4;
 
+    [SerializeField] private int unitsListIndex = 0;
+
+    [SerializeField] private int usedAbilityIndex = 0, targetIndex = 0;
+    [SerializeField] private bool usingPlayerMenu1 = false, selectingTarget = false;
+
+    [SerializeField] private TMP_Text eventText;
+
+    [SerializeField] private GameObject menuPanel1, menuPanel2;
+    [SerializeField] private Image menuArrow1, menuArrow2;
+
     [SerializeField] private CharacterHUD[] chHUDs = new CharacterHUD[4];
+
+    [SerializeField] private RectTransform[] menuPanel1Buttons = new RectTransform[4];
+    [SerializeField] private RectTransform[] menuPanel2Buttons = new RectTransform[10];
+    [SerializeField] private Image[] enemiesArrowsArray = new Image[4];
 
     public int MaxEnemyUnits { get => maxEnemyUnits; set => maxEnemyUnits = value; }
     public int MaxPlayerUnits { get => maxPlayerUnits; set => maxPlayerUnits = value; }
+#endregion
 
     void Awake()
     {
@@ -32,32 +50,42 @@ public class CombatManager : MonoBehaviour
         maxPlayerUnits = 4;
         DeactivateExtraUnits();
         InitializeEnemies();
-        InitializeCharacters();
-        
+        InitializeCharacters();      
 
     }
 
     void Start()
     {
-        SetCharactersHUDs();
-        MixPlayersEnemies();
-        SetTurnOrder();
+        StartCoroutine(SetUpCombat());
     }
 
     // Update is called once per frame
     void Update()
     {
+        if(usingPlayerMenu1)
+        {
+            menuPanel1.SetActive(true);
+            MoveSelectionArrow(menuPanel1Buttons, menuArrow1);
+            PressSpace1();           
+        }
+        if (selectingTarget)
+        {
+            menuPanel1.SetActive(false);
+            OnPressAttackButton();
+        }
+
+
         if (Input.GetKeyDown(KeyCode.G))
         {
             SetCharactersHUDs();
         }
         if (Input.GetKeyDown(KeyCode.E))
         {
-            int usedAbilityIndex = 0, targetIndex = 0;
-            enemyUnits[0].OnAction(usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
+            
+            enemyUnits[0].OnAction(ref usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
         }
     }
-
+#region Functions
     void DeactivateExtraUnits()
     {
         if(maxEnemyUnits < 4)
@@ -201,4 +229,211 @@ public class CombatManager : MonoBehaviour
             chHUDs[i].SetCharacterHUD(playableUnits[i]);
         }       
     }
+
+    void NextInLine()
+    {
+        if (unitsList[unitsListIndex].IsPlayable)
+        {
+            usingPlayerMenu1 = true;
+        }
+        else
+        {
+            StartCoroutine(EnemyUnitTurn());
+        }
+    }
+
+    int CheckIsOneSideDead()
+    {
+        int aux = 0;
+        int eneD = 0, plaD = 0;
+        // 0 = todos vivos, 1 = players dead, 2 = enemigos dead
+        for(int i = 0; i < maxPlayerUnits; i++)
+        {
+            if (playableUnits[i].CurrentHP < 0)
+            {
+                plaD++;
+            }
+        }
+        if(plaD >= maxPlayerUnits)
+        {
+            aux = 1;
+        }
+        for(int i = 0; i < maxEnemyUnits; i++)
+        {
+            if(enemyUnits[i].CurrentHP < 0)
+            {
+                eneD++;
+            }
+        }
+        if(eneD >= maxEnemyUnits)
+        {
+            aux = 2;
+        }
+        return aux; 
+    }
+
+    void OnActionEnded()
+    {
+        SetCharactersHUDs();
+
+        if (CheckIsOneSideDead() == 0)
+        {
+            unitsListIndex++;
+            if (unitsListIndex > unitsList.Count)
+            {
+                unitsListIndex = 0;
+            }
+            NextInLine();
+            //nadie muerto
+        }
+        else if (CheckIsOneSideDead() == 1)
+        {
+            //players muertos
+        }
+        else
+        {
+            //enemigos muertos
+        }
+    }
+
+    void MoveSelectionArrow(RectTransform[] arrayButtons, Image menuArrow)
+    {
+        //int maxIndexSelArrow = 4;
+        //RectTransform[] selecArrowPos = new RectTransform[maxIndexSelArrow];
+
+        menuArrow.rectTransform.position = arrayButtons[usedAbilityIndex].position + new Vector3 (1, 0, 0) * -90;
+
+        if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
+        {
+            usedAbilityIndex++;
+            if (usedAbilityIndex > arrayButtons.Length - 1)
+            {
+                usedAbilityIndex = 0;
+            }
+        }
+        else if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
+        {
+            usedAbilityIndex--;
+            if (usedAbilityIndex < 0)
+            {
+                usedAbilityIndex = arrayButtons.Length - 1;
+            }
+        }
+    }
+
+    void PressSpace1()
+    {
+        if(Input.GetKeyDown(KeyCode.Space))
+        {
+            switch (usedAbilityIndex)
+            {
+                case 0:
+                    //Attack button
+                    selectingTarget = true;
+                    usingPlayerMenu1 = false;                    
+                    break;
+                case 1:
+                    //Abilities Button
+                    break;
+                case 2:
+                    //Items Button
+                    break;
+                case 3:
+                    //Flee button
+                    break;
+                default:
+                    break;
+            }
+        }       
+    }
+
+    void OnPressAttackButton()
+    {
+        enemiesArrowsArray[targetIndex].gameObject.SetActive(true);
+
+        if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
+        {
+            enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
+            targetIndex++;
+            if (targetIndex > maxEnemyUnits - 1)
+            {
+                targetIndex = 0;
+            }
+        }
+        else if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
+        {
+            enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
+            targetIndex--;
+            if (targetIndex < 0)
+            {
+                targetIndex = maxEnemyUnits - 1;
+            }
+        }
+
+        if(Input.GetKeyDown(KeyCode.Escape))
+        {
+            enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
+            usingPlayerMenu1 = true;
+            selectingTarget = false;
+        }
+
+
+
+        if(Input.GetKeyDown(KeyCode.B))
+        {
+            enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
+            selectingTarget = false;
+            BasicAttack();
+        }
+    }
+
+    void BasicAttack()
+    {
+        //targets[i].GetComponent<Unit>().CurrentHP -=  caster.CurrentAttack);
+        enemyUnits[targetIndex].CurrentHP -= unitsList[unitsListIndex].CurrentAttack;
+
+        eventText.text = unitsList[unitsListIndex].UnitName + " used his basic attack";
+
+        StartCoroutine(PlayerUnitTurn());
+    }
+
+    #endregion 
+
+    #region Coroutines
+    IEnumerator SetUpCombat()
+    {
+        SetCharactersHUDs();
+        MixPlayersEnemies();
+        SetTurnOrder();
+
+        eventText.text = "Han aparesido enemigos";
+
+        yield return new WaitForSeconds(3f);
+
+        NextInLine();
+    }
+
+    IEnumerator EnemyUnitTurn()
+    {
+
+        unitsList[unitsListIndex].OnAction(ref usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
+
+
+        eventText.text = "The " + unitsList[unitsListIndex].UnitName + " used " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].AbilityName;
+
+        //animasion de ataque
+
+        yield return new WaitForSeconds(3f);
+
+        OnActionEnded();
+    }
+
+    IEnumerator PlayerUnitTurn()
+    {
+        //animasion de ataque normal
+        yield return new WaitForSeconds(3f);
+
+        OnActionEnded();
+    }
+    #endregion
 }

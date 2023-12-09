@@ -18,7 +18,7 @@ MonoBehaviour:
   baseMagicPower: 20
   baseDefense: 40
   baseMagicDefense: 30
-  baseSpeed: 30
+  baseSpeed: 300
   isPlayable: 0
   abilitiesList:
   - {fileID: 11400000, guid: ab71cf91203377a419f3910bb62bb558, type: 2}
