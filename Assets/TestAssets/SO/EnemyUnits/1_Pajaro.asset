@@ -22,7 +22,6 @@ MonoBehaviour:
   isPlayable: 0
   abilitiesList:
   - {fileID: 11400000, guid: 1656da7c1e6e1f44191be6711d869a24, type: 2}
-  - {fileID: 11400000, guid: d2204c71d1ff00840b8560ae6b06f7c7, type: 2}
   unitID: 1
   description: Pajra treinta
   givenEXP: 30

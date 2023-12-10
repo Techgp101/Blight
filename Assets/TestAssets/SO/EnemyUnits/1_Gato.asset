@@ -21,8 +21,7 @@ MonoBehaviour:
   baseSpeed: 200
   isPlayable: 0
   abilitiesList:
-  - {fileID: 11400000, guid: d2204c71d1ff00840b8560ae6b06f7c7, type: 2}
-  - {fileID: 11400000, guid: 5ec3367b0d135704588f87a34753e421, type: 2}
+  - {fileID: 11400000, guid: 1656da7c1e6e1f44191be6711d869a24, type: 2}
   unitID: 1
   description: Gato de prueba
   givenEXP: 90

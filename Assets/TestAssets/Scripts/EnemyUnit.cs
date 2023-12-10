@@ -16,20 +16,37 @@ public class EnemyUnit : Unit
         }
         else
         {
+        Checkpoint:
             targetIndex = Random.Range(0, combatManager.MaxPlayerUnits);
-            
+
             switch (targetIndex)
             {
                 case 0:
+                    if (tr.GetComponent<Unit>().CurrentHP <= 0)
+                    {
+                        goto Checkpoint;
+                    }
                     abilitiesList[_usedAbilityIndex].UseThisAbility(this, tr);
                     break;
                 case 1:
+                    if (tr2.GetComponent<Unit>().CurrentHP <= 0)
+                    {
+                        goto Checkpoint;
+                    }
                     abilitiesList[_usedAbilityIndex].UseThisAbility(this, tr2);
                     break;
                 case 2:
+                    if (tr3.GetComponent<Unit>().CurrentHP <= 0)
+                    {
+                        goto Checkpoint;
+                    }
                     abilitiesList[_usedAbilityIndex].UseThisAbility(this, tr3);
                     break;
                 case 3:
+                    if (tr4.GetComponent<Unit>().CurrentHP <= 0)
+                    {
+                        goto Checkpoint;
+                    }
                     abilitiesList[_usedAbilityIndex].UseThisAbility(this, tr4);
                     break;
             }

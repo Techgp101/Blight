@@ -16,5 +16,7 @@ MonoBehaviour:
   abilityDescription: Te pega el cuerno
   isTargetingEnemies: 1
   isOnArea: 0
+  usesMana: 0
+  manaCost: 0
   abilityDamage: 50
   magicAttack: 0
