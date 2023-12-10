@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 1_Gato
   m_EditorClassIdentifier: 
   unitName: Gato
-  baseHealth: 300
+  baseHealth: 3000
   baseAttack: 20
   baseMagicPower: 50
   baseDefense: 15

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using UnityEditor.UI;
 
 public class CombatManager : MonoBehaviour
 {
@@ -27,7 +28,7 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private int unitsListIndex = 0;
 
     [SerializeField] private int usedAbilityIndex = 0, targetIndex = 0;
-    [SerializeField] private bool usingPlayerMenu1 = false, selectingTarget = false;
+    [SerializeField] private bool usingPlayerMenu1 = false, usingPlayerMenu2 = false, selectingTarget = false, selectingAbTgSingleEnemies = false, selectingAbTgAreaEnemies = false;
 
     [SerializeField] private TMP_Text eventText;
 
@@ -65,13 +66,45 @@ public class CombatManager : MonoBehaviour
         if(usingPlayerMenu1)
         {
             menuPanel1.SetActive(true);
-            MoveSelectionArrow(menuPanel1Buttons, menuArrow1);
-            PressSpace1();           
+            MoveSelectionArrow(menuPanel1Buttons, menuArrow1, menuPanel1Buttons.Length);
+            if(Input.GetKeyDown(KeyCode.Space))
+            {
+                StartCoroutine(PressSpace1());
+            }
+                    
+        }
+        if(usingPlayerMenu2)
+        {
+            menuPanel2.SetActive(true);
+            MoveSelectionArrow(menuPanel2Buttons, menuArrow2, unitsList[unitsListIndex].AbilitiesList.Count);
+            if(Input.GetKeyDown(KeyCode.Escape))
+            {
+                usingPlayerMenu1 = true;
+                usingPlayerMenu2= false;
+                menuPanel2.SetActive(false);
+            }
+            SetAbilitiesButtons();
+            if(Input.GetKeyDown(KeyCode.Space))
+            {
+                StartCoroutine(PressSpace2());
+            }
         }
         if (selectingTarget)
         {
             menuPanel1.SetActive(false);
             OnPressAttackButton();
+        }
+        if(selectingAbTgSingleEnemies)
+        {
+            menuPanel1.SetActive(false);
+            menuPanel2.SetActive(false);
+            UseSingleTargetAbilityOnEnemies();
+        }
+        if(selectingAbTgAreaEnemies)
+        {
+            menuPanel1.SetActive(false);
+            menuPanel2.SetActive(false);
+            UseAreaTargetAbilityOnEnemies();
         }
 
 
@@ -85,7 +118,8 @@ public class CombatManager : MonoBehaviour
             enemyUnits[0].OnAction(ref usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
         }
     }
-#region Functions
+
+    #region Functions
     void DeactivateExtraUnits()
     {
         if(maxEnemyUnits < 4)
@@ -232,14 +266,24 @@ public class CombatManager : MonoBehaviour
 
     void NextInLine()
     {
-        if (unitsList[unitsListIndex].IsPlayable)
+        if (unitsList[unitsListIndex].CurrentHP <= 0)
         {
-            usingPlayerMenu1 = true;
+            OnActionEnded();
         }
         else
         {
-            StartCoroutine(EnemyUnitTurn());
-        }
+            if (unitsList[unitsListIndex].IsPlayable)
+            {
+                ResetAbilitiesButtons();
+                usingPlayerMenu1 = true;
+                usingPlayerMenu2 = false;
+                eventText.text = "Turno de " + unitsList[unitsListIndex].UnitName;
+            }
+            else
+            {
+                StartCoroutine(EnemyUnitTurn());
+            }
+        }      
     }
 
     int CheckIsOneSideDead()
@@ -279,7 +323,7 @@ public class CombatManager : MonoBehaviour
         if (CheckIsOneSideDead() == 0)
         {
             unitsListIndex++;
-            if (unitsListIndex > unitsList.Count)
+            if (unitsListIndex > (maxEnemyUnits + maxPlayerUnits) - 1)
             {
                 unitsListIndex = 0;
             }
@@ -296,17 +340,19 @@ public class CombatManager : MonoBehaviour
         }
     }
 
-    void MoveSelectionArrow(RectTransform[] arrayButtons, Image menuArrow)
+    void MoveSelectionArrow(RectTransform[] arrayButtons, Image menuArrow, int buttonsAvaiable)
     {
         //int maxIndexSelArrow = 4;
         //RectTransform[] selecArrowPos = new RectTransform[maxIndexSelArrow];
+
+        //arrayButtons[0].GetComponentInChildren<TextMeshProUGUI>().text = "pingo";
 
         menuArrow.rectTransform.position = arrayButtons[usedAbilityIndex].position + new Vector3 (1, 0, 0) * -90;
 
         if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
         {
             usedAbilityIndex++;
-            if (usedAbilityIndex > arrayButtons.Length - 1)
+            if (usedAbilityIndex > buttonsAvaiable - 1)
             {
                 usedAbilityIndex = 0;
             }
@@ -316,24 +362,27 @@ public class CombatManager : MonoBehaviour
             usedAbilityIndex--;
             if (usedAbilityIndex < 0)
             {
-                usedAbilityIndex = arrayButtons.Length - 1;
+                usedAbilityIndex = buttonsAvaiable - 1;
             }
         }
     }
 
-    void PressSpace1()
+    IEnumerator PressSpace1()
     {
-        if(Input.GetKeyDown(KeyCode.Space))
-        {
-            switch (usedAbilityIndex)
+        yield return new WaitForEndOfFrame();
+        switch (usedAbilityIndex)
             {
                 case 0:
-                    //Attack button
-                    selectingTarget = true;
-                    usingPlayerMenu1 = false;                    
+                //Attack button
+                //targetIndex = 0;
+                selectingTarget = true;
+                usingPlayerMenu1 = false;                    
                     break;
                 case 1:
-                    //Abilities Button
+                //Abilities Button
+                usedAbilityIndex = 0;
+                usingPlayerMenu1 = false;
+                usingPlayerMenu2 = true;
                     break;
                 case 2:
                     //Items Button
@@ -343,18 +392,64 @@ public class CombatManager : MonoBehaviour
                     break;
                 default:
                     break;
+            }        
+    }
+
+    IEnumerator PressSpace2()
+    {
+        yield return new WaitForEndOfFrame();
+        //selectingAbilitiesTarget = true;
+        usingPlayerMenu2 = false;
+        if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
+        {
+            if(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsOnArea)
+            {
+                selectingAbTgAreaEnemies = true;
             }
-        }       
+            else
+            {
+                selectingAbTgSingleEnemies = true;
+            }
+        }
+        else
+        {
+            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsOnArea)
+            {
+
+            }
+            else
+            {
+
+            }
+        }
     }
 
     void OnPressAttackButton()
     {
         enemiesArrowsArray[targetIndex].gameObject.SetActive(true);
+        if (enemyUnits[targetIndex].CurrentHP <= 0)
+        {
+            enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
+            targetIndex++;
+            if (targetIndex > maxEnemyUnits - 1)
+            {
+                targetIndex = 0;
+            }
+        }
 
         if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
         {
             enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
             targetIndex++;
+            if (targetIndex > maxEnemyUnits - 1)
+            {
+                targetIndex = 0;
+            }
+            if (enemyUnits[targetIndex].CurrentHP <= 0)
+            {
+                enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
+                targetIndex++;
+            }
             if (targetIndex > maxEnemyUnits - 1)
             {
                 targetIndex = 0;
@@ -368,6 +463,15 @@ public class CombatManager : MonoBehaviour
             {
                 targetIndex = maxEnemyUnits - 1;
             }
+            if (enemyUnits[targetIndex].CurrentHP <= 0)
+            {
+                enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
+                targetIndex--;
+            }
+            if (targetIndex < 0)
+            {
+                targetIndex = maxEnemyUnits - 1;
+            }
         }
 
         if(Input.GetKeyDown(KeyCode.Escape))
@@ -377,9 +481,7 @@ public class CombatManager : MonoBehaviour
             selectingTarget = false;
         }
 
-
-
-        if(Input.GetKeyDown(KeyCode.B))
+        if(Input.GetKeyDown(KeyCode.Space))
         {
             enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
             selectingTarget = false;
@@ -387,6 +489,105 @@ public class CombatManager : MonoBehaviour
         }
     }
 
+    void UseSingleTargetAbilityOnEnemies()
+    {
+        enemiesArrowsArray[targetIndex].gameObject.SetActive(true);
+        if (enemyUnits[targetIndex].CurrentHP <= 0)
+        {
+            enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
+            targetIndex++;
+            if (targetIndex > maxEnemyUnits - 1)
+            {
+                targetIndex = 0;
+            }
+        }
+        if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
+        {
+            enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
+            targetIndex++;
+            if (targetIndex > maxEnemyUnits - 1)
+            {
+                targetIndex = 0;
+            }
+            if (enemyUnits[targetIndex].CurrentHP <= 0)
+            {
+                enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
+                targetIndex++;
+            }
+            if (targetIndex > maxEnemyUnits - 1)
+            {
+                targetIndex = 0;
+            }
+        }
+        else if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
+        {
+            enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
+            targetIndex--;
+            if (targetIndex < 0)
+            {
+                targetIndex = maxEnemyUnits - 1;
+            }
+            if (enemyUnits[targetIndex].CurrentHP <= 0)
+            {
+                enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
+                targetIndex--;
+            }
+            if (targetIndex < 0)
+            {
+                targetIndex = maxEnemyUnits - 1;
+            }
+        }
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
+            menuPanel1.SetActive(true);
+            usingPlayerMenu2 = true;
+            selectingAbTgSingleEnemies = false;
+        }
+
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
+            selectingAbTgSingleEnemies = false;
+            UseAbility();
+        }
+    }
+
+    void UseAreaTargetAbilityOnEnemies()
+    {
+        for(int i = 0; i < maxEnemyUnits; i++)
+        {
+            if (enemyUnits[i].CurrentHP > 0)
+            {
+                enemiesArrowsArray[i].gameObject.SetActive(true);
+            }            
+        }
+          
+        if(Input.GetKeyDown(KeyCode.Escape))
+        {
+            for (int i = 0; i < enemiesArrowsArray.Length; i++)
+            {
+                enemiesArrowsArray[i].gameObject.SetActive(false);
+            }
+            menuPanel1.SetActive(true);
+            usingPlayerMenu2 = true;
+            selectingAbTgAreaEnemies = false;
+        }
+
+        if(Input.GetKeyDown(KeyCode.Space))
+        {
+            for (int i = 0; i < maxEnemyUnits; i++)
+            {
+                if (enemyUnits[i].CurrentHP > 0)
+                {
+                    enemiesArrowsArray[i].gameObject.SetActive(false);
+                }
+            }
+            selectingAbTgAreaEnemies = false;
+            UseAbility();
+        }
+    }
     void BasicAttack()
     {
         //targets[i].GetComponent<Unit>().CurrentHP -=  caster.CurrentAttack);
@@ -395,6 +596,33 @@ public class CombatManager : MonoBehaviour
         eventText.text = unitsList[unitsListIndex].UnitName + " used his basic attack";
 
         StartCoroutine(PlayerUnitTurn());
+    }
+
+    void UseAbility()
+    {
+        unitsList[unitsListIndex].OnAction(ref usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
+
+        eventText.text = unitsList[unitsListIndex].UnitName + " used " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].AbilityName;
+
+        StartCoroutine(PlayerUnitTurn());
+    }
+
+    void SetAbilitiesButtons()
+    {
+        for (int i = 0; i < unitsList[unitsListIndex].AbilitiesList.Count; i++)
+        {
+            menuPanel2Buttons[i].gameObject.SetActive(true);
+            //arrayButtons[0].GetComponentInChildren<TextMeshProUGUI>().text = "pingo";
+            menuPanel2Buttons[i].GetComponentInChildren<TextMeshProUGUI>().text = unitsList[unitsListIndex].AbilitiesList[i].AbilityName;
+        }
+    }
+
+    void ResetAbilitiesButtons()
+    {
+        for(int i = 0; i < menuPanel2Buttons.Length; i++)
+        {
+            menuPanel2Buttons[i].gameObject.SetActive(false);
+        }
     }
 
     #endregion 

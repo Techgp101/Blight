@@ -17,6 +17,7 @@ public class EnemyUnit : Unit
         else
         {
             targetIndex = Random.Range(0, combatManager.MaxPlayerUnits);
+            
             switch (targetIndex)
             {
                 case 0:
