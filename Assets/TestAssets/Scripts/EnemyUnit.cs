@@ -17,7 +17,10 @@ public class EnemyUnit : Unit
         else
         {
         Checkpoint:
-            targetIndex = Random.Range(0, combatManager.MaxPlayerUnits);
+            if (!abilitiesList[_usedAbilityIndex].IsSelfCast)
+            {
+                targetIndex = Random.Range(0, combatManager.MaxPlayerUnits);
+            }
 
             switch (targetIndex)
             {

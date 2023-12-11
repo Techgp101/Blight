@@ -13,7 +13,11 @@ public class StatChangerAbilitySO : AbilitySO
     [SerializeField] private bool changingSpeedStat;
     public override void UseThisAbility(Unit caster, params Transform[] targets)
     {
-        if(changingAttackStat)
+        if (usesMana == true && caster.IsPlayable)
+        {
+            caster.GetComponent<PlayableUnit>().CurrentUnitMana -= manaCost;
+        }
+        if (changingAttackStat)
         {
             for(int i = 0; i < targets.Length; i++)
             {

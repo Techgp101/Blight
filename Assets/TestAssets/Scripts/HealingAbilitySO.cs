@@ -9,13 +9,20 @@ public class HealingAbilitySO : AbilitySO
     [SerializeField] private int healingPower;
     public override void UseThisAbility(Unit caster, params Transform[] targets)
     {
+        if (usesMana == true && caster.IsPlayable)
+        {
+            caster.GetComponent<PlayableUnit>().CurrentUnitMana -= manaCost;
+        }
         for (int i = 0; i < targets.Length; i++)
         {
-            targets[i].GetComponent<Unit>().CurrentHP += (healingPower * caster.GetComponent<Unit>().CurrentMagicPower);
-            if (targets[i].GetComponent<Unit>().CurrentHP > targets[i].GetComponent<Unit>().MaxHP)
+            if (targets[i].GetComponent<Unit>().CurrentHP > 0)
             {
-                targets[i].GetComponent<Unit>().CurrentHP = targets[i].GetComponent<Unit>().MaxHP;
-            }
+                targets[i].GetComponent<Unit>().CurrentHP += (healingPower * caster.GetComponent<Unit>().CurrentMagicPower);
+                if (targets[i].GetComponent<Unit>().CurrentHP > targets[i].GetComponent<Unit>().MaxHP)
+                {
+                    targets[i].GetComponent<Unit>().CurrentHP = targets[i].GetComponent<Unit>().MaxHP;
+                }
+            }            
         }
     }
 }

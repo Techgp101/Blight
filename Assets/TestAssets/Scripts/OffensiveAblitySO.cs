@@ -11,6 +11,10 @@ public class OffensiveAblitySO : AbilitySO
 
     public override void UseThisAbility(Unit caster, params Transform[] targets)
     {
+        if(usesMana == true && caster.IsPlayable)
+        {
+            caster.GetComponent<PlayableUnit>().CurrentUnitMana -= manaCost;
+        }
         if(magicAttack)
         {
             for (int i = 0; i < targets.Length; i++)

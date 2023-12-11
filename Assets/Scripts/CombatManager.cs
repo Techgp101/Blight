@@ -33,10 +33,12 @@ public class CombatManager : MonoBehaviour
 
     [SerializeField] private TMP_Text eventText;
 
-    [SerializeField] private GameObject menuPanel1, menuPanel2;
+    [SerializeField] private GameObject menuPanel1, menuPanel2, gameOverPanel, experiencePanel;
     [SerializeField] private Image menuArrow1, menuArrow2;
 
     [SerializeField] private CharacterHUD[] chHUDs = new CharacterHUD[4];
+    [SerializeField] private CharacterEXPHUD[] chEXPHUDs = new CharacterEXPHUD[4];
+    [SerializeField] private TMP_Text expGainedText;
 
     [SerializeField] private RectTransform[] menuPanel1Buttons = new RectTransform[4];
     [SerializeField] private RectTransform[] menuPanel2Buttons = new RectTransform[10];
@@ -88,7 +90,14 @@ public class CombatManager : MonoBehaviour
             SetAbilitiesButtons();
             if(Input.GetKeyDown(KeyCode.Space))
             {
-                StartCoroutine(PressSpace2());
+                if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].ManaCost <= unitsList[unitsListIndex].GetComponent<PlayableUnit>().CurrentUnitMana)
+                {
+                    StartCoroutine(PressSpace2());
+                }
+                else
+                {
+                    //sonido bruh
+                }
             }
         }
         if (selectingTarget)
@@ -122,15 +131,15 @@ public class CombatManager : MonoBehaviour
         }
 
 
-        if (Input.GetKeyDown(KeyCode.G))
-        {
-            SetCharactersHUDs();
-        }
-        if (Input.GetKeyDown(KeyCode.E))
-        {
+        //if (Input.GetKeyDown(KeyCode.G))
+        //{
+        //    SetCharactersHUDs();
+        //}
+        //if (Input.GetKeyDown(KeyCode.E))
+        //{
             
-            enemyUnits[0].OnAction(ref usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
-        }
+        //    enemyUnits[0].OnAction(ref usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
+        //}
     }
 
     #region Functions
@@ -278,6 +287,33 @@ public class CombatManager : MonoBehaviour
         }       
     }
 
+    IEnumerator SetExperiencePanel()
+    {
+        int expGained = 0;
+        for(int i = 0; i < MaxEnemyUnits; i++)
+        {
+            expGained += enemyUnits[i].GivenExp; 
+        }
+
+        expGainedText.text = "Experience gained : " + expGained;
+
+        for(int i = 0; i < maxPlayerUnits; i++)
+        {
+            chEXPHUDs[i].SetCharacterEXPHUD(playableUnits[i]);
+        }
+
+        yield return new WaitForSeconds(4f);
+
+
+        for (int i = 0; i < maxPlayerUnits; i++)
+        {
+            playableUnits[i].CurrentUnitEXP += expGained;
+            //Aqui comprobar si subimos de nivel (creo)
+            CheckIfLevelUp(playableUnits[i]);
+            chEXPHUDs[i].SetCharacterEXPHUD(playableUnits[i]);
+        }
+    }
+
     void NextInLine()
     {
         if (unitsList[unitsListIndex].CurrentHP <= 0)
@@ -307,8 +343,9 @@ public class CombatManager : MonoBehaviour
         // 0 = todos vivos, 1 = players dead, 2 = enemigos dead
         for(int i = 0; i < maxPlayerUnits; i++)
         {
-            if (playableUnits[i].CurrentHP < 0)
+            if (playableUnits[i].CurrentHP <= 0)
             {
+                //playableUnits[i].CurrentHP = 0;
                 plaD++;
             }
         }
@@ -318,9 +355,10 @@ public class CombatManager : MonoBehaviour
         }
         for(int i = 0; i < maxEnemyUnits; i++)
         {
-            if(enemyUnits[i].CurrentHP < 0)
+            if(enemyUnits[i].CurrentHP <= 0)
             {
                 eneD++;
+                //enemyUnits[i].gameObject.SetActive(false);
             }
         }
         if(eneD >= maxEnemyUnits)
@@ -332,6 +370,7 @@ public class CombatManager : MonoBehaviour
 
     void OnActionEnded()
     {
+        ManageUnitsHps();
         SetCharactersHUDs();
 
         if (CheckIsOneSideDead() == 0)
@@ -347,11 +386,15 @@ public class CombatManager : MonoBehaviour
         else if (CheckIsOneSideDead() == 1)
         {
             //players muertos
+            GameOverScreen();
         }
         else
         {
             //enemigos muertos
+            GameExperienceScreen();
         }
+
+        //SetCharactersHUDs();
     }
 
     void MoveSelectionArrow(RectTransform[] arrayButtons, Image menuArrow, int buttonsAvaiable)
@@ -641,7 +684,7 @@ public class CombatManager : MonoBehaviour
             {
                 targetIndex = maxPlayerUnits - 1;
             }
-            if (enemyUnits[targetIndex].CurrentHP <= 0)
+            if (playableUnits[targetIndex].CurrentHP <= 0)
             {
                 alliesArrowsArray[targetIndex].gameObject.SetActive(false);
                 targetIndex--;
@@ -740,6 +783,54 @@ public class CombatManager : MonoBehaviour
         }
     }
 
+    void ManageUnitsHps()
+    {
+        for (int i = 0; i < maxPlayerUnits; i++)
+        {
+            if (playableUnits[i].CurrentHP <= 0)
+            {
+                playableUnits[i].CurrentHP = 0;
+            }
+        }
+        for (int i = 0; i < maxEnemyUnits; i++)
+        {
+            if (enemyUnits[i].CurrentHP <= 0)
+            {
+                enemyUnits[i].gameObject.SetActive(false);
+            }
+        }
+    }
+
+    void CheckIfLevelUp(PlayableUnit unit)
+    {
+        if (unit.CurrentUnitEXP > unit.LvlUpUnitEXP)
+        {
+            LevelUpUnit(unit);
+        }
+    }
+
+    void LevelUpUnit(PlayableUnit unit)
+    {
+        // CUIDADO CON SUBIR DOS NIVELES EN UN MISMO COMBATE, maybe while para arreglarlo
+        int remainingExp = 0;
+        remainingExp = unit.CurrentUnitEXP - unit.LvlUpUnitEXP;
+        unit.UnitLevel++;
+        unit.CurrentUnitEXP = remainingExp;
+        // DE AQUÍ PARA ABAJO SUBIT STATS y subir LvlUpUnitExp
+
+    }
+
+    void GameOverScreen()
+    {
+        gameOverPanel.SetActive(true);
+    }
+
+    void GameExperienceScreen()
+    {
+        experiencePanel.SetActive(true);        
+        StartCoroutine(SetExperiencePanel());
+    }
+
     #endregion 
 
     #region Coroutines
@@ -759,6 +850,11 @@ public class CombatManager : MonoBehaviour
     IEnumerator EnemyUnitTurn()
     {
 
+        //if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsSelfCast)
+        //{
+        //    targetIndex = unitsListIndex;
+        //    enemyUnits
+        //}
         unitsList[unitsListIndex].OnAction(ref usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
 
 

@@ -24,4 +24,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1656da7c1e6e1f44191be6711d869a24, type: 2}
   unitID: 1
   description: Gato de prueba
-  givenEXP: 90
+  givenEXP: 25

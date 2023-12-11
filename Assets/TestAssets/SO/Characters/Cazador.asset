@@ -25,5 +25,5 @@ MonoBehaviour:
   mana: 50
   characterIndex: 1
   characterLevel: 1
-  currentEXP: 10
+  currentEXP: 20
   levelUpEXP: 95

@@ -23,6 +23,7 @@ MonoBehaviour:
   abilitiesList:
   - {fileID: 11400000, guid: ae943bdece3d9bd4781df0db0ed84b59, type: 2}
   - {fileID: 11400000, guid: c5f99386ae803d24daa4a6ef3ec56a17, type: 2}
+  - {fileID: 11400000, guid: d890b0e1285d7fe47983dab665603584, type: 2}
   mana: 80
   characterIndex: 3
   characterLevel: 1
