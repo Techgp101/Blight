@@ -827,7 +827,11 @@ public class CombatManager : MonoBehaviour
 
     void GameExperienceScreen()
     {
-        experiencePanel.SetActive(true);        
+        experiencePanel.SetActive(true);    
+        for(int i = 0; i < maxPlayerUnits; i++)
+        {
+            chHUDs[i].gameObject.SetActive(false);
+        }
         StartCoroutine(SetExperiencePanel());
     }
 
