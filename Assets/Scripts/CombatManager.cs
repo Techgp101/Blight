@@ -4,6 +4,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using UnityEditor.UI;
+using UnityEngine.SceneManagement;
 
 public class CombatManager : MonoBehaviour
 {
@@ -29,7 +30,9 @@ public class CombatManager : MonoBehaviour
 
     [SerializeField] private int usedAbilityIndex = 0, targetIndex = 0;
     [SerializeField] private bool usingPlayerMenu1 = false, usingPlayerMenu2 = false, selectingTarget = false;
-    [SerializeField] private bool selectingAbTgSingleEnemies = false, selectingAbTgAreaEnemies = false, selectingAbTgSingleAllies = false, selectingAbTgAreaAllies;
+    [SerializeField] private bool selectingAbTgSingleEnemies = false, selectingAbTgAreaEnemies = false, selectingAbTgSingleAllies = false, selectingAbTgAreaAllies = false;
+
+    [SerializeField] private bool combatEnded = false;
 
     [SerializeField] private TMP_Text eventText;
 
@@ -129,17 +132,13 @@ public class CombatManager : MonoBehaviour
             menuPanel2.SetActive(false);
             UseAreaTargetAbilityOnAllies();
         }
-
-
-        //if (Input.GetKeyDown(KeyCode.G))
-        //{
-        //    SetCharactersHUDs();
-        //}
-        //if (Input.GetKeyDown(KeyCode.E))
-        //{
-            
-        //    enemyUnits[0].OnAction(ref usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
-        //}
+        if(combatEnded)
+        {
+            if(Input.GetKeyDown(KeyCode.Space))
+            {
+                ReturnToPrevScene();
+            }
+        }
     }
 
     #region Functions
@@ -170,6 +169,7 @@ public class CombatManager : MonoBehaviour
             }
         }
     }
+
     void InitializeEnemies()
     {
         int unitIndex = 0;
@@ -287,33 +287,6 @@ public class CombatManager : MonoBehaviour
         }       
     }
 
-    IEnumerator SetExperiencePanel()
-    {
-        int expGained = 0;
-        for(int i = 0; i < MaxEnemyUnits; i++)
-        {
-            expGained += enemyUnits[i].GivenExp; 
-        }
-
-        expGainedText.text = "Experience gained : " + expGained;
-
-        for(int i = 0; i < maxPlayerUnits; i++)
-        {
-            chEXPHUDs[i].SetCharacterEXPHUD(playableUnits[i]);
-        }
-
-        yield return new WaitForSeconds(4f);
-
-
-        for (int i = 0; i < maxPlayerUnits; i++)
-        {
-            playableUnits[i].CurrentUnitEXP += expGained;
-            //Aqui comprobar si subimos de nivel (creo)
-            CheckIfLevelUp(playableUnits[i]);
-            chEXPHUDs[i].SetCharacterEXPHUD(playableUnits[i]);
-        }
-    }
-
     void NextInLine()
     {
         if (unitsList[unitsListIndex].CurrentHP <= 0)
@@ -420,63 +393,6 @@ public class CombatManager : MonoBehaviour
             if (usedAbilityIndex < 0)
             {
                 usedAbilityIndex = buttonsAvaiable - 1;
-            }
-        }
-    }
-
-    IEnumerator PressSpace1()
-    {
-        yield return new WaitForEndOfFrame();
-        switch (usedAbilityIndex)
-            {
-                case 0:
-                //Attack button
-                //targetIndex = 0;
-                selectingTarget = true;
-                usingPlayerMenu1 = false;                    
-                    break;
-                case 1:
-                //Abilities Button
-                usedAbilityIndex = 0;
-                usingPlayerMenu1 = false;
-                usingPlayerMenu2 = true;
-                    break;
-                case 2:
-                    //Items Button
-                    break;
-                case 3:
-                    //Flee button
-                    break;
-                default:
-                    break;
-            }        
-    }
-
-    IEnumerator PressSpace2()
-    {
-        yield return new WaitForEndOfFrame();
-        //selectingAbilitiesTarget = true;
-        usingPlayerMenu2 = false;
-        if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
-        {
-            if(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsOnArea)
-            {
-                selectingAbTgAreaEnemies = true;
-            }
-            else
-            {
-                selectingAbTgSingleEnemies = true;
-            }
-        }
-        else
-        {
-            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsOnArea)
-            {
-                selectingAbTgAreaAllies = true;
-            }
-            else
-            {
-                selectingAbTgSingleAllies = true;
             }
         }
     }
@@ -835,6 +751,12 @@ public class CombatManager : MonoBehaviour
         StartCoroutine(SetExperiencePanel());
     }
 
+    void ReturnToPrevScene()
+    {
+        //get previous scene and send the player
+        SceneManager.LoadScene(currentZone);
+    }
+
     #endregion 
 
     #region Coroutines
@@ -878,5 +800,91 @@ public class CombatManager : MonoBehaviour
 
         OnActionEnded();
     }
+
+    IEnumerator PressSpace1()
+    {
+        yield return new WaitForEndOfFrame();
+        switch (usedAbilityIndex)
+            {
+                case 0:
+                //Attack button
+                //targetIndex = 0;
+                selectingTarget = true;
+                usingPlayerMenu1 = false;                    
+                    break;
+                case 1:
+                //Abilities Button
+                usedAbilityIndex = 0;
+                usingPlayerMenu1 = false;
+                usingPlayerMenu2 = true;
+                    break;
+                case 2:
+                    //Items Button
+                    break;
+                case 3:
+                    //Flee button
+                    break;
+                default:
+                    break;
+            }        
+    }
+
+    IEnumerator PressSpace2()
+    {
+        yield return new WaitForEndOfFrame();
+        //selectingAbilitiesTarget = true;
+        usingPlayerMenu2 = false;
+        if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
+        {
+            if(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsOnArea)
+            {
+                selectingAbTgAreaEnemies = true;
+            }
+            else
+            {
+                selectingAbTgSingleEnemies = true;
+            }
+        }
+        else
+        {
+            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsOnArea)
+            {
+                selectingAbTgAreaAllies = true;
+            }
+            else
+            {
+                selectingAbTgSingleAllies = true;
+            }
+        }
+    }
+    IEnumerator SetExperiencePanel()
+    {
+        int expGained = 0;
+        for(int i = 0; i < MaxEnemyUnits; i++)
+        {
+            expGained += enemyUnits[i].GivenExp; 
+        }
+
+        expGainedText.text = "Experience gained : " + expGained;
+
+        for(int i = 0; i < maxPlayerUnits; i++)
+        {
+            chEXPHUDs[i].SetCharacterEXPHUD(playableUnits[i]);
+        }
+
+        yield return new WaitForSeconds(4f);
+
+
+        for (int i = 0; i < maxPlayerUnits; i++)
+        {
+            playableUnits[i].CurrentUnitEXP += expGained;
+            //Aqui comprobar si subimos de nivel (creo)
+            CheckIfLevelUp(playableUnits[i]);
+            chEXPHUDs[i].SetCharacterEXPHUD(playableUnits[i]);
+        }
+
+        combatEnded = true;
+    }
+
     #endregion
 }

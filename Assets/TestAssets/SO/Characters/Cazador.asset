@@ -22,6 +22,7 @@ MonoBehaviour:
   isPlayable: 1
   abilitiesList:
   - {fileID: 11400000, guid: c511787d973d2b4469502533a823b94f, type: 2}
+  - {fileID: 11400000, guid: 4becf8d0edb0cb941a5f0273c691ebae, type: 2}
   mana: 50
   characterIndex: 1
   characterLevel: 1
