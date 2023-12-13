@@ -244,6 +244,9 @@ public class CombatManager : MonoBehaviour
 
             playableUnits[i].CurrentUnitEXP = charactersList[i].CurrentEXP;
             playableUnits[i].LvlUpUnitEXP = charactersList[i].LevelUpEXP;
+
+            playableUnits[i].GetComponent<SpriteRenderer>().sprite = charactersList[i].Sprite;
+
         }
     }
 

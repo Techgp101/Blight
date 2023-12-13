@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Clerigo
   m_EditorClassIdentifier: 
   unitName: Clerigo
+  sprite: {fileID: 1429076403, guid: 1fad51c59911b8045ad306142e15c64e, type: 3}
   baseHealth: 2000
   baseAttack: 40
   baseMagicPower: 80
