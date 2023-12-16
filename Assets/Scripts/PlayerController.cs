@@ -5,10 +5,13 @@ using static Cinemachine.CinemachineImpulseManager.ImpulseEvent;
 
 public class PlayerController : MonoBehaviour
 {
-    public float velocidad;
-    public Rigidbody rb;
-    public SpriteRenderer sr;
-    public Animator animator;
+    [SerializeField] private float speed;
+    [SerializeField] private  Rigidbody rb;
+    [SerializeField] private SpriteRenderer sr;
+    [SerializeField] private Animator animator;
+
+    private float x, y;
+    private Vector3 directionMov;
     
     // Start is called before the first frame update
     void Start()
@@ -19,12 +22,17 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float x = Input.GetAxisRaw("Horizontal");
-        float y = Input.GetAxisRaw("Vertical");
-        Vector3 directionMov = new Vector3(x, 0, y);
-        rb.velocity = directionMov.normalized * velocidad;
+        Move();
 
         SetAnimator(x, y, directionMov);
+    }
+
+    void Move()
+    {
+        x = Input.GetAxisRaw("Horizontal");
+        y = Input.GetAxisRaw("Vertical");
+        directionMov = new Vector3(x, 0, y);
+        rb.velocity = directionMov.normalized * speed;
     }
 
     void SetAnimator(float x, float y, Vector3 directionMov)

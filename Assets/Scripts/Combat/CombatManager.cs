@@ -739,6 +739,13 @@ public class CombatManager : MonoBehaviour
 
     }
 
+    void FleeButton()
+    {
+        usingPlayerMenu1 = false;
+        menuPanel1.SetActive(false);
+        StartCoroutine(FleeCoroutine());
+    }
+
     void GameOverScreen()
     {
         gameOverPanel.SetActive(true);
@@ -825,6 +832,7 @@ public class CombatManager : MonoBehaviour
                     //Items Button
                     break;
                 case 3:
+                FleeButton();
                     //Flee button
                     break;
                 default:
@@ -860,6 +868,7 @@ public class CombatManager : MonoBehaviour
             }
         }
     }
+
     IEnumerator SetExperiencePanel()
     {
         int expGained = 0;
@@ -887,6 +896,28 @@ public class CombatManager : MonoBehaviour
         }
 
         combatEnded = true;
+    }
+
+    IEnumerator FleeCoroutine()
+    {
+        eventText.text = "Trying to flee...";
+        int random = Random.Range(0, 2);
+
+        yield return new WaitForSeconds(3f);
+
+        if(random == 0)
+        {
+            eventText.text = "You flee successfully";
+            yield return new WaitForSeconds(3f);
+            ReturnToPrevScene();
+        }
+        else
+        {
+            eventText.text = "You failed your flee attempt";
+            yield return new WaitForSeconds(3f);           
+            OnActionEnded();
+        }
+
     }
 
     #endregion
