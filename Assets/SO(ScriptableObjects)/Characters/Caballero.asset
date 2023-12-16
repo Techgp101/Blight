@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Caballero
   m_EditorClassIdentifier: 
   unitName: Caballero
-  sprite: {fileID: 548350751, guid: 1fad51c59911b8045ad306142e15c64e, type: 3}
+  sprite: {fileID: 21300000, guid: 6e9903c015973174f9929855abfcac76, type: 3}
   baseHealth: 3000
   baseAttack: 60
   baseMagicPower: 20
