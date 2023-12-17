@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: 1_Perro
   m_EditorClassIdentifier: 
   unitName: Perro
+  sprite: {fileID: 21300000, guid: 1832a5adf7c0f074c80a37f2506105dd, type: 3}
+  material: {fileID: 0}
   baseHealth: 500
   baseAttack: 50
   baseMagicPower: 20

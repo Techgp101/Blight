@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unitName: Cazador
   sprite: {fileID: 21300000, guid: d45ffa7387e534d44a02f029ff4020e3, type: 3}
+  material: {fileID: 2100000, guid: 316357e625cf55b46b7d86e692e6ff6c, type: 2}
   baseHealth: 2300
   baseAttack: 100
   baseMagicPower: 50

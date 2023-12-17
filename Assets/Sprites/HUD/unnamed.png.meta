@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 1fad51c59911b8045ad306142e15c64e
+guid: 51a5d6b90010fe54b92dd50ca66728d2
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -42,12 +42,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 50
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -103,106 +103,18 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: SPRITES_Base_Combat_0
-      rect:
-        serializedVersion: 2
-        x: 277
-        y: 1416
-        width: 412
-        height: 848
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b437f92d0f4cf2149a651a44dcca153b
-      internalID: 548350751
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SPRITES_Base_Combat_1
-      rect:
-        serializedVersion: 2
-        x: 1082
-        y: 1277
-        width: 432
-        height: 840
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d1a2645b062363e4ba15ea588d17a9cc
-      internalID: 818989262
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SPRITES_Base_Combat_2
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 135
-        width: 812
-        height: 889
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1e122bb3cb541a44590e1c446901a9da
-      internalID: -1449893378
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: SPRITES_Base_Combat_3
-      rect:
-        serializedVersion: 2
-        x: 1128
-        y: 180
-        width: 620
-        height: 843
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b25e9fd745335f748abde0778991cd33
-      internalID: 1429076403
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     physicsShape: []
     bones: []
-    spriteID: 977820e374a82c74493404087405e548
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable:
-      SPRITES_Base_Combat_2: -1449893378
-      SPRITES_Base_Combat_0: 548350751
-      SPRITES_Base_Combat_3: 1429076403
-      SPRITES_Base_Combat_1: 818989262
+    nameFileIdTable: {}
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

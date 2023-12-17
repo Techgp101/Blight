@@ -206,6 +206,8 @@ public class CombatManager : MonoBehaviour
             enemyUnits[i].GivenExp = enemiesList[unitIndex].GivenEXP;
 
             enemyUnits[i].AbilitiesList = enemiesList[unitIndex].AbilitiesList;
+
+            enemyUnits[i].GetComponent<SpriteRenderer>().sprite = enemiesList[unitIndex].Sprite;
         }
     }
 
@@ -246,6 +248,7 @@ public class CombatManager : MonoBehaviour
             playableUnits[i].LvlUpUnitEXP = charactersList[i].LevelUpEXP;
 
             playableUnits[i].GetComponent<SpriteRenderer>().sprite = charactersList[i].Sprite;
+            playableUnits[i].GetComponent<SpriteRenderer>().material = charactersList[i].Material;
 
         }
     }
@@ -907,7 +910,7 @@ public class CombatManager : MonoBehaviour
 
         if(random == 0)
         {
-            eventText.text = "You flee successfully";
+            eventText.text = "You escaped successfully";
             yield return new WaitForSeconds(3f);
             ReturnToPrevScene();
         }
