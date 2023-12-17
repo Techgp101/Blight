@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unitName: Gato
   sprite: {fileID: 21300000, guid: 62fd572f46e571047a04464afc71a9ca, type: 3}
-  material: {fileID: 0}
+  material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
   baseHealth: 3000
   baseAttack: 20
   baseMagicPower: 50

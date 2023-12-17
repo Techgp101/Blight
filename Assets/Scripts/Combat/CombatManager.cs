@@ -48,6 +48,8 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private Image[] enemiesArrowsArray = new Image[4];
     [SerializeField] private Image[] alliesArrowsArray = new Image[4];
 
+    [SerializeField] private SceneTransition sceneTr;
+
     public int MaxEnemyUnits { get => maxEnemyUnits; set => maxEnemyUnits = value; }
     public int MaxPlayerUnits { get => maxPlayerUnits; set => maxPlayerUnits = value; }
 #endregion
@@ -208,6 +210,7 @@ public class CombatManager : MonoBehaviour
             enemyUnits[i].AbilitiesList = enemiesList[unitIndex].AbilitiesList;
 
             enemyUnits[i].GetComponent<SpriteRenderer>().sprite = enemiesList[unitIndex].Sprite;
+            enemyUnits[i].GetComponent<SpriteRenderer>().material = enemiesList[unitIndex].Material;
         }
     }
 
@@ -767,7 +770,10 @@ public class CombatManager : MonoBehaviour
     void ReturnToPrevScene()
     {
         //get previous scene and send the player
-        SceneManager.LoadScene(currentZone);
+        //Scene auxScene = SceneManager.GetSceneByBuildIndex(currentZone);
+        //auxScene.
+        //SceneManager.LoadScene(currentZone);
+        sceneTr.FadeToScene("SnowWorld");
     }
 
     #endregion 
