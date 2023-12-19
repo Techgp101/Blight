@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd8bebb9df490c4c958f00879045e4e, type: 3}
+  m_Name: 3_Dafoe
+  m_EditorClassIdentifier: 
+  unitName: Dafoe
+  sprite: {fileID: 21300000, guid: e2ebbe1ea4ba1d24c8c1743571c125b4, type: 3}
+  material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
+  baseHealth: 3000
+  baseAttack: 30
+  baseMagicPower: 5
+  baseDefense: 1
+  baseMagicDefense: 1
+  baseSpeed: 1000
+  isPlayable: 0
+  abilitiesList:
+  - {fileID: 11400000, guid: c4b8c80601144e34b913c0e5a223052e, type: 2}
+  - {fileID: 11400000, guid: 0bcf225246ec14942a4ac4fcc5bb77d6, type: 2}
+  - {fileID: 11400000, guid: 1656da7c1e6e1f44191be6711d869a24, type: 2}
+  - {fileID: 11400000, guid: ab71cf91203377a419f3910bb62bb558, type: 2}
+  - {fileID: 11400000, guid: 2ed7136c66365df4996653a5182b966f, type: 2}
+  unitID: 3
+  description: William Dafoe
+  givenEXP: 200

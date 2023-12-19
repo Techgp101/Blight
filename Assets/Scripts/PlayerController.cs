@@ -10,21 +10,25 @@ public class PlayerController : MonoBehaviour
     private SpriteRenderer sr;
     [SerializeField] private Animator animator;
 
-    [SerializeField] private float posX, posY, posZ;
+    private float posX, posY, posZ;
 
-    [SerializeField] private float x, y;
+    private float x, y;
     private Vector3 directionMov;
 
     [SerializeField] private bool walking = false, door1 = false, door2 = false, key1 = false;
     [SerializeField] private int intKey1 = 0;
-    [SerializeField] GameObject eCanvas, panelBossFight;
-    
+    [SerializeField] private int zoneIn = 1;
+    [SerializeField] private GameObject eCanvas, panelBossFight;
+    [SerializeField] private SceneTransition sceneTr;
+
     // Start is called before the first frame update
     void Start()
     {
         rb = gameObject.GetComponent<Rigidbody>();
         GetPlayerPrefs();
         transform.position = new Vector3(posX, posY, posZ);
+        PlayerPrefs.SetInt("currentZone", 1);
+        PlayerPrefs.Save();
     }
 
     // Update is called once per frame
@@ -53,6 +57,10 @@ public class PlayerController : MonoBehaviour
             if(Input.GetKeyDown(KeyCode.E))
             {
                 intKey1 = 1;
+                PlayerPrefs.SetInt("currentZone", 2);
+                PlayerPrefs.Save();
+                SetPlayerPrefs();
+                sceneTr.FadeToScene("CombatScene");
             }
         }
 
@@ -69,9 +77,13 @@ public class PlayerController : MonoBehaviour
         {
             if(Input.GetKeyDown(KeyCode.E))
             {
-                panelBossFight.SetActive(true);
-                eCanvas.SetActive(false);
-                Time.timeScale = 0f;
+                //panelBossFight.SetActive(true);
+                //eCanvas.SetActive(false);
+                //Time.timeScale = 0f;
+                PlayerPrefs.SetInt("currentZone", 3);
+                PlayerPrefs.Save();
+                SetPlayerPrefs();
+                sceneTr.FadeToScene("CombatScene");
             }            
         }
     }

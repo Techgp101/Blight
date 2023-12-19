@@ -2688,7 +2688,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -136, y: -36}
+  m_AnchoredPosition: {x: -262, y: 51}
   m_SizeDelta: {x: -594.3387, y: -145.761}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &492272152
@@ -6127,7 +6127,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxEnemyUnits: 0
   maxPlayerUnits: 0
-  currentZone: 1
+  currentZone: 3
+  posX: 0
   enemyUnits:
   - {fileID: 358185276}
   - {fileID: 1354425372}
@@ -6142,6 +6143,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9d6a542e60747fb45826b91f7e5bea5d, type: 2}
   - {fileID: 11400000, guid: 7cb54a2c8f165a844a8ed2db4d34c0ee, type: 2}
   - {fileID: 11400000, guid: a1c6104066f46f143a6963f1b942113a, type: 2}
+  - {fileID: 11400000, guid: 81a401a0775c1854b96c460c07573ad3, type: 2}
+  - {fileID: 11400000, guid: 60670d038923fef46ae0e293805393e2, type: 2}
+  - {fileID: 11400000, guid: 6a0c31f7c8bd57c46bdbae9abb71938c, type: 2}
   charactersList:
   - {fileID: 11400000, guid: a5b2c079764a1fb49b7111db52ac265e, type: 2}
   - {fileID: 11400000, guid: f2539dc9606581e439b0f875dfef4f30, type: 2}
@@ -10632,7 +10636,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -123, y: -51}
+  m_AnchoredPosition: {x: -249, y: 35.999985}
   m_SizeDelta: {x: -604.515, y: -145.761}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1790400058

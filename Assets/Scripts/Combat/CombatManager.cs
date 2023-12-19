@@ -13,6 +13,8 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private int maxPlayerUnits;
     [SerializeField] private int currentZone;
 
+    [SerializeField] private float posX; 
+
 
     [SerializeField] private EnemyUnit[] enemyUnits = new EnemyUnit[4];
     [SerializeField] private PlayableUnit[] playableUnits = new PlayableUnit[4];
@@ -56,6 +58,8 @@ public class CombatManager : MonoBehaviour
 
     void Awake()
     {
+        currentZone = PlayerPrefs.GetInt("currentZone");
+        posX = PlayerPrefs.GetFloat("posX");
         maxEnemyUnits = Random.Range(2, 5);
         maxPlayerUnits = 4;
         DeactivateExtraUnits();
