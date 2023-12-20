@@ -6128,7 +6128,6 @@ MonoBehaviour:
   maxEnemyUnits: 0
   maxPlayerUnits: 0
   currentZone: 3
-  posX: 0
   enemyUnits:
   - {fileID: 358185276}
   - {fileID: 1354425372}
@@ -6224,6 +6223,9 @@ MonoBehaviour:
   - {fileID: 184042986}
   - {fileID: 431247397}
   sceneTr: {fileID: 1386108307}
+  meteorVFX: {fileID: 0}
+  meteorVFX2: {fileID: 8901190800155999946, guid: bf021f0645affcc47a7539659cb16dc9,
+    type: 3}
 --- !u!1 &1063888212
 GameObject:
   m_ObjectHideFlags: 0
