@@ -6223,7 +6223,7 @@ MonoBehaviour:
   - {fileID: 184042986}
   - {fileID: 431247397}
   sceneTr: {fileID: 1386108307}
-  meteorVFX: {fileID: 0}
+  dataCtrlSO: {fileID: 11400000, guid: c89c4a5f915e43849a962e0d48f54458, type: 2}
   meteorVFX2: {fileID: 8901190800155999946, guid: bf021f0645affcc47a7539659cb16dc9,
     type: 3}
 --- !u!1 &1063888212

@@ -52,6 +52,7 @@ public class CombatManager : MonoBehaviour
 
     [SerializeField] private SceneTransition sceneTr;
 
+    [SerializeField] private DataControllerSO dataCtrlSO;
     //[SerializeField] private VisualEffectAsset meteorVFX;
     [SerializeField] private VisualEffect meteorVFX2;
 
@@ -61,9 +62,10 @@ public class CombatManager : MonoBehaviour
 
     void Awake()
     {
-        currentZone = PlayerPrefs.GetInt("currentZone");
+        currentZone = dataCtrlSO.CurrentPlayerZone;
+
         maxEnemyUnits = Random.Range(2, 5);
-        maxPlayerUnits = 3;
+        maxPlayerUnits = 4;
         DeactivateExtraUnits();
         InitializeEnemies();
         InitializeCharacters();      
@@ -315,6 +317,7 @@ public class CombatManager : MonoBehaviour
         }
         else
         {
+            usedAbilityIndex = 0;
             if (unitsList[unitsListIndex].IsPlayable)
             {
                 ResetAbilitiesButtons();

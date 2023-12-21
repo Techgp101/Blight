@@ -10,58 +10,66 @@ public class PlayerController : MonoBehaviour
     private SpriteRenderer sr;
     [SerializeField] private Animator animator;
 
-    private float posX, posY, posZ;
-
     private float x, y;
     private Vector3 directionMov;
 
-    [SerializeField] private bool walking = false, door1 = false, door2 = false, key1 = false;
-    [SerializeField] private int intKey1 = 0;
-    [SerializeField] private int zoneIn = 1;
+    [SerializeField] private bool walking = false, door1 = false, door2 = false;
+    [SerializeField] private bool canMove = true;
+
     [SerializeField] private GameObject eCanvas, panelBossFight;
     [SerializeField] private SceneTransition sceneTr;
+
+    [SerializeField] private DataControllerSO dataCtrlSO;
+
+    public DataControllerSO DataCtrlSO { get => dataCtrlSO; set => dataCtrlSO = value; }
+    public bool CanMove { get => canMove; set => canMove = value; }
 
     // Start is called before the first frame update
     void Start()
     {
         rb = gameObject.GetComponent<Rigidbody>();
-        GetPlayerPrefs();
-        transform.position = new Vector3(posX, posY, posZ);
-        PlayerPrefs.SetInt("currentZone", 1);
-        PlayerPrefs.Save();
+
+        dataCtrlSO.CurrentPlayerZone = 1;
+        transform.position = dataCtrlSO.PlayerPosition;
+
+        canMove = true;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(Time.timeScale > 0)
+        if(canMove)
         {
             Move();
         }
-
-        if(rb.velocity.magnitude == 0)
-        {
-            walking = false;
-        }
-        else
-        {
-            walking = true;
-        }
-
-        //SetAnimator(x, y, directionMov);
-
+        
         SetAnimantor2();
 
         if(door1)
         {
             if(Input.GetKeyDown(KeyCode.E))
             {
-                intKey1 = 1;
-                PlayerPrefs.SetInt("currentZone", 2);
-                PlayerPrefs.Save();
-                SetPlayerPrefs();
+                canMove = false;
+
+                dataCtrlSO.GotKey = true;
+                dataCtrlSO.CurrentPlayerZone = 2;
+                dataCtrlSO.PlayerPosition = transform.position;
+
                 sceneTr.FadeToScene("CombatScene");
             }
+        }
+
+        if(door2 && dataCtrlSO.GotKey == true)
+        {
+            if(Input.GetKeyDown(KeyCode.E))
+            {
+                canMove = false;
+
+                dataCtrlSO.CurrentPlayerZone = 3;
+                dataCtrlSO.PlayerPosition = transform.position;
+
+                sceneTr.FadeToScene("CombatScene");
+            }            
         }
 
         if(door1 || door2)
@@ -71,20 +79,6 @@ public class PlayerController : MonoBehaviour
         else
         {
             eCanvas.SetActive(false);
-        }
-
-        if(door2 && intKey1 == 1)
-        {
-            if(Input.GetKeyDown(KeyCode.E))
-            {
-                //panelBossFight.SetActive(true);
-                //eCanvas.SetActive(false);
-                //Time.timeScale = 0f;
-                PlayerPrefs.SetInt("currentZone", 3);
-                PlayerPrefs.Save();
-                SetPlayerPrefs();
-                sceneTr.FadeToScene("CombatScene");
-            }            
         }
     }
 
@@ -96,34 +90,19 @@ public class PlayerController : MonoBehaviour
         rb.velocity = directionMov.normalized * speed;
     }
 
-    void SetAnimator(float x, float y, Vector3 directionMov)
-    {
-       animator.SetFloat("Horizontal", x);
-       animator.SetFloat("Vertical", y);
-       animator.SetFloat("Speed", directionMov.sqrMagnitude);
-    }
-
     void SetAnimantor2()
     {
+        if (rb.velocity.magnitude == 0)
+        {
+            walking = false;
+        }
+        else
+        {
+            walking = true;
+        }
+
         animator.SetBool("walking", walking);
         animator.SetFloat("x", x);
-    }
-
-    public void SetPlayerPrefs()
-    {
-        PlayerPrefs.SetFloat("posX", transform.position.x);
-        PlayerPrefs.SetFloat("posY", transform.position.y);
-        PlayerPrefs.SetFloat("posZ", transform.position.z);
-        PlayerPrefs.SetInt("key1", intKey1);
-        PlayerPrefs.Save();
-    }
-
-    void GetPlayerPrefs()
-    {
-        posX = PlayerPrefs.GetFloat("posX");
-        posY = PlayerPrefs.GetFloat("posY");
-        posZ = PlayerPrefs.GetFloat("posZ");
-        intKey1 = PlayerPrefs.GetInt("key1");
     }
 
     private void OnTriggerEnter(Collider other)

@@ -22,9 +22,11 @@ public class EncounterManager : MonoBehaviour
             int random = Random.Range(0, 3);
             if(random == 0)
             {
-                player.SetPlayerPrefs();
+                GetComponentInParent<PlayerController>().CanMove = false;
+
+                GetComponentInParent<PlayerController>().DataCtrlSO.PlayerPosition = GetComponentInParent<PlayerController>().transform.position;
+
                 sceneTr.FadeToScene("CombatScene");
-                //SceneManager.LoadScene("CombatScene");
             }
             encounterTimer = 0;
         }
