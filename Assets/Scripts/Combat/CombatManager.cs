@@ -53,8 +53,6 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private SceneTransition sceneTr;
 
     [SerializeField] private DataControllerSO dataCtrlSO;
-    //[SerializeField] private VisualEffectAsset meteorVFX;
-    [SerializeField] private VisualEffect meteorVFX2;
 
     public int MaxEnemyUnits { get => maxEnemyUnits; set => maxEnemyUnits = value; }
     public int MaxPlayerUnits { get => maxPlayerUnits; set => maxPlayerUnits = value; }
@@ -80,11 +78,7 @@ public class CombatManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.Alpha1))
-        {
-            Instantiate(meteorVFX2);
-            meteorVFX2.Play();
-        }
+
         if(usingPlayerMenu1)
         {
             menuPanel1.SetActive(true);
