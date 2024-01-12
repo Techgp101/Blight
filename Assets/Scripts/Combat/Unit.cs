@@ -26,7 +26,7 @@ public abstract class Unit : MonoBehaviour
     [SerializeField] int currentSpeed;
     [SerializeField] int initialSpeed;
 
-    private enum State { NONE, POISON, SLEEP, CORRUPTED }
+    private enum State { POISON, SLEEP, CORRUPTED }
 
     [SerializeField] List<State> unitStates = new List<State>();
 
@@ -65,6 +65,10 @@ public abstract class Unit : MonoBehaviour
 
     private void Update()
     {
+        if(Input.GetKeyDown(KeyCode.O))
+        {
+            unitStates.Add(State.POISON);
+        }
         if(Input.GetKeyDown(KeyCode.L))
         {
             unitStates.Remove(State.POISON);
