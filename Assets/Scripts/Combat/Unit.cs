@@ -26,6 +26,10 @@ public abstract class Unit : MonoBehaviour
     [SerializeField] int currentSpeed;
     [SerializeField] int initialSpeed;
 
+    private enum State { NONE, POISON, SLEEP, CORRUPTED }
+
+    [SerializeField] List<State> unitStates = new List<State>();
+
     [SerializeField] private bool isPlayable;
 
     [SerializeField] CombatManager combatManager;
@@ -53,9 +57,28 @@ public abstract class Unit : MonoBehaviour
 
     private void Start()
     {
+        unitStates.Add(State.POISON);
+        unitStates.Add(State.SLEEP);
+        unitStates.Add(State.CORRUPTED);
         
     }
- 
+
+    private void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.L))
+        {
+            unitStates.Remove(State.POISON);
+        }
+        if (Input.GetKeyDown(KeyCode.K))
+        {
+            unitStates.Remove(State.SLEEP);
+        }
+        if (Input.GetKeyDown(KeyCode.J))
+        {
+            unitStates.Remove(State.CORRUPTED);
+        }
+    }
+
     public void OnAction(ref int usedAbilityIndex, int targetIndex, Transform _enemyTr, Transform _enemyTr2, Transform _enemyTr3, Transform _enemyTr4, Transform _playerTr, Transform _playerTr2, Transform _playerTr3, Transform _playerTr4)
     {
         if(isPlayable == true)

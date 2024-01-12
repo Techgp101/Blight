@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
+  m_IndirectSpecularColor: {r: 0.17186645, g: 0.20550376, b: 0.24453907, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -182,6 +182,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
+  unitStates: 
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -1430,6 +1431,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
+  unitStates: 
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -1680,8 +1682,9 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
+  unitStates: 
   isPlayable: 0
-  combatManager: {fileID: 0}
+  combatManager: {fileID: 1045800422}
   abilitiesList: []
   unitLevel: 0
   currentUnitEXP: 0
@@ -2017,6 +2020,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
+  unitStates: 
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -2619,6 +2623,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
+  unitStates: 
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -3042,6 +3047,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
+  unitStates: 
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -3844,8 +3850,9 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
+  unitStates: 
   isPlayable: 0
-  combatManager: {fileID: 0}
+  combatManager: {fileID: 1045800422}
   abilitiesList: []
   unitLevel: 0
   currentUnitEXP: 0
@@ -5539,6 +5546,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
+  unitStates: 
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -6504,6 +6512,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
+  unitStates: 
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -7440,6 +7449,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
+  unitStates: 
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -10150,6 +10160,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
+  unitStates: 
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -12233,8 +12244,9 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
+  unitStates: 
   isPlayable: 0
-  combatManager: {fileID: 0}
+  combatManager: {fileID: 1045800422}
   abilitiesList: []
   unitLevel: 0
   currentUnitEXP: 0
@@ -12499,6 +12511,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
+  unitStates: 
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -12603,6 +12616,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
+  unitStates: 
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -12745,8 +12759,9 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
+  unitStates: 
   isPlayable: 0
-  combatManager: {fileID: 0}
+  combatManager: {fileID: 1045800422}
   abilitiesList: []
   unitLevel: 0
   currentUnitEXP: 0
@@ -13047,6 +13062,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
+  unitStates: 
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
