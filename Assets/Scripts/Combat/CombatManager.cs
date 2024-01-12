@@ -61,6 +61,14 @@ public class CombatManager : MonoBehaviour
     void Awake()
     {
         currentZone = dataCtrlSO.CurrentPlayerZone;
+        if(currentZone == 1)
+        {
+
+        }
+        else
+        {
+            currentZone = 2;
+        }
 
         maxEnemyUnits = Random.Range(2, 5);
         maxPlayerUnits = 4;
