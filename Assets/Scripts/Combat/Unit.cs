@@ -30,7 +30,8 @@ public abstract class Unit : MonoBehaviour
 
     //[SerializeField] List<Status> unitStatuses = new List<Status>();
 
-    [SerializeField] private List<Status> statusList;
+    //[SerializeField] private List<Status> statusList;
+    [SerializeField] private List<StatusAbilitySO.StatusType> statusList;
 
     [SerializeField] private bool isPlayable;
 
@@ -55,21 +56,14 @@ public abstract class Unit : MonoBehaviour
     public int MaxHP { get => maxHP; set => maxHP = value; }
     public bool IsPlayable { get => isPlayable; set => isPlayable = value; }
     public List<AbilitySO> AbilitiesList { get => abilitiesList; set => abilitiesList = value; }
-    public List<Status> StatusList { get => statusList; set => statusList = value; }
+    public List<StatusAbilitySO.StatusType> StatusList { get => statusList; set => statusList = value; }
+
+    //public List<StatusSO> StatusList { get => statusList; set => statusList = value; }
+
+    //public List<Status> StatusList { get => statusList; set => statusList = value; }
 
     //public List<Status> UnitStatuses { get => unitStatuses; set => unitStatuses = value; }
     #endregion
-
-    private void Start()
-    {
-        
-        
-    }
-
-    private void Update()
-    {
-        
-    }
 
     public void OnAction(ref int usedAbilityIndex, int targetIndex, Transform _enemyTr, Transform _enemyTr2, Transform _enemyTr3, Transform _enemyTr4, Transform _playerTr, Transform _playerTr2, Transform _playerTr3, Transform _playerTr4)
     {

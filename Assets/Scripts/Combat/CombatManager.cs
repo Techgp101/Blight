@@ -320,6 +320,18 @@ public class CombatManager : MonoBehaviour
         else
         {
             usedAbilityIndex = 0;
+
+            unitsList[unitsListIndex].CurrentAttack = unitsList[unitsListIndex].InitialAttack;
+            for (int i = 0; i < unitsList[unitsListIndex].StatusList.Count; i++)
+            {
+                if (unitsList[unitsListIndex].StatusList[i] == StatusAbilitySO.StatusType.BURNT)
+                {
+                    unitsList[unitsListIndex].CurrentAttack = unitsList[unitsListIndex].InitialAttack / 2;
+                    unitsList[unitsListIndex].StatusList.Remove(StatusAbilitySO.StatusType.BURNT);
+                    i = unitsList[unitsListIndex].StatusList.Count;
+                }
+            }
+
             if (unitsList[unitsListIndex].IsPlayable)
             {
                 ResetAbilitiesButtons();
@@ -370,7 +382,15 @@ public class CombatManager : MonoBehaviour
     {
         // AQUI COMPROBAR LOS ESTADOS DE DESPUES DE TU TURNO
 
-        
+        for (int i = 0; i < unitsList[unitsListIndex].StatusList.Count; i++)
+        {
+            if (unitsList[unitsListIndex].StatusList[i] == StatusAbilitySO.StatusType.POISONED)
+            {
+                unitsList[unitsListIndex].CurrentHP -= 100;
+                unitsList[unitsListIndex].StatusList.Remove(StatusAbilitySO.StatusType.POISONED);
+                i = unitsList[unitsListIndex].StatusList.Count;
+            }
+        }
         
 
         ManageUnitsHps();

@@ -20,4 +20,4 @@ MonoBehaviour:
   usesMana: 0
   manaCost: 0
   addedTurns: 3
-  poisonAbility: 1
+  statusName: 0
