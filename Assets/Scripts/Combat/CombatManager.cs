@@ -368,6 +368,11 @@ public class CombatManager : MonoBehaviour
 
     void OnActionEnded()
     {
+        // AQUI COMPROBAR LOS ESTADOS DE DESPUES DE TU TURNO
+
+        
+        
+
         ManageUnitsHps();
         SetCharactersHUDs();
 

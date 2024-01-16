@@ -182,7 +182,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
-  unitStates: 
+  statusList: []
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -1431,7 +1431,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
-  unitStates: 
+  statusList: []
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -1682,7 +1682,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
-  unitStates: 
+  statusList: []
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -2020,7 +2020,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
-  unitStates: 
+  statusList: []
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -2623,7 +2623,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
-  unitStates: 
+  statusList: []
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -3047,7 +3047,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
-  unitStates: 
+  statusList: []
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -3850,7 +3850,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
-  unitStates: 
+  statusList: []
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -5546,7 +5546,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
-  unitStates: 
+  statusList: []
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -6512,7 +6512,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
-  unitStates: 
+  statusList: []
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -7449,7 +7449,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
-  unitStates: 
+  statusList: []
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -10160,7 +10160,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
-  unitStates: 
+  statusList: []
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -12244,7 +12244,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
-  unitStates: 
+  statusList: []
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -12511,7 +12511,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
-  unitStates: 
+  statusList: []
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -12616,7 +12616,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
-  unitStates: 
+  statusList: []
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -12759,7 +12759,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
-  unitStates: 
+  statusList: []
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
@@ -13062,7 +13062,7 @@ MonoBehaviour:
   initialMagicDefense: 0
   currentSpeed: 0
   initialSpeed: 0
-  unitStates: 
+  statusList: []
   isPlayable: 0
   combatManager: {fileID: 1045800422}
   abilitiesList: []
