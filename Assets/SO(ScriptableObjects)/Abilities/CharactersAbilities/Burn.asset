@@ -9,15 +9,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 77b3937ad11f65548a82aa74695e098c, type: 3}
-  m_Name: Placaje
+  m_Script: {fileID: 11500000, guid: cbbb2472f40c3564a865003db9fce2f3, type: 3}
+  m_Name: Burn
   m_EditorClassIdentifier: 
-  abilityName: Placaje
-  abilityDescription: Pega con su cuerpo al enemigo
+  abilityName: Burn
+  abilityDescription: It burns, Ouch!
   isTargetingEnemies: 1
   isOnArea: 0
   isSelfCast: 0
-  usesMana: 1
-  manaCost: 10
-  abilityDamage: 50
-  magicAttack: 0
+  usesMana: 0
+  manaCost: 0
+  addedTurns: 2
+  statusName: 2

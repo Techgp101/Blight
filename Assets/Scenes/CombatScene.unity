@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.1718662, g: 0.20550337, b: 0.2445387, a: 1}
+  m_IndirectSpecularColor: {r: 0.17186645, g: 0.20550376, b: 0.24453907, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -1110,7 +1110,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -105, y: 71}
+  m_AnchoredPosition: {x: -113, y: 71}
   m_SizeDelta: {x: 59.538, y: 59.538}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &184042985
@@ -2385,7 +2385,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -80, y: 81}
+  m_AnchoredPosition: {x: -69, y: 81}
   m_SizeDelta: {x: 59.538, y: 59.538}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &456048811
@@ -6158,6 +6158,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 81a401a0775c1854b96c460c07573ad3, type: 2}
   - {fileID: 11400000, guid: 60670d038923fef46ae0e293805393e2, type: 2}
   - {fileID: 11400000, guid: 6a0c31f7c8bd57c46bdbae9abb71938c, type: 2}
+  - {fileID: 11400000, guid: 529752707706f0042a093f6090f59da7, type: 2}
   charactersList:
   - {fileID: 11400000, guid: a5b2c079764a1fb49b7111db52ac265e, type: 2}
   - {fileID: 11400000, guid: f2539dc9606581e439b0f875dfef4f30, type: 2}
@@ -7006,7 +7007,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1243823461}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7618,7 +7619,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -213, y: 24}
+  m_AnchoredPosition: {x: -243, y: 89}
   m_SizeDelta: {x: 59.538, y: 59.538}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1365490156
@@ -9186,7 +9187,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -146, y: 53}
+  m_AnchoredPosition: {x: -198, y: 71}
   m_SizeDelta: {x: 59.538, y: 59.538}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1625598495

@@ -9,15 +9,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbbb2472f40c3564a865003db9fce2f3, type: 3}
-  m_Name: Toxica
+  m_Script: {fileID: 11500000, guid: 77b3937ad11f65548a82aa74695e098c, type: 3}
+  m_Name: Lightning Bolt
   m_EditorClassIdentifier: 
-  abilityName: Toxica
-  abilityDescription: La mas toxica
+  abilityName: Lightning Bolt
+  abilityDescription: Attacks with a lightning bolt dealing damage to a single enemy
   isTargetingEnemies: 1
-  isOnArea: 1
+  isOnArea: 0
   isSelfCast: 0
-  usesMana: 0
-  manaCost: 0
-  addedTurns: 3
-  statusName: 0
+  usesMana: 1
+  manaCost: 25
+  abilityDamage: 60
+  magicAttack: 1

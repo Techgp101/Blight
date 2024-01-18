@@ -16,19 +16,27 @@ public class EncounterManager : MonoBehaviour
 
     void Update()
     {
-        encounterTimer += Time.deltaTime;
-        if(encounterTimer >= 7)
+        //encounterTimer += Time.deltaTime;
+        //if(encounterTimer >= 7)
+        //{
+        //    int random = Random.Range(0, 3);
+        //    if(random == 0)
+        //    {
+        //        GetComponentInParent<PlayerController>().CanMove = false;
+
+        //        GetComponentInParent<PlayerController>().DataCtrlSO.PlayerPosition = GetComponentInParent<PlayerController>().transform.position;
+
+        //        sceneTr.FadeToScene("CombatScene");
+        //    }
+        //    encounterTimer = 0;
+        //}
+        if(Input.GetKeyDown(KeyCode.J))
         {
-            int random = Random.Range(0, 3);
-            if(random == 0)
-            {
-                GetComponentInParent<PlayerController>().CanMove = false;
+            GetComponentInParent<PlayerController>().CanMove = false;
 
-                GetComponentInParent<PlayerController>().DataCtrlSO.PlayerPosition = GetComponentInParent<PlayerController>().transform.position;
+            GetComponentInParent<PlayerController>().DataCtrlSO.PlayerPosition = GetComponentInParent<PlayerController>().transform.position;
 
-                sceneTr.FadeToScene("CombatScene");
-            }
-            encounterTimer = 0;
+            sceneTr.FadeToScene("CombatScene");
         }
     }
 }

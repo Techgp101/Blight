@@ -10,20 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bd8bebb9df490c4c958f00879045e4e, type: 3}
-  m_Name: 1_Pajaro
+  m_Name: Evil Shaman
   m_EditorClassIdentifier: 
-  unitName: Pajaro
-  sprite: {fileID: 21300000, guid: e42c60fc15707ce4882df81f2eb37c10, type: 3}
-  material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
-  baseHealth: 400
-  baseAttack: 30
+  unitName: Evil Shaman
+  sprite: {fileID: 21300000, guid: 6f7aa4633ade1cf41b07df411e315dfc, type: 3}
+  material: {fileID: 2100000, guid: 6c166a79ec58f504681b78177c4e289e, type: 2}
+  baseHealth: 1000
+  baseAttack: 10
   baseMagicPower: 30
-  baseDefense: 30
-  baseMagicDefense: 30
-  baseSpeed: 500
+  baseDefense: 10
+  baseMagicDefense: 40
+  baseSpeed: 70
   isPlayable: 0
   abilitiesList:
-  - {fileID: 11400000, guid: 1656da7c1e6e1f44191be6711d869a24, type: 2}
+  - {fileID: 11400000, guid: 369060a2f2f5f8b48ae5efdd619058c9, type: 2}
   unitID: 1
-  description: Pajra treinta
-  givenEXP: 20
+  description: 
+  givenEXP: 50

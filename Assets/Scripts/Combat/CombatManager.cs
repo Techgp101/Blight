@@ -337,7 +337,7 @@ public class CombatManager : MonoBehaviour
                 ResetAbilitiesButtons();
                 usingPlayerMenu1 = true;
                 usingPlayerMenu2 = false;
-                eventText.text = "Turno de " + unitsList[unitsListIndex].UnitName;
+                eventText.text = unitsList[unitsListIndex].UnitName + "'s Turn";
             }
             else
             {
@@ -427,7 +427,7 @@ public class CombatManager : MonoBehaviour
 
         //arrayButtons[0].GetComponentInChildren<TextMeshProUGUI>().text = "pingo";
 
-        menuArrow.rectTransform.position = arrayButtons[usedAbilityIndex].position + new Vector3 (1, 0, 0) * -90;
+        menuArrow.rectTransform.position = arrayButtons[usedAbilityIndex].position + new Vector3 (1, 0, 0) * -140;
 
         if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
         {
@@ -826,7 +826,7 @@ public class CombatManager : MonoBehaviour
         MixPlayersEnemies();
         SetTurnOrder();
 
-        eventText.text = "Han aparesido enemigos";
+        eventText.text = "Enemies appeared!";
 
         yield return new WaitForSeconds(3f);
 
@@ -957,7 +957,7 @@ public class CombatManager : MonoBehaviour
 
         if(random == 0)
         {
-            eventText.text = "You escaped successfully";
+            eventText.text = "You fled successfully";
             yield return new WaitForSeconds(3f);
             ReturnToPrevScene();
         }

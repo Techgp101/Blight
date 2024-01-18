@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cbbb2472f40c3564a865003db9fce2f3, type: 3}
-  m_Name: TePutoQuemo
+  m_Name: Toxic
   m_EditorClassIdentifier: 
-  abilityName: Te quemo
-  abilityDescription: Te quema
+  abilityName: Toxic
+  abilityDescription: La mas toxica
   isTargetingEnemies: 1
-  isOnArea: 0
+  isOnArea: 1
   isSelfCast: 0
   usesMana: 0
   manaCost: 0
-  addedTurns: 1
-  statusName: 2
+  addedTurns: 3
+  statusName: 0

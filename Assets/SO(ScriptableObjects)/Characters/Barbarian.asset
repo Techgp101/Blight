@@ -10,17 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 83111ffd5bcc00f4b9254382576f286f, type: 3}
-  m_Name: Cazador
+  m_Name: Barbarian
   m_EditorClassIdentifier: 
-  unitName: Cazador
+  unitName: Barbarian
   sprite: {fileID: 21300000, guid: d45ffa7387e534d44a02f029ff4020e3, type: 3}
   material: {fileID: 2100000, guid: 316357e625cf55b46b7d86e692e6ff6c, type: 2}
-  baseHealth: 2300
+  baseHealth: 2500
   baseAttack: 100
   baseMagicPower: 50
   baseDefense: 60
   baseMagicDefense: 60
-  baseSpeed: 90
+  baseSpeed: 70
   isPlayable: 1
   abilitiesList:
   - {fileID: 11400000, guid: c511787d973d2b4469502533a823b94f, type: 2}

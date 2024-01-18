@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 83111ffd5bcc00f4b9254382576f286f, type: 3}
-  m_Name: Clerigo
+  m_Name: Cleric
   m_EditorClassIdentifier: 
-  unitName: Clerigo
+  unitName: Cleric
   sprite: {fileID: 21300000, guid: 71e824a4a5e9a2f448f10d772b7801c7, type: 3}
   material: {fileID: 2100000, guid: 7ded5b1629b9fac4083a6efea41dab96, type: 2}
   baseHealth: 2000
@@ -20,7 +20,7 @@ MonoBehaviour:
   baseMagicPower: 80
   baseDefense: 50
   baseMagicDefense: 60
-  baseSpeed: 30
+  baseSpeed: 80
   isPlayable: 1
   abilitiesList:
   - {fileID: 11400000, guid: d890b0e1285d7fe47983dab665603584, type: 2}

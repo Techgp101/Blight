@@ -10,21 +10,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bd8bebb9df490c4c958f00879045e4e, type: 3}
-  m_Name: 2_PibeCalavera2
+  m_Name: Undead Warrior
   m_EditorClassIdentifier: 
-  unitName: Skull pibe
-  sprite: {fileID: 21300000, guid: 6f7aa4633ade1cf41b07df411e315dfc, type: 3}
+  unitName: Undead Warrior
+  sprite: {fileID: 21300000, guid: 8f861dd411be2994c9be922c2ddfc6e9, type: 3}
   material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
-  baseHealth: 2000
-  baseAttack: 5
-  baseMagicPower: 30
+  baseHealth: 2500
+  baseAttack: 30
+  baseMagicPower: 5
   baseDefense: 1
   baseMagicDefense: 1
-  baseSpeed: 10
+  baseSpeed: 20
   isPlayable: 0
   abilitiesList:
-  - {fileID: 11400000, guid: ae943bdece3d9bd4781df0db0ed84b59, type: 2}
-  - {fileID: 11400000, guid: c5f99386ae803d24daa4a6ef3ec56a17, type: 2}
+  - {fileID: 11400000, guid: c4b8c80601144e34b913c0e5a223052e, type: 2}
+  - {fileID: 11400000, guid: 0bcf225246ec14942a4ac4fcc5bb77d6, type: 2}
   unitID: 2
-  description: "Un se\xF1or muy malo"
-  givenEXP: 30
+  description: "Se\xF1or calavera muy mala honda"
+  givenEXP: 40

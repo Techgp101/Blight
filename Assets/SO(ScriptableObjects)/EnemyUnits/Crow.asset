@@ -10,20 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bd8bebb9df490c4c958f00879045e4e, type: 3}
-  m_Name: 1_Gato
+  m_Name: Crow
   m_EditorClassIdentifier: 
-  unitName: Gato
-  sprite: {fileID: 21300000, guid: 62fd572f46e571047a04464afc71a9ca, type: 3}
+  unitName: Crow
+  sprite: {fileID: 21300000, guid: 1832a5adf7c0f074c80a37f2506105dd, type: 3}
   material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
-  baseHealth: 3000
-  baseAttack: 20
-  baseMagicPower: 50
-  baseDefense: 15
-  baseMagicDefense: 35
-  baseSpeed: 200
+  baseHealth: 700
+  baseAttack: 50
+  baseMagicPower: 20
+  baseDefense: 40
+  baseMagicDefense: 30
+  baseSpeed: 20
   isPlayable: 0
   abilitiesList:
-  - {fileID: 11400000, guid: 1656da7c1e6e1f44191be6711d869a24, type: 2}
+  - {fileID: 11400000, guid: c4b8c80601144e34b913c0e5a223052e, type: 2}
   unitID: 1
-  description: Gato de prueba
-  givenEXP: 25
+  description: Perro de prueba
+  givenEXP: 30

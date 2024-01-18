@@ -16,7 +16,8 @@ MonoBehaviour:
   abilityDescription: Shoots a fire magic attack dealing damage to one enemy
   isTargetingEnemies: 1
   isOnArea: 0
+  isSelfCast: 0
   usesMana: 1
   manaCost: 20
-  abilityDamage: 30
+  abilityDamage: 10
   magicAttack: 1

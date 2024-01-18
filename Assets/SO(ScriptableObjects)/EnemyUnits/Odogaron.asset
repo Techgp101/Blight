@@ -10,20 +10,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bd8bebb9df490c4c958f00879045e4e, type: 3}
-  m_Name: 1_Perro
+  m_Name: Odogaron
   m_EditorClassIdentifier: 
-  unitName: Perro
-  sprite: {fileID: 21300000, guid: 1832a5adf7c0f074c80a37f2506105dd, type: 3}
+  unitName: Odogaron
+  sprite: {fileID: 21300000, guid: 62fd572f46e571047a04464afc71a9ca, type: 3}
   material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
-  baseHealth: 500
-  baseAttack: 50
-  baseMagicPower: 20
-  baseDefense: 40
-  baseMagicDefense: 30
-  baseSpeed: 300
+  baseHealth: 3000
+  baseAttack: 20
+  baseMagicPower: 50
+  baseDefense: 15
+  baseMagicDefense: 35
+  baseSpeed: 90
   isPlayable: 0
   abilitiesList:
-  - {fileID: 11400000, guid: 1656da7c1e6e1f44191be6711d869a24, type: 2}
+  - {fileID: 11400000, guid: ab71cf91203377a419f3910bb62bb558, type: 2}
+  - {fileID: 11400000, guid: 0bcf225246ec14942a4ac4fcc5bb77d6, type: 2}
   unitID: 1
-  description: Perro de prueba
-  givenEXP: 30
+  description: Gato de prueba
+  givenEXP: 25
