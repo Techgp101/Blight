@@ -13,6 +13,7 @@ public class CombatManager : MonoBehaviour
     #region Variables
     [SerializeField] private int maxEnemyUnits;
     [SerializeField] private int maxPlayerUnits;
+    [SerializeField] private int aliveUnits;
     [SerializeField] private int currentZone;
 
 
@@ -24,6 +25,8 @@ public class CombatManager : MonoBehaviour
     [SerializeField] List<PlayableUnitSO> charactersList;
 
     [SerializeField] List<Unit> unitsList = new List<Unit>();
+
+    [SerializeField] List<Unit> aliveUnitsList = new List<Unit>();
 
     [SerializeField] Transform enemyTr, enemyTr2, enemyTr3, enemyTr4;
     [SerializeField] Transform playerTr, playerTr2, playerTr3, playerTr4;
@@ -50,6 +53,7 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private Image[] enemiesArrowsArray = new Image[4];
     [SerializeField] private Image[] alliesArrowsArray = new Image[4];
 
+    [SerializeField] private Image[] arrayHUDicons = new Image[8];
     [SerializeField] private SceneTransition sceneTr;
 
     [SerializeField] private DataControllerSO dataCtrlSO;
@@ -63,7 +67,7 @@ public class CombatManager : MonoBehaviour
         currentZone = dataCtrlSO.CurrentPlayerZone;
         if(currentZone == 1)
         {
-
+            
         }
         else
         {
@@ -72,6 +76,9 @@ public class CombatManager : MonoBehaviour
 
         maxEnemyUnits = Random.Range(2, 5);
         maxPlayerUnits = 4;
+
+        aliveUnits = maxEnemyUnits + maxPlayerUnits;
+
         DeactivateExtraUnits();
         InitializeEnemies();
         InitializeCharacters();      
@@ -80,6 +87,8 @@ public class CombatManager : MonoBehaviour
 
     void Start()
     {
+        //enable las imagenes
+        EnableUnitsTurnsIcons();
         StartCoroutine(SetUpCombat());
     }
 
@@ -226,6 +235,8 @@ public class CombatManager : MonoBehaviour
 
             enemyUnits[i].GetComponent<SpriteRenderer>().sprite = enemiesList[unitIndex].Sprite;
             enemyUnits[i].GetComponent<SpriteRenderer>().material = enemiesList[unitIndex].Material;
+
+            enemyUnits[i].UnitIcon = enemiesList[unitIndex].HudIcon;
         }
     }
 
@@ -268,6 +279,7 @@ public class CombatManager : MonoBehaviour
             playableUnits[i].GetComponent<SpriteRenderer>().sprite = charactersList[i].Sprite;
             playableUnits[i].GetComponent<SpriteRenderer>().material = charactersList[i].Material;
 
+            playableUnits[i].UnitIcon = charactersList[i].HudIcon;
         }
     }
 
@@ -289,7 +301,9 @@ public class CombatManager : MonoBehaviour
 
     void SetTurnOrder()
     {
-        for(int i = 0; i < (maxEnemyUnits + maxPlayerUnits); i++)
+        EnableUnitsTurnsIcons();
+
+        for (int i = 0; i < (maxEnemyUnits + maxPlayerUnits); i++)
         {
             for(int j = 0; j < (maxEnemyUnits + maxPlayerUnits) - 1; j++)
             {
@@ -300,6 +314,34 @@ public class CombatManager : MonoBehaviour
                     unitsList[j + 1] = aux;
                 }
             }
+        }
+
+        //AQUI WOWERS
+       SetAliveUnits();
+        FillAliveUnitsList();
+        UpdateUnitsTunsIcons();
+    }
+
+    void EnableUnitsTurnsIcons()
+    {
+        for (int i = 0; i < 8; i++)
+        {
+            //arrayHUDicons[i].enabled = true;
+            arrayHUDicons[i].gameObject.SetActive(false);
+        }
+
+        for (int i = 0; i < aliveUnits; i++) // int de UnitsVivas
+        {
+            //arrayHUDicons[i].enabled = true;
+            arrayHUDicons[i].gameObject.SetActive(true);
+        }
+    }
+
+    void UpdateUnitsTunsIcons()
+    {
+        for (int i = 0; i < aliveUnits; i++)
+        {
+            arrayHUDicons[i].sprite = aliveUnitsList[i].UnitIcon;
         }
     }
 
@@ -394,9 +436,15 @@ public class CombatManager : MonoBehaviour
         
 
         ManageUnitsHps();
+        SetAliveUnits();
         SetCharactersHUDs();
 
-        if (CheckIsOneSideDead() == 0)
+        FillAliveUnitsList();
+        //
+        EnableUnitsTurnsIcons();
+        UpdateUnitsTunsIcons();
+
+        if (CheckIsOneSideDead() == 0) //nadie muerto
         {
             unitsListIndex++;
             if (unitsListIndex > (maxEnemyUnits + maxPlayerUnits) - 1)
@@ -404,16 +452,13 @@ public class CombatManager : MonoBehaviour
                 unitsListIndex = 0;
             }
             NextInLine();
-            //nadie muerto
         }
-        else if (CheckIsOneSideDead() == 1)
+        else if (CheckIsOneSideDead() == 1) //players muertos
         {
-            //players muertos
             GameOverScreen();
         }
-        else
+        else //enemigos muertos
         {
-            //enemigos muertos
             GameExperienceScreen();
         }
 
@@ -755,6 +800,8 @@ public class CombatManager : MonoBehaviour
         {
             if (playableUnits[i].CurrentHP <= 0)
             {
+                //restaral int de 
+                //aliveUnits--;
                 playableUnits[i].CurrentHP = 0;
             }
         }
@@ -762,7 +809,44 @@ public class CombatManager : MonoBehaviour
         {
             if (enemyUnits[i].CurrentHP <= 0)
             {
+                //restar al int de untisvivas uno
+                //aliveUnits--;
                 enemyUnits[i].gameObject.SetActive(false);
+            }
+        }
+    }
+
+    void SetAliveUnits()
+    {
+        aliveUnits = 0;
+        for(int i = 0; i < (maxEnemyUnits + maxPlayerUnits); i++)
+        {
+            if (unitsList[i].CurrentHP > 0)
+            {
+                aliveUnits++;
+            }
+        }
+    }
+
+    void FillAliveUnitsList()
+    {
+        int aux = 0;
+        for(int i = 0; i < aliveUnitsList.Count; i++)
+        {
+            aux++;
+            //aliveUnitsList.Remove(aliveUnitsList[i]);
+        }
+
+        for(int i = 0; i < aux; i++)
+        {
+            aliveUnitsList.Remove(aliveUnitsList[0]);
+        }
+
+        for(int i = 0; i < (maxEnemyUnits + maxPlayerUnits); i++)
+        {
+            if (unitsList[i].CurrentHP > 0)
+            {
+                aliveUnitsList.Add(unitsList[i]);
             }
         }
     }

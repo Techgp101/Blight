@@ -10,6 +10,7 @@ public abstract class UnitSO : ScriptableObject
 
     //public loQueSea artwork;
     [SerializeField] private Sprite sprite;
+    [SerializeField] private Sprite hudIcon;
     [SerializeField] private Material material;
 
     [SerializeField] private int baseHealth;
@@ -39,6 +40,7 @@ public abstract class UnitSO : ScriptableObject
     public bool IsPlayable { get => isPlayable; set => isPlayable = value; }
     public List<AbilitySO> AbilitiesList { get => abilitiesList; set => abilitiesList = value; }
     public Sprite Sprite { get => sprite; set => sprite = value; }
+    public Sprite HudIcon { get => hudIcon; set => hudIcon = value; }
     public Material Material { get => material; set => material = value; }
     #endregion
 }

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unitName: Crow
   sprite: {fileID: 21300000, guid: 1832a5adf7c0f074c80a37f2506105dd, type: 3}
+  hudIcon: {fileID: 1904927034, guid: cb139a7a4ee6e5b43967ed1541a36af6, type: 3}
   material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
   baseHealth: 700
   baseAttack: 50

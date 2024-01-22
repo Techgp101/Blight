@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unitName: Sorcerer
   sprite: {fileID: 21300000, guid: cbd15444d34015c43ba94e6397485f77, type: 3}
+  hudIcon: {fileID: -573775502, guid: 39c5c668fabacc44990703e9d576e235, type: 3}
   material: {fileID: 2100000, guid: e13256a730eb8f24d95cf482cf2075be, type: 2}
   baseHealth: 1500
   baseAttack: 25

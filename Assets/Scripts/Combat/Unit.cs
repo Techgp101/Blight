@@ -26,14 +26,11 @@ public abstract class Unit : MonoBehaviour
     [SerializeField] int currentSpeed;
     [SerializeField] int initialSpeed;
 
-    //private enum Status { POISON, SLEEP, CORRUPTED }
-
-    //[SerializeField] List<Status> unitStatuses = new List<Status>();
-
-    //[SerializeField] private List<Status> statusList;
     [SerializeField] private List<StatusAbilitySO.StatusType> statusList;
 
     [SerializeField] private bool isPlayable;
+
+    [SerializeField] private Sprite unitIcon;
 
     [SerializeField] CombatManager combatManager;
 
@@ -55,6 +52,7 @@ public abstract class Unit : MonoBehaviour
     public int CurrentSpeed { get => currentSpeed; set => currentSpeed = value; }
     public int MaxHP { get => maxHP; set => maxHP = value; }
     public bool IsPlayable { get => isPlayable; set => isPlayable = value; }
+    public Sprite UnitIcon { get => unitIcon; set => unitIcon = value; }
     public List<AbilitySO> AbilitiesList { get => abilitiesList; set => abilitiesList = value; }
     public List<StatusAbilitySO.StatusType> StatusList { get => statusList; set => statusList = value; }
 
