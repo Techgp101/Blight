@@ -17,6 +17,10 @@ public class StatChangerAbilitySO : AbilitySO
         {
             caster.GetComponent<PlayableUnit>().CurrentUnitMana -= manaCost;
         }
+        if (charges == true && caster.IsPlayable)
+        {
+            caster.GetComponent<PlayableUnit>().ChargeAmount += chargeAmount;
+        }
         if (changingAttackStat)
         {
             for(int i = 0; i < targets.Length; i++)

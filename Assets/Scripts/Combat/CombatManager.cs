@@ -276,6 +276,9 @@ public class CombatManager : MonoBehaviour
             playableUnits[i].CurrentUnitEXP = charactersList[i].CurrentEXP;
             playableUnits[i].LvlUpUnitEXP = charactersList[i].LevelUpEXP;
 
+            playableUnits[i].ChargeAmount = 0;
+            playableUnits[i].ChgeState = PlayableUnit.ChargeState.LOW;
+
             playableUnits[i].GetComponent<SpriteRenderer>().sprite = charactersList[i].Sprite;
             playableUnits[i].GetComponent<SpriteRenderer>().material = charactersList[i].Material;
 
@@ -317,7 +320,7 @@ public class CombatManager : MonoBehaviour
         }
 
         //AQUI WOWERS
-       SetAliveUnits();
+        SetAliveUnits();
         FillAliveUnitsList();
         UpdateUnitsTunsIcons();
     }
@@ -362,7 +365,8 @@ public class CombatManager : MonoBehaviour
         else
         {
             usedAbilityIndex = 0;
-
+            bool skipTurn = false;
+            // IF QUEMADO 
             unitsList[unitsListIndex].CurrentAttack = unitsList[unitsListIndex].InitialAttack;
             for (int i = 0; i < unitsList[unitsListIndex].StatusList.Count; i++)
             {
@@ -374,16 +378,36 @@ public class CombatManager : MonoBehaviour
                 }
             }
 
-            if (unitsList[unitsListIndex].IsPlayable)
+            // COMPROBACIÓN OVERCHARGED
+
+            for(int i = 0; i < unitsList[unitsListIndex].StatusList.Count; i++)
             {
-                ResetAbilitiesButtons();
-                usingPlayerMenu1 = true;
-                usingPlayerMenu2 = false;
-                eventText.text = unitsList[unitsListIndex].UnitName + "'s Turn";
+                if(unitsList[unitsListIndex].StatusList[i] == StatusAbilitySO.StatusType.OVERCHARGED)
+                {
+                    Debug.Log("Estas sobrecargado, no puedes actuar");
+                    skipTurn = true;
+                    unitsList[unitsListIndex].StatusList.Remove(StatusAbilitySO.StatusType.OVERCHARGED);
+                    unitsList[unitsListIndex].GetComponent<PlayableUnit>().ChargeAmount = 0;
+                    unitsList[unitsListIndex].GetComponent<PlayableUnit>().ChgeState = PlayableUnit.ChargeState.LOW;
+                }
+            }
+            if(!skipTurn)
+            {
+                if (unitsList[unitsListIndex].IsPlayable)
+                {
+                    ResetAbilitiesButtons();
+                    usingPlayerMenu1 = true;
+                    usingPlayerMenu2 = false;
+                    eventText.text = unitsList[unitsListIndex].UnitName + "'s Turn";
+                }
+                else
+                {
+                    StartCoroutine(EnemyUnitTurn());
+                }
             }
             else
             {
-                StartCoroutine(EnemyUnitTurn());
+                OnActionEnded();
             }
         }      
     }
@@ -449,6 +473,14 @@ public class CombatManager : MonoBehaviour
             unitsListIndex++;
             if (unitsListIndex > (maxEnemyUnits + maxPlayerUnits) - 1)
             {
+                ////// AQUI SE ACABO LA RONDA /////
+
+                UpdateChargeState();
+
+                ApplyChargeState();
+
+                SetTurnOrder();
+
                 unitsListIndex = 0;
             }
             NextInLine();
@@ -847,6 +879,59 @@ public class CombatManager : MonoBehaviour
             if (unitsList[i].CurrentHP > 0)
             {
                 aliveUnitsList.Add(unitsList[i]);
+            }
+        }
+    }
+
+    void UpdateChargeState()
+    {
+        for (int i = 0; i < (maxEnemyUnits + maxPlayerUnits); i++)
+        {
+            if (unitsList[i].IsPlayable)
+            {
+                if (unitsList[i].GetComponent<PlayableUnit>().ChargeAmount < 60)
+                {
+                    unitsList[i].GetComponent<PlayableUnit>().ChgeState = PlayableUnit.ChargeState.LOW;
+                }
+                else if (unitsList[i].GetComponent<PlayableUnit>().ChargeAmount >= 60 && unitsList[i].GetComponent<PlayableUnit>().ChargeAmount < 120)
+                {
+                    unitsList[i].GetComponent<PlayableUnit>().ChgeState = PlayableUnit.ChargeState.MEDIUM;
+                }
+                else if (unitsList[i].GetComponent<PlayableUnit>().ChargeAmount >= 120 && unitsList[i].GetComponent<PlayableUnit>().ChargeAmount < 180)
+                {
+                    unitsList[i].GetComponent<PlayableUnit>().ChgeState = PlayableUnit.ChargeState.HIGH;
+                }
+                else
+                {
+                    unitsList[i].GetComponent<PlayableUnit>().ChgeState = PlayableUnit.ChargeState.OVERCHARGE;
+                }
+            }
+        }
+    }
+
+    void ApplyChargeState()
+    {
+        for (int i = 0; i < (maxEnemyUnits + maxPlayerUnits); i++)
+        {
+            if (unitsList[i].IsPlayable)
+            {
+                if (unitsList[i].GetComponent<PlayableUnit>().ChgeState == PlayableUnit.ChargeState.LOW)
+                {
+                    unitsList[i].CurrentSpeed = unitsList[i].InitialSpeed;
+                }
+                else if(unitsList[i].GetComponent<PlayableUnit>().ChgeState == PlayableUnit.ChargeState.MEDIUM)
+                {
+                    unitsList[i].CurrentSpeed = (int)Mathf.Round(unitsList[i].InitialSpeed * 1.25f);
+                }
+                else if(unitsList[i].GetComponent<PlayableUnit>().ChgeState == PlayableUnit.ChargeState.HIGH)
+                {
+                    unitsList[i].CurrentSpeed = (int)Mathf.Round(unitsList[i].InitialSpeed * 1.5f);
+                }
+                else if(unitsList[i].GetComponent<PlayableUnit>().ChgeState == PlayableUnit.ChargeState.OVERCHARGE)
+                {
+                    //Cositas
+                    unitsList[i].StatusList.Add(StatusAbilitySO.StatusType.OVERCHARGED);
+                }
             }
         }
     }

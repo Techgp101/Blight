@@ -12,9 +12,9 @@ public class PlayableUnit : Unit
     [SerializeField] private int currentUnitMana;
     [SerializeField] private int initialUnitMana;
 
-
-    //[SerializeField] int unitPosition;  (?)
-    //[SerializeField] int unitAggro;     (?)
+    [SerializeField] int chargeAmount;
+    public enum ChargeState { LOW, MEDIUM, HIGH , OVERCHARGE}
+    [SerializeField] private ChargeState chgeState;
 
     #endregion
 
@@ -24,6 +24,8 @@ public class PlayableUnit : Unit
     public int LvlUpUnitEXP { get => lvlUpUnitEXP; set => lvlUpUnitEXP = value; }
     public int CurrentUnitMana { get => currentUnitMana; set => currentUnitMana = value; }
     public int InitialUnitMana { get => initialUnitMana; set => initialUnitMana = value; }
+    public int ChargeAmount { get => chargeAmount; set => chargeAmount = value; }
+    public ChargeState ChgeState { get => chgeState; set => chgeState = value; }
 
     #endregion
 

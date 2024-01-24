@@ -13,6 +13,8 @@ public abstract class AbilitySO : ScriptableObject
     [SerializeField] private bool isSelfCast;
     [SerializeField] protected bool usesMana;
     [SerializeField] protected int manaCost;
+    [SerializeField] protected bool charges;
+    [SerializeField] protected int chargeAmount;
 
 
 

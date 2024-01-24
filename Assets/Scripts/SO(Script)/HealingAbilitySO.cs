@@ -13,6 +13,10 @@ public class HealingAbilitySO : AbilitySO
         {
             caster.GetComponent<PlayableUnit>().CurrentUnitMana -= manaCost;
         }
+        if (charges == true && caster.IsPlayable)
+        {
+            caster.GetComponent<PlayableUnit>().ChargeAmount += chargeAmount;
+        }
         for (int i = 0; i < targets.Length; i++)
         {
             if (targets[i].GetComponent<Unit>().CurrentHP > 0)

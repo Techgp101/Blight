@@ -8,7 +8,7 @@ public class StatusAbilitySO : AbilitySO
 {
     [SerializeField] private int addedTurns;
 
-    public enum StatusType { POISONED, SLEEPED, BURNT }
+    public enum StatusType { POISONED, SLEEPED, BURNT , OVERCHARGED}
     public StatusType statusName;
     public override void UseThisAbility(Unit caster, params Transform[] targets)
     {
@@ -16,7 +16,11 @@ public class StatusAbilitySO : AbilitySO
         {
             caster.GetComponent<PlayableUnit>().CurrentUnitMana -= manaCost;
         }
-        for(int i = 0; i < targets.Length; i++)
+        if (charges == true && caster.IsPlayable)
+        {
+            caster.GetComponent<PlayableUnit>().ChargeAmount += chargeAmount;
+        }
+        for (int i = 0; i < targets.Length; i++)
         {
             for(int j = 0; j < addedTurns; j++)
             {
