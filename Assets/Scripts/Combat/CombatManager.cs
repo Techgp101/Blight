@@ -48,7 +48,9 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private CharacterEXPHUD[] chEXPHUDs = new CharacterEXPHUD[4];
     [SerializeField] private TMP_Text expGainedText;
 
-    [SerializeField] private RectTransform[] menuPanel1Buttons = new RectTransform[4];
+    [SerializeField] private Image[] characterChargeBarIcons = new Image[4];
+
+    [SerializeField] private RectTransform[] menuPanel1Buttons = new RectTransform[5];
     [SerializeField] private RectTransform[] menuPanel2Buttons = new RectTransform[10];
     [SerializeField] private Image[] enemiesArrowsArray = new Image[4];
     [SerializeField] private Image[] alliesArrowsArray = new Image[4];
@@ -468,6 +470,8 @@ public class CombatManager : MonoBehaviour
         EnableUnitsTurnsIcons();
         UpdateUnitsTunsIcons();
 
+        ManageChargeBarHUD();
+
         if (CheckIsOneSideDead() == 0) //nadie muerto
         {
             unitsListIndex++;
@@ -478,6 +482,8 @@ public class CombatManager : MonoBehaviour
                 UpdateChargeState();
 
                 ApplyChargeState();
+
+                //ManageChargeBarHUD();
 
                 SetTurnOrder();
 
@@ -794,6 +800,12 @@ public class CombatManager : MonoBehaviour
         //targets[i].GetComponent<Unit>().CurrentHP -=  caster.CurrentAttack);
         enemyUnits[targetIndex].CurrentHP -= unitsList[unitsListIndex].CurrentAttack;
 
+        unitsList[unitsListIndex].GetComponent<PlayableUnit>().ChargeAmount -= 18;
+        if(unitsList[unitsListIndex].GetComponent<PlayableUnit>().ChargeAmount < 0)
+        {
+            unitsList[unitsListIndex].GetComponent<PlayableUnit>().ChargeAmount = 0;
+        }
+
         eventText.text = unitsList[unitsListIndex].UnitName + " used his basic attack";
 
         StartCoroutine(PlayerUnitTurn());
@@ -955,6 +967,28 @@ public class CombatManager : MonoBehaviour
 
     }
 
+    void ManageChargeBarHUD()
+    {
+        for(int i = 0; i < maxPlayerUnits; i++)
+        {
+            //if (playableUnits[i].ChargeAmount == 100)
+            //{
+            //    characterChargeBarIcons[i].rectTransform.position = new Vector3(characterChargeBarIcons[i].rectTransform.position.x, 0, characterChargeBarIcons[i].rectTransform.position.z);
+            //}
+            //else if(playableUnits[i].ChargeAmount > 100)
+            //{
+
+            //}
+            if (playableUnits[i] == unitsList[unitsListIndex])
+            {
+                float aux = (playableUnits[i].ChargeAmount * 280 / 200) - 140;
+                //characterChargeBarIcons[i].rectTransform.Translate(new Vector3(-aux, 0, 0), Space.Self);
+                characterChargeBarIcons[i].rectTransform.anchoredPosition = new Vector2(characterChargeBarIcons[i].rectTransform.anchoredPosition.x, aux);
+                //characterChargeBarIcons[i].rectTransform.position = new Vector3(characterChargeBarIcons[i].rectTransform.position.x, aux -140, characterChargeBarIcons[i].rectTransform.position.z);
+            }
+        }
+    }
+
     void FleeButton()
     {
         usingPlayerMenu1 = false;
@@ -1048,12 +1082,17 @@ public class CombatManager : MonoBehaviour
                 usingPlayerMenu2 = true;
                     break;
                 case 2:
-                    //Items Button
+                //Rest Button
+                StartCoroutine(RestCoroutine());
                     break;
                 case 3:
                 FleeButton();
-                    //Flee button
-                    break;
+                //Items Button
+                break;
+                case 4:
+                FleeButton();
+                break;
+
                 default:
                     break;
             }        
@@ -1136,7 +1175,34 @@ public class CombatManager : MonoBehaviour
             yield return new WaitForSeconds(3f);           
             OnActionEnded();
         }
+    }
 
+    IEnumerator RestCoroutine()
+    {
+        usingPlayerMenu1 = false;
+        menuPanel1.SetActive(false);
+
+        eventText.text = unitsList[unitsListIndex].UnitName + " rested";
+
+        yield return new WaitForSeconds(3f);
+
+        unitsList[unitsListIndex].GetComponent<PlayableUnit>().ChargeAmount -= (int)Mathf.Round(unitsList[unitsListIndex].GetComponent<PlayableUnit>().ChargeAmount * 0.75f);
+        if(unitsList[unitsListIndex].GetComponent<PlayableUnit>().ChargeAmount < 0)
+        {
+            unitsList[unitsListIndex].GetComponent<PlayableUnit>().ChargeAmount = 0;
+        }
+        unitsList[unitsListIndex].CurrentHP += (int)Mathf.Round(unitsList[unitsListIndex].MaxHP * 0.2f);
+        if(unitsList[unitsListIndex].CurrentHP > unitsList[unitsListIndex].MaxHP)
+        {
+            unitsList[unitsListIndex].CurrentHP = unitsList[unitsListIndex].MaxHP;
+        }
+        unitsList[unitsListIndex].GetComponent<PlayableUnit>().CurrentUnitMana += (int)Mathf.Round(unitsList[unitsListIndex].GetComponent<PlayableUnit>().InitialUnitMana * 0.15f);
+        if(unitsList[unitsListIndex].GetComponent<PlayableUnit>().CurrentUnitMana > unitsList[unitsListIndex].GetComponent<PlayableUnit>().InitialUnitMana)
+        {
+            unitsList[unitsListIndex].GetComponent<PlayableUnit>().CurrentUnitMana = unitsList[unitsListIndex].GetComponent<PlayableUnit>().InitialUnitMana;
+        }
+
+        OnActionEnded();
     }
 
     #endregion

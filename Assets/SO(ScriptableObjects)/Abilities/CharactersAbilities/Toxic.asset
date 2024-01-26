@@ -19,5 +19,7 @@ MonoBehaviour:
   isSelfCast: 0
   usesMana: 0
   manaCost: 0
+  charges: 1
+  chargeAmount: 120
   addedTurns: 3
   statusName: 0

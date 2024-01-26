@@ -16,8 +16,11 @@ MonoBehaviour:
   abilityDescription: Lowers all enemies attack stat
   isTargetingEnemies: 1
   isOnArea: 1
+  isSelfCast: 0
   usesMana: 1
   manaCost: 15
+  charges: 1
+  chargeAmount: 60
   changeAmount: 0.75
   changingAttackStat: 1
   changingMagicPowerStat: 0

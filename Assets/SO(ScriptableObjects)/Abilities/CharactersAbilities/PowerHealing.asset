@@ -16,6 +16,9 @@ MonoBehaviour:
   abilityDescription: Heals all your party based on your magic damage
   isTargetingEnemies: 0
   isOnArea: 1
+  isSelfCast: 0
   usesMana: 1
   manaCost: 15
+  charges: 1
+  chargeAmount: 30
   healingPower: 20

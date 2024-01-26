@@ -16,7 +16,10 @@ MonoBehaviour:
   abilityDescription: Strong swing with the sword to a single enemy
   isTargetingEnemies: 1
   isOnArea: 0
+  isSelfCast: 0
   usesMana: 1
   manaCost: 20
+  charges: 1
+  chargeAmount: 20
   abilityDamage: 40
   magicAttack: 0

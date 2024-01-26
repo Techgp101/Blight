@@ -16,7 +16,10 @@ MonoBehaviour:
   abilityDescription: Shoots a bunch of lighting attakcs dealing damage to all enemies
   isTargetingEnemies: 1
   isOnArea: 1
+  isSelfCast: 0
   usesMana: 1
   manaCost: 25
+  charges: 1
+  chargeAmount: 45
   abilityDamage: 15
   magicAttack: 1

@@ -19,5 +19,7 @@ MonoBehaviour:
   isSelfCast: 0
   usesMana: 1
   manaCost: 10
+  charges: 1
+  chargeAmount: 25
   abilityDamage: 50
   magicAttack: 0

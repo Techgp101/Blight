@@ -19,6 +19,10 @@ public class StatusAbilitySO : AbilitySO
         if (charges == true && caster.IsPlayable)
         {
             caster.GetComponent<PlayableUnit>().ChargeAmount += chargeAmount;
+            if (caster.GetComponent<PlayableUnit>().ChargeAmount > 200)
+            {
+                caster.GetComponent<PlayableUnit>().ChargeAmount = 200;
+            }
         }
         for (int i = 0; i < targets.Length; i++)
         {
