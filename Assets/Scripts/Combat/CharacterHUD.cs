@@ -15,8 +15,8 @@ public class CharacterHUD : MonoBehaviour
     public void SetCharacterHUD(PlayableUnit unit)
     {
         nameText.text = unit.UnitName;
-        hpText.text = "HP " + unit.CurrentHP + "/" + unit.MaxHP;
-        manaText.text = "MP " + unit.CurrentUnitMana + "/" + unit.InitialUnitMana;
+        hpText.text = unit.CurrentHP + "/" + unit.MaxHP;
+        manaText.text = unit.CurrentUnitMana + "/" + unit.InitialUnitMana;
 
         auxFloat = unit.CurrentHP;
         aux2Float = unit.MaxHP;

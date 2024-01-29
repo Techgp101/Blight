@@ -543,7 +543,7 @@ public class CombatManager : MonoBehaviour
             }
         }
 
-        if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
+        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
         {
             enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
             targetIndex++;
@@ -561,7 +561,7 @@ public class CombatManager : MonoBehaviour
                 targetIndex = 0;
             }
         }
-        else if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
+        else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
         {
             enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
             targetIndex--;
@@ -607,7 +607,7 @@ public class CombatManager : MonoBehaviour
                 targetIndex = 0;
             }
         }
-        if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
+        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
         {
             enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
             targetIndex++;
@@ -625,7 +625,7 @@ public class CombatManager : MonoBehaviour
                 targetIndex = 0;
             }
         }
-        else if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
+        else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
         {
             enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
             targetIndex--;
@@ -707,7 +707,7 @@ public class CombatManager : MonoBehaviour
                 targetIndex = 0;
             }
         }
-        if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
+        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
         {
             alliesArrowsArray[targetIndex].gameObject.SetActive(false);
             targetIndex++;
@@ -725,7 +725,7 @@ public class CombatManager : MonoBehaviour
                 targetIndex = 0;
             }
         }
-        else if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
+        else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
         {
             alliesArrowsArray[targetIndex].gameObject.SetActive(false);
             targetIndex--;
