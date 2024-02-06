@@ -10,7 +10,7 @@ public class PlayerController : MonoBehaviour
     private SpriteRenderer sr;
     [SerializeField] private Animator animator;
 
-    private float x, y;
+    private Vector3 input;
     private Vector3 directionMov;
 
     [SerializeField] private bool walking = false, door1 = false, door2 = false;
@@ -21,13 +21,42 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private DataControllerSO dataCtrlSO;
 
+    CharacterController chController;
+
+    private MyControlls controlls;
+
     public DataControllerSO DataCtrlSO { get => dataCtrlSO; set => dataCtrlSO = value; }
     public bool CanMove { get => canMove; set => canMove = value; }
 
+    private void Awake()
+    {
+        chController= GetComponent<CharacterController>();
+    }
+
+    private void OnEnable()
+    {
+        controlls = new MyControlls();
+
+        controlls.GameplayOoC.Enable();
+
+        controlls.GameplayOoC.Move.performed += Move_performed;
+        controlls.GameplayOoC.Move.canceled += Move_canceled;
+    }
+
+    private void Move_performed(UnityEngine.InputSystem.InputAction.CallbackContext ctx)
+    {
+        input = ctx.ReadValue<Vector2>();
+        input = new Vector3(input.x, 0, input.y);
+    }
+    private void Move_canceled(UnityEngine.InputSystem.InputAction.CallbackContext ctx)
+    {
+        input = ctx.ReadValue<Vector2>();
+        input = new Vector3(input.x, 0, input.y);
+    }
     // Start is called before the first frame update
     void Start()
     {
-        rb = gameObject.GetComponent<Rigidbody>();
+        //rb = gameObject.GetComponent<Rigidbody>();
 
         dataCtrlSO.CurrentPlayerZone = 1;
         transform.position = dataCtrlSO.PlayerPosition;
@@ -42,7 +71,9 @@ public class PlayerController : MonoBehaviour
         {
             Move();
         }
-        
+        directionMov = new Vector3(input.x, 0, input.y);
+        chController.Move(directionMov * input.magnitude * speed * Time.deltaTime);
+
         SetAnimantor2();
 
         if(door1)
@@ -84,15 +115,15 @@ public class PlayerController : MonoBehaviour
 
     void Move()
     {
-        x = Input.GetAxisRaw("Horizontal");
-        y = Input.GetAxisRaw("Vertical");
-        directionMov = new Vector3(x, 0, y);
-        rb.velocity = directionMov.normalized * speed;
+        //x = Input.GetAxisRaw("Horizontal");
+        //y = Input.GetAxisRaw("Vertical");
+        //directionMov = new Vector3(x, 0, y);
+        //rb.velocity = directionMov.normalized * speed;
     }
 
     void SetAnimantor2()
     {
-        if (rb.velocity.magnitude == 0)
+        if (input.magnitude == 0)
         {
             walking = false;
         }
@@ -102,7 +133,7 @@ public class PlayerController : MonoBehaviour
         }
 
         animator.SetBool("walking", walking);
-        animator.SetFloat("x", x);
+        animator.SetFloat("x", input.x);
     }
 
     private void OnTriggerEnter(Collider other)
