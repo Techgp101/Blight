@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using static Cinemachine.CinemachineImpulseManager.ImpulseEvent;
 
 public class PlayerController : MonoBehaviour
@@ -43,15 +44,13 @@ public class PlayerController : MonoBehaviour
         controlls.GameplayOoC.Move.canceled += Move_canceled;
     }
 
-    private void Move_performed(UnityEngine.InputSystem.InputAction.CallbackContext ctx)
+    private void Move_performed(InputAction.CallbackContext ctx)
     {
         input = ctx.ReadValue<Vector2>();
-        input = new Vector3(input.x, 0, input.y);
     }
-    private void Move_canceled(UnityEngine.InputSystem.InputAction.CallbackContext ctx)
+    private void Move_canceled(InputAction.CallbackContext ctx)
     {
         input = ctx.ReadValue<Vector2>();
-        input = new Vector3(input.x, 0, input.y);
     }
     // Start is called before the first frame update
     void Start()
@@ -72,6 +71,7 @@ public class PlayerController : MonoBehaviour
             Move();
         }
         directionMov = new Vector3(input.x, 0, input.y);
+        Debug.Log(directionMov + "  " + input.x + "  " + input.y);
         chController.Move(directionMov * input.magnitude * speed * Time.deltaTime);
 
         SetAnimantor2();
