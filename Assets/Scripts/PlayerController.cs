@@ -13,6 +13,9 @@ public class PlayerController : MonoBehaviour
 
     private Vector3 input;
     private Vector3 directionMov;
+    private Vector3 verticalMovement;
+
+    [SerializeField] private float gravityFactor;
 
     [SerializeField] private bool walking = false, door1 = false, door2 = false;
     [SerializeField] private bool canMove = true;
@@ -73,6 +76,7 @@ public class PlayerController : MonoBehaviour
         directionMov = new Vector3(input.x, 0, input.y);
         Debug.Log(directionMov + "  " + input.x + "  " + input.y);
         chController.Move(directionMov * input.magnitude * speed * Time.deltaTime);
+        ApplyGravity();
 
         SetAnimantor2();
 
@@ -134,6 +138,12 @@ public class PlayerController : MonoBehaviour
 
         animator.SetBool("walking", walking);
         animator.SetFloat("x", input.x);
+    }
+
+    void ApplyGravity()
+    {
+        verticalMovement.y += Physics.gravity.y * gravityFactor * Time.deltaTime;
+        chController.Move(verticalMovement * Time.deltaTime);
     }
 
     private void OnTriggerEnter(Collider other)
