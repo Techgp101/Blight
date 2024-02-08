@@ -92,6 +92,7 @@ public class CombatManager : MonoBehaviour
 
     private void OnEnable()
     {
+
         controlls = new MyControlls();
         controlls.GameplayCombat.Enable();
 
@@ -142,6 +143,28 @@ public class CombatManager : MonoBehaviour
             selectingAbTgAreaEnemies = false;
             UseAbility();
         }
+        if (selectingAbTgSingleAllies)
+        {
+            alliesArrowsArray[targetIndex].gameObject.SetActive(false);
+            selectingAbTgSingleAllies = false;
+            UseAbility();
+        }
+        if (selectingAbTgAreaAllies)
+        {
+            for (int i = 0; i < maxPlayerUnits; i++)
+            {
+                if (playableUnits[i].CurrentHP > 0)
+                {
+                    alliesArrowsArray[i].gameObject.SetActive(false);
+                }
+            }
+            selectingAbTgAreaAllies = false;
+            UseAbility();
+        }
+        if (combatEnded)
+        {
+            ReturnToPrevScene();
+        }
     }
     private void MenuBack_started(InputAction.CallbackContext ctx)
     {
@@ -174,6 +197,23 @@ public class CombatManager : MonoBehaviour
             usingPlayerMenu2 = true;
             selectingAbTgAreaEnemies = false;
         }
+        if (selectingAbTgSingleAllies)
+        {
+            alliesArrowsArray[targetIndex].gameObject.SetActive(false);
+            menuPanel1.SetActive(true);
+            usingPlayerMenu2 = true;
+            selectingAbTgSingleAllies = false;
+        }
+        if (selectingAbTgAreaAllies)
+        {
+            for (int i = 0; i < alliesArrowsArray.Length; i++)
+            {
+                alliesArrowsArray[i].gameObject.SetActive(false);
+            }
+            menuPanel1.SetActive(true);
+            usingPlayerMenu2 = true;
+            selectingAbTgAreaAllies = false;
+        }
     }
     private void MoveDown_started(InputAction.CallbackContext ctx)
     {
@@ -192,6 +232,10 @@ public class CombatManager : MonoBehaviour
         if (selectingAbTgSingleEnemies)
         {
             UseSingleTargetAbilityOnEnemiesDown();
+        }
+        if (selectingAbTgSingleAllies)
+        {
+            UseSingleTargetAbilityOnAlliesDown();
         }
     }
     private void MoveUp_started(InputAction.CallbackContext ctx)
@@ -212,7 +256,12 @@ public class CombatManager : MonoBehaviour
         {
             UseSingleTargetAbilityOnEnemiesUp();
         }
-    }
+        if (selectingAbTgSingleAllies)
+        {
+            UseSingleTargetAbilityOnAlliesUp();
+        }
+
+     }
 
 
     void Start()
@@ -266,13 +315,6 @@ public class CombatManager : MonoBehaviour
             menuPanel1.SetActive(false);
             menuPanel2.SetActive(false);
             UseAreaTargetAbilityOnAllies();
-        }
-        if(combatEnded)
-        {
-            if(Input.GetKeyDown(KeyCode.Space))
-            {
-                ReturnToPrevScene();
-            }
         }
     }
 
@@ -613,23 +655,6 @@ public class CombatManager : MonoBehaviour
     void MoveSelectionArrow(RectTransform[] arrayButtons, Image menuArrow, int buttonsAvaiable)
     {
         menuArrow.rectTransform.position = arrayButtons[usedAbilityIndex].position + new Vector3 (1, 0, 0) * -140;
-
-        //if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
-        //{
-        //    usedAbilityIndex++;
-        //    if (usedAbilityIndex > buttonsAvaiable - 1)
-        //    {
-        //        usedAbilityIndex = 0;
-        //    }
-        //}
-        //else if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
-        //{
-        //    usedAbilityIndex--;
-        //    if (usedAbilityIndex < 0)
-        //    {
-        //        usedAbilityIndex = buttonsAvaiable - 1;
-        //    }
-        //}
     }
     void MoveSelectionArrowDown(RectTransform[] arrayButtons, Image menuArrow, int buttonsAvaiable)
     {
@@ -763,31 +788,8 @@ public class CombatManager : MonoBehaviour
                 enemiesArrowsArray[i].gameObject.SetActive(true);
             }            
         }
-          
-        //if(Input.GetKeyDown(KeyCode.Escape))
-        //{
-        //    for (int i = 0; i < enemiesArrowsArray.Length; i++)
-        //    {
-        //        enemiesArrowsArray[i].gameObject.SetActive(false);
-        //    }
-        //    menuPanel1.SetActive(true);
-        //    usingPlayerMenu2 = true;
-        //    selectingAbTgAreaEnemies = false;
-        //}
-
-        //if(Input.GetKeyDown(KeyCode.Space))
-        //{
-        //    for (int i = 0; i < maxEnemyUnits; i++)
-        //    {
-        //        if (enemyUnits[i].CurrentHP > 0)
-        //        {
-        //            enemiesArrowsArray[i].gameObject.SetActive(false);
-        //        }
-        //    }
-        //    selectingAbTgAreaEnemies = false;
-        //    UseAbility();
-        //}
     }
+
 
     void UseSingleTargetAbilityOnAllies()
     {
@@ -801,58 +803,45 @@ public class CombatManager : MonoBehaviour
                 targetIndex = 0;
             }
         }
-        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
+    }
+    void UseSingleTargetAbilityOnAlliesDown()
+    {
+        alliesArrowsArray[targetIndex].gameObject.SetActive(false);
+        targetIndex--;
+        if (targetIndex < 0)
         {
-            alliesArrowsArray[targetIndex].gameObject.SetActive(false);
-            targetIndex++;
-            if (targetIndex > maxPlayerUnits - 1)
-            {
-                targetIndex = 0;
-            }
-            if (playableUnits[targetIndex].CurrentHP <= 0)
-            {
-                alliesArrowsArray[targetIndex].gameObject.SetActive(false);
-                targetIndex++;
-            }
-            if (targetIndex > maxPlayerUnits - 1)
-            {
-                targetIndex = 0;
-            }
+            targetIndex = maxPlayerUnits - 1;
         }
-        else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
+        if (playableUnits[targetIndex].CurrentHP <= 0)
         {
             alliesArrowsArray[targetIndex].gameObject.SetActive(false);
             targetIndex--;
-            if (targetIndex < 0)
-            {
-                targetIndex = maxPlayerUnits - 1;
-            }
-            if (playableUnits[targetIndex].CurrentHP <= 0)
-            {
-                alliesArrowsArray[targetIndex].gameObject.SetActive(false);
-                targetIndex--;
-            }
-            if (targetIndex < 0)
-            {
-                targetIndex = maxPlayerUnits - 1;
-            }
         }
-
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (targetIndex < 0)
+        {
+            targetIndex = maxPlayerUnits - 1;
+        }
+        
+    }
+    void UseSingleTargetAbilityOnAlliesUp()
+    {
+        alliesArrowsArray[targetIndex].gameObject.SetActive(false);
+        targetIndex++;
+        if (targetIndex > maxPlayerUnits - 1)
+        {
+            targetIndex = 0;
+        }
+        if (playableUnits[targetIndex].CurrentHP <= 0)
         {
             alliesArrowsArray[targetIndex].gameObject.SetActive(false);
-            menuPanel1.SetActive(true);
-            usingPlayerMenu2 = true;
-            selectingAbTgSingleAllies = false;
+            targetIndex++;
         }
-
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (targetIndex > maxPlayerUnits - 1)
         {
-            alliesArrowsArray[targetIndex].gameObject.SetActive(false);
-            selectingAbTgSingleAllies = false;
-            UseAbility();
+            targetIndex = 0;
         }
     }
+
 
     void UseAreaTargetAbilityOnAllies()
     {
@@ -863,31 +852,8 @@ public class CombatManager : MonoBehaviour
                 alliesArrowsArray[i].gameObject.SetActive(true);
             }
         }
-
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            for (int i = 0; i < alliesArrowsArray.Length; i++)
-            {
-                alliesArrowsArray[i].gameObject.SetActive(false);
-            }
-            menuPanel1.SetActive(true);
-            usingPlayerMenu2 = true;
-            selectingAbTgAreaAllies = false;
-        }
-
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            for (int i = 0; i < maxPlayerUnits; i++)
-            {
-                if (playableUnits[i].CurrentHP > 0)
-                {
-                    alliesArrowsArray[i].gameObject.SetActive(false);
-                }
-            }
-            selectingAbTgAreaAllies = false;
-            UseAbility();
-        }
     }
+
 
     void BasicAttack()
     {
@@ -1133,11 +1099,6 @@ public class CombatManager : MonoBehaviour
     IEnumerator EnemyUnitTurn()
     {
 
-        //if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsSelfCast)
-        //{
-        //    targetIndex = unitsListIndex;
-        //    enemyUnits
-        //}
         unitsList[unitsListIndex].OnAction(ref usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
 
 
