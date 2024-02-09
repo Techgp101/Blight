@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c397b1095c93d1343b3337529829b281, type: 3}
   m_Name: DataController
   m_EditorClassIdentifier: 
-  playerPositionInitial: {x: -35, y: 1.7, z: -44}
+  playerPositionInitial: {x: -35, y: 10.175, z: -44}
   gotKeyInitial: 0
   currentPlayerZoneInitial: 0
-  playerPosition: {x: 28.047335, y: 1.6698716, z: 10.2765875}
+  playerPosition: {x: -35, y: 10.175, z: -44}
   gotKey: 0
   currentPlayerZone: 1

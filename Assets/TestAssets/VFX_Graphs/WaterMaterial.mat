@@ -38,8 +38,8 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     - _RippleDensity: 100
-    - _RippleSlimness: 5
-    - _RippleSpeed: 1.5
+    - _RippleSlimness: 6
+    - _RippleSpeed: 1
     - _WaveSpeed: 0.1
     m_Colors:
     - _BaseColor: {r: 0.0784532, g: 0.27484763, b: 0.38679248, a: 0}
