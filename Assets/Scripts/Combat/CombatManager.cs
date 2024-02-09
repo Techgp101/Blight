@@ -92,7 +92,6 @@ public class CombatManager : MonoBehaviour
 
     private void OnEnable()
     {
-
         controlls = new MyControlls();
         controlls.GameplayCombat.Enable();
 
@@ -1261,4 +1260,15 @@ public class CombatManager : MonoBehaviour
     }
 
     #endregion
+
+
+
+    private void OnDisable()
+    {
+            controlls.GameplayCombat.Action.started -= Action_started;
+            controlls.GameplayCombat.MenuBack.started -= MenuBack_started;
+            controlls.GameplayCombat.MoveDown.started -= MoveDown_started;
+            controlls.GameplayCombat.MoveUp.started -= MoveUp_started;
+        
+    }
 }

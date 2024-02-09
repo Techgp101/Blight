@@ -37,10 +37,10 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _RippleDensity: 100
-    - _RippleSlimness: 6
+    - _RippleDensity: 200
+    - _RippleSlimness: 10
     - _RippleSpeed: 1
-    - _WaveSpeed: 0.1
+    - _WaveSpeed: 0.05
     m_Colors:
     - _BaseColor: {r: 0.0784532, g: 0.27484763, b: 0.38679248, a: 0}
     - _RippleColor: {r: 0.2050714, g: 1.054237, b: 1.780392, a: 0}
