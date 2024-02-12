@@ -11,6 +11,9 @@ public class StatChangerAbilitySO : AbilitySO
     [SerializeField] private bool changingMagicPowerStat;
     [SerializeField] private bool changingDefenseStat;
     [SerializeField] private bool changingSpeedStat;
+
+    public float ChangeAmount { get => changeAmount; set => changeAmount = value; }
+
     public override void UseThisAbility(Unit caster, params Transform[] targets)
     {
         if (usesMana == true && caster.IsPlayable)

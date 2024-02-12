@@ -12,12 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36cb058771941e84fa96bec79835c653, type: 3}
   m_Name: BoostDefense
   m_EditorClassIdentifier: 
+  abilityType: 3
   abilityName: Boost Defense
   abilityDescription: Increases the user defense stat
   isTargetingEnemies: 0
   isOnArea: 0
+  isSelfCast: 0
   usesMana: 1
   manaCost: 10
+  charges: 0
+  chargeAmount: 0
   changeAmount: 1.25
   changingAttackStat: 0
   changingMagicPowerStat: 0

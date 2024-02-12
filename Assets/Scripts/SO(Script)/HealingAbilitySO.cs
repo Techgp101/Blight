@@ -7,6 +7,9 @@ using UnityEngine;
 public class HealingAbilitySO : AbilitySO
 {
     [SerializeField] private int healingPower;
+
+    public int HealingPower { get => healingPower; set => healingPower = value; }
+
     public override void UseThisAbility(Unit caster, params Transform[] targets)
     {
         if (usesMana == true && caster.IsPlayable)

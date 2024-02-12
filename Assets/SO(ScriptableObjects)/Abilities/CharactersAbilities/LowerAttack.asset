@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36cb058771941e84fa96bec79835c653, type: 3}
   m_Name: LowerAttack
   m_EditorClassIdentifier: 
+  abilityType: 3
   abilityName: Lower Attack
   abilityDescription: Lowers all enemies attack stat
   isTargetingEnemies: 1

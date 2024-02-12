@@ -9,6 +9,8 @@ public class OffensiveAblitySO : AbilitySO
     [SerializeField] private int abilityDamage;
     [SerializeField] private bool magicAttack;
 
+    public int AbilityDamage { get => abilityDamage; set => abilityDamage = value; }
+
     public override void UseThisAbility(Unit caster, params Transform[] targets)
     {
         if(usesMana == true && caster.IsPlayable)

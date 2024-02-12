@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac725ccd6a613ec4d94fd218e442d65e, type: 3}
   m_Name: PowerHealing
   m_EditorClassIdentifier: 
+  abilityType: 1
   abilityName: Power Healing
   abilityDescription: Heals all your party based on your magic damage
   isTargetingEnemies: 0

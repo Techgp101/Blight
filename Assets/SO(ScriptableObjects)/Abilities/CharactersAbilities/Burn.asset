@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbbb2472f40c3564a865003db9fce2f3, type: 3}
   m_Name: Burn
   m_EditorClassIdentifier: 
+  abilityType: 2
   abilityName: Burn
   abilityDescription: It burns, Ouch!
   isTargetingEnemies: 1
@@ -19,5 +20,7 @@ MonoBehaviour:
   isSelfCast: 0
   usesMana: 0
   manaCost: 0
+  charges: 0
+  chargeAmount: 0
   addedTurns: 2
   statusName: 2

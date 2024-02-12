@@ -200,6 +200,15 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""InfoButton"",
+                    ""type"": ""Button"",
+                    ""id"": ""044d086a-1f31-4fc4-84ea-b7247b39a146"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -356,6 +365,17 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
                     ""action"": ""MenuBack"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5958cd14-5028-4a1a-ace2-835c3a6f8152"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""InfoButton"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -377,6 +397,7 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
         m_GameplayCombat_MenuBack = m_GameplayCombat.FindAction("MenuBack", throwIfNotFound: true);
         m_GameplayCombat_MoveDown = m_GameplayCombat.FindAction("MoveDown", throwIfNotFound: true);
         m_GameplayCombat_MoveUp = m_GameplayCombat.FindAction("MoveUp", throwIfNotFound: true);
+        m_GameplayCombat_InfoButton = m_GameplayCombat.FindAction("InfoButton", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -473,6 +494,7 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
     private readonly InputAction m_GameplayCombat_MenuBack;
     private readonly InputAction m_GameplayCombat_MoveDown;
     private readonly InputAction m_GameplayCombat_MoveUp;
+    private readonly InputAction m_GameplayCombat_InfoButton;
     public struct GameplayCombatActions
     {
         private @MyControlls m_Wrapper;
@@ -481,6 +503,7 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
         public InputAction @MenuBack => m_Wrapper.m_GameplayCombat_MenuBack;
         public InputAction @MoveDown => m_Wrapper.m_GameplayCombat_MoveDown;
         public InputAction @MoveUp => m_Wrapper.m_GameplayCombat_MoveUp;
+        public InputAction @InfoButton => m_Wrapper.m_GameplayCombat_InfoButton;
         public InputActionMap Get() { return m_Wrapper.m_GameplayCombat; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -502,6 +525,9 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
                 @MoveUp.started -= m_Wrapper.m_GameplayCombatActionsCallbackInterface.OnMoveUp;
                 @MoveUp.performed -= m_Wrapper.m_GameplayCombatActionsCallbackInterface.OnMoveUp;
                 @MoveUp.canceled -= m_Wrapper.m_GameplayCombatActionsCallbackInterface.OnMoveUp;
+                @InfoButton.started -= m_Wrapper.m_GameplayCombatActionsCallbackInterface.OnInfoButton;
+                @InfoButton.performed -= m_Wrapper.m_GameplayCombatActionsCallbackInterface.OnInfoButton;
+                @InfoButton.canceled -= m_Wrapper.m_GameplayCombatActionsCallbackInterface.OnInfoButton;
             }
             m_Wrapper.m_GameplayCombatActionsCallbackInterface = instance;
             if (instance != null)
@@ -518,6 +544,9 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
                 @MoveUp.started += instance.OnMoveUp;
                 @MoveUp.performed += instance.OnMoveUp;
                 @MoveUp.canceled += instance.OnMoveUp;
+                @InfoButton.started += instance.OnInfoButton;
+                @InfoButton.performed += instance.OnInfoButton;
+                @InfoButton.canceled += instance.OnInfoButton;
             }
         }
     }
@@ -541,5 +570,6 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
         void OnMenuBack(InputAction.CallbackContext context);
         void OnMoveDown(InputAction.CallbackContext context);
         void OnMoveUp(InputAction.CallbackContext context);
+        void OnInfoButton(InputAction.CallbackContext context);
     }
 }

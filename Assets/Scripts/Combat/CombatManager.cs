@@ -42,7 +42,9 @@ public class CombatManager : MonoBehaviour
 
     [SerializeField] private TMP_Text eventText;
 
-    [SerializeField] private GameObject menuPanel1, menuPanel2, gameOverPanel, experiencePanel;
+    [SerializeField] private TMP_Text abDescriptionText, abDamageText, abChargeNumberText;
+
+    [SerializeField] private GameObject menuPanel1, menuPanel2, menuPanel3, gameOverPanel, experiencePanel;
     [SerializeField] private Image menuArrow1, menuArrow2;
 
     [SerializeField] private CharacterHUD[] chHUDs = new CharacterHUD[4];
@@ -99,7 +101,10 @@ public class CombatManager : MonoBehaviour
         controlls.GameplayCombat.MenuBack.started += MenuBack_started;
         controlls.GameplayCombat.MoveDown.started += MoveDown_started;
         controlls.GameplayCombat.MoveUp.started += MoveUp_started;
+        controlls.GameplayCombat.InfoButton.started += InfoButton_started;
+        controlls.GameplayCombat.InfoButton.canceled += InfoButton_canceled;
     }
+
 
     private void Action_started(InputAction.CallbackContext ctx)
     {
@@ -223,6 +228,7 @@ public class CombatManager : MonoBehaviour
         if (usingPlayerMenu2)
         {
             MoveSelectionArrowDown(menuPanel2Buttons, menuArrow2, unitsList[unitsListIndex].AbilitiesList.Count);
+            //SetAbilityDescription();
         }
         if (selectingTarget)
         {
@@ -246,6 +252,7 @@ public class CombatManager : MonoBehaviour
         if(usingPlayerMenu2)
         {
             MoveSelectionArrowUp(menuPanel2Buttons, menuArrow2, unitsList[unitsListIndex].AbilitiesList.Count);
+            //SetAbilityDescription();
         }
         if(selectingTarget)
         {
@@ -261,6 +268,21 @@ public class CombatManager : MonoBehaviour
         }
 
      }
+    private void InfoButton_started(InputAction.CallbackContext ctx)
+    {
+        if(usingPlayerMenu2)
+        {
+            menuPanel3.SetActive(true);
+            //SetAbilityDescription();
+        }
+    }
+    private void InfoButton_canceled(InputAction.CallbackContext ctx)
+    {
+        if (usingPlayerMenu2)
+        {
+            menuPanel3.SetActive(false);
+        }
+    }
 
 
     void Start()
@@ -285,6 +307,7 @@ public class CombatManager : MonoBehaviour
             MoveSelectionArrow(menuPanel2Buttons, menuArrow2, unitsList[unitsListIndex].AbilitiesList.Count);
 
             SetAbilitiesButtons();
+            SetAbilityDescription();
         }
         if (selectingTarget)
         {
@@ -889,6 +912,40 @@ public class CombatManager : MonoBehaviour
         }
     }
 
+    void SetAbilityDescription()
+    {
+        abDescriptionText.text = unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].AbilityDescription;
+        if(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].Charges)
+        {
+            abChargeNumberText.text = "" + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].ChargeAmount;
+        }
+        else
+        {
+            abChargeNumberText.text = "0";
+        }
+
+        if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.OFFENSIVE)
+        {
+            //abDamageText.text = "Damage : " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].GetComponent<OffensiveAblitySO>().AbilityDamage;
+            abDamageText.text = "Offensive";
+        }
+        else if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.HEALING)
+        {
+            //abDamageText.text = "Power : " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].GetComponent<HealingAbilitySO>().HealingPower;
+            abDamageText.text = "Healing";
+        }
+        else if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.STATUS)
+        {
+            //abDamageText.text = "Status : " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].GetComponent<StatusAbilitySO>().statusName.ToString();
+            abDamageText.text = "Status";
+        }
+        else if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.STAT)
+        {
+            //abDamageText.text = "Amount : " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].GetComponent<StatChangerAbilitySO>().ChangeAmount;
+            abDamageText.text = "Stat";
+        }
+    }
+
     void ResetAbilitiesButtons()
     {
         for(int i = 0; i < menuPanel2Buttons.Length; i++)
@@ -1269,6 +1326,7 @@ public class CombatManager : MonoBehaviour
             controlls.GameplayCombat.MenuBack.started -= MenuBack_started;
             controlls.GameplayCombat.MoveDown.started -= MoveDown_started;
             controlls.GameplayCombat.MoveUp.started -= MoveUp_started;
-        
+            controlls.GameplayCombat.InfoButton.started -= InfoButton_started;
+            controlls.GameplayCombat.InfoButton.canceled -= InfoButton_canceled;
     }
 }

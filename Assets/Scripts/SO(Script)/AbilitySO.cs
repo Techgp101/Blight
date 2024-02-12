@@ -6,6 +6,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "New Ability", menuName = "Ability")]
 public abstract class AbilitySO : ScriptableObject
 {
+    public enum AbilityType { OFFENSIVE, HEALING, STATUS, STAT }
+    public AbilityType abilityType;
     [SerializeField] protected string abilityName;
     [SerializeField] protected string abilityDescription;
     [SerializeField] protected bool isTargetingEnemies;
@@ -20,11 +22,14 @@ public abstract class AbilitySO : ScriptableObject
 
     #region Encapsulation
     public string AbilityName { get => abilityName; set => abilityName = value; }
+    public  string AbilityDescription { get => abilityDescription; set => abilityDescription = value; }
     public bool IsTargetingEnemies { get => isTargetingEnemies; set => isTargetingEnemies = value; }
     public bool IsOnArea { get => isOnArea; set => isOnArea = value; }
     public bool UsesMana { get => usesMana; set => usesMana = value; }
     public int ManaCost { get => manaCost; set => manaCost = value; }
     public bool IsSelfCast { get => isSelfCast; set => isSelfCast = value; }
+    public bool Charges { get => charges; set => charges = value; }
+    public int ChargeAmount { get => chargeAmount; set => chargeAmount = value; }
     #endregion
 
     public abstract void UseThisAbility(Unit caster, params Transform[] targets);

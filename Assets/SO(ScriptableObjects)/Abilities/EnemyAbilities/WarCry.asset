@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36cb058771941e84fa96bec79835c653, type: 3}
   m_Name: WarCry
   m_EditorClassIdentifier: 
+  abilityType: 3
   abilityName: War cry
   abilityDescription: Shouts into the skies increasing all allies attack stat
   isTargetingEnemies: 0
@@ -19,6 +20,8 @@ MonoBehaviour:
   isSelfCast: 0
   usesMana: 0
   manaCost: 0
+  charges: 0
+  chargeAmount: 0
   changeAmount: 1.2
   changingAttackStat: 1
   changingMagicPowerStat: 0
