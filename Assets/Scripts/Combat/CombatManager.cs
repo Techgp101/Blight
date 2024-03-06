@@ -926,7 +926,7 @@ public class CombatManager : MonoBehaviour
 
         if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.OFFENSIVE)
         {
-            //abDamageText.text = "Damage : " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].GetComponent<OffensiveAblitySO>().AbilityDamage;
+            //abDamageText.text = "Damage : " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].<OffensiveAblitySO>().AbilityDamage;
             abDamageText.text = "Offensive";
         }
         else if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.HEALING)

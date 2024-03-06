@@ -5,12 +5,12 @@ using UnityEngine.SceneManagement;
 
 public class EncounterManager : MonoBehaviour
 {
-    [SerializeField] private float encounterTimer = 0;
+    //[SerializeField] private float encounterTimer = 0;
     [SerializeField] private SceneTransition sceneTr;
     [SerializeField] private PlayerController player;
     void Start()
     {
-        encounterTimer = 0;
+        //encounterTimer = 0;
     }
 
 

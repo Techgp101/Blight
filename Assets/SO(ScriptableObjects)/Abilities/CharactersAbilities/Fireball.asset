@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77b3937ad11f65548a82aa74695e098c, type: 3}
   m_Name: Fireball
   m_EditorClassIdentifier: 
+  abilityType: 0
   abilityName: Fireball
   abilityDescription: Shoots a fire magic attack dealing damage to one enemy
   isTargetingEnemies: 1
