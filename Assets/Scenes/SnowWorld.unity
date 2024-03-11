@@ -303,7 +303,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 425cc300a73d5cf49a548a324b6505d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  encounterTimer: 0
   sceneTr: {fileID: 203333681089389712}
   player: {fileID: 1451817290}
 --- !u!4 &42717890
@@ -5604,7 +5603,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 95105585}
-  m_LocalRotation: {x: 0.15270524, y: 0.000000006231623, z: -9.628948e-10, w: 0.9882718}
+  m_LocalRotation: {x: 0.15270522, y: 0.000000014726399, z: -0.0000000022754854, w: 0.9882718}
   m_LocalPosition: {x: -36, y: 13.622929, z: -54.6207}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -6415,7 +6414,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 221902189}
-  m_LocalRotation: {x: 0.000000014901161, y: -0.000000008194707, z: 0.0000000025943931,
+  m_LocalRotation: {x: -0.000000014901161, y: 0.000000008194707, z: -0.0000000025943931,
     w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -14574,7 +14573,7 @@ PrefabInstance:
     - target: {fileID: 128321525663852382, guid: 9e9f1c3f2910e79469ecf3701a7cc03c,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.851363
+      value: 10.36
       objectReference: {fileID: 0}
     - target: {fileID: 128321525663852382, guid: 9e9f1c3f2910e79469ecf3701a7cc03c,
         type: 3}
@@ -74629,7 +74628,7 @@ PrefabInstance:
     - target: {fileID: 4964027857986631082, guid: 2b8bb3427af1758419bd1843ad874c9c,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 18.19
+      value: 15.89
       objectReference: {fileID: 0}
     - target: {fileID: 4964027857986631082, guid: 2b8bb3427af1758419bd1843ad874c9c,
         type: 3}
