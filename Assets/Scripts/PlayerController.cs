@@ -61,7 +61,7 @@ public class PlayerController : MonoBehaviour
         //rb = gameObject.GetComponent<Rigidbody>();
 
         dataCtrlSO.CurrentPlayerZone = 1;
-        transform.position = dataCtrlSO.PlayerPosition;
+        transform.position = dataCtrlSO.PlayerPosition + new Vector3(0, 0.5f,0);
 
         canMove = true;
     }
