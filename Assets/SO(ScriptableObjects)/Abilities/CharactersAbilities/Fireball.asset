@@ -15,6 +15,7 @@ MonoBehaviour:
   abilityType: 0
   abilityName: Fireball
   abilityDescription: Shoots a fire magic attack dealing damage to one enemy
+  abilityDataDescription: 'Damage : 10'
   isTargetingEnemies: 1
   isOnArea: 0
   isSelfCast: 0

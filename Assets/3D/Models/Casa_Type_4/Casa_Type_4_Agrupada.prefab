@@ -92,6 +92,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4964027857986631082}
+  - component: {fileID: 1087247693721207912}
+  - component: {fileID: 4795773593600954734}
   m_Layer: 0
   m_Name: Casa_Type_4_Agrupada
   m_TagString: Untagged
@@ -117,6 +119,32 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: -180}
+--- !u!65 &1087247693721207912
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5739861527001820944}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 13.390071, y: 5.38204, z: 7.5273848}
+  m_Center: {x: -0.013497114, y: 1.680155, z: -3.2636929}
+--- !u!65 &4795773593600954734
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5739861527001820944}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 5.4001317, y: 3.4750779, z: 7.5427494}
+  m_Center: {x: 0.0323385, y: -2.5595593, z: -3.246582}
 --- !u!1 &6545281250916145681
 GameObject:
   m_ObjectHideFlags: 0

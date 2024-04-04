@@ -915,6 +915,7 @@ public class CombatManager : MonoBehaviour
     void SetAbilityDescription()
     {
         abDescriptionText.text = unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].AbilityDescription;
+        abDamageText.text = unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].AbilityDataDescription;
         if(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].Charges)
         {
             abChargeNumberText.text = "" + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].ChargeAmount;
@@ -924,26 +925,26 @@ public class CombatManager : MonoBehaviour
             abChargeNumberText.text = "0";
         }
 
-        if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.OFFENSIVE)
-        {
-            //abDamageText.text = "Damage : " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].<OffensiveAblitySO>().AbilityDamage;
-            abDamageText.text = "Offensive";
-        }
-        else if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.HEALING)
-        {
-            //abDamageText.text = "Power : " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].GetComponent<HealingAbilitySO>().HealingPower;
-            abDamageText.text = "Healing";
-        }
-        else if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.STATUS)
-        {
-            //abDamageText.text = "Status : " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].GetComponent<StatusAbilitySO>().statusName.ToString();
-            abDamageText.text = "Status";
-        }
-        else if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.STAT)
-        {
-            //abDamageText.text = "Amount : " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].GetComponent<StatChangerAbilitySO>().ChangeAmount;
-            abDamageText.text = "Stat";
-        }
+        //if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.OFFENSIVE)
+        //{
+        //    //abDamageText.text = "Damage : " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].<OffensiveAblitySO>().AbilityDamage;
+        //    abDamageText.text = "Offensive";
+        //}
+        //else if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.HEALING)
+        //{
+        //    //abDamageText.text = "Power : " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].GetComponent<HealingAbilitySO>().HealingPower;
+        //    abDamageText.text = "Healing";
+        //}
+        //else if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.STATUS)
+        //{
+        //    //abDamageText.text = "Status : " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].GetComponent<StatusAbilitySO>().statusName.ToString();
+        //    abDamageText.text = "Status";
+        //}
+        //else if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.STAT)
+        //{
+        //    //abDamageText.text = "Amount : " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].GetComponent<StatChangerAbilitySO>().ChangeAmount;
+        //    abDamageText.text = "Stat";
+        //}
     }
 
     void ResetAbilitiesButtons()

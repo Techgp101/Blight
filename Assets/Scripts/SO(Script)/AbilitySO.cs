@@ -12,6 +12,7 @@ public abstract class AbilitySO : ScriptableObject
     public AbilityType abilityType;
     [SerializeField] protected string abilityName;
     [SerializeField] protected string abilityDescription;
+    [SerializeField] private string abilityDataDescription;
     [SerializeField] protected bool isTargetingEnemies;
     [SerializeField] protected bool isOnArea;
     [SerializeField] private bool isSelfCast;
@@ -24,7 +25,8 @@ public abstract class AbilitySO : ScriptableObject
 
     #region Encapsulation
     public string AbilityName { get => abilityName; set => abilityName = value; }
-    public  string AbilityDescription { get => abilityDescription; set => abilityDescription = value; }
+    public string AbilityDescription { get => abilityDescription; set => abilityDescription = value; }
+    public string AbilityDataDescription { get => abilityDataDescription; set => abilityDataDescription = value; }
     public bool IsTargetingEnemies { get => isTargetingEnemies; set => isTargetingEnemies = value; }
     public bool IsOnArea { get => isOnArea; set => isOnArea = value; }
     public bool UsesMana { get => usesMana; set => usesMana = value; }

@@ -74,7 +74,7 @@ public class PlayerController : MonoBehaviour
             Move();
         }
         directionMov = new Vector3(input.x, 0, input.y);
-        Debug.Log(directionMov + "  " + input.x + "  " + input.y);
+        //Debug.Log(directionMov + "  " + input.x + "  " + input.y);
         chController.Move(directionMov * input.magnitude * speed * Time.deltaTime);
         ApplyGravity();
 

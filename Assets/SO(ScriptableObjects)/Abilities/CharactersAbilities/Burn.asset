@@ -15,6 +15,7 @@ MonoBehaviour:
   abilityType: 2
   abilityName: Burn
   abilityDescription: It burns, Ouch!
+  abilityDataDescription: 'Status : BURNT'
   isTargetingEnemies: 1
   isOnArea: 0
   isSelfCast: 0
