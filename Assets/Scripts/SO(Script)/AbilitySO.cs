@@ -8,14 +8,14 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "New Ability", menuName = "Ability")]
 public abstract class AbilitySO : ScriptableObject
 {
-    public enum AbilityType { OFFENSIVE, HEALING, STATUS, STAT }
-    public AbilityType abilityType;
+    //public enum AbilityType { OFFENSIVE, HEALING, STATUS, STAT }
+    //public AbilityType abilityType;
     [SerializeField] protected string abilityName;
     [SerializeField] protected string abilityDescription;
     [SerializeField] private string abilityDataDescription;
     [SerializeField] protected bool isTargetingEnemies;
     [SerializeField] protected bool isOnArea;
-    [SerializeField] private bool isSelfCast;
+    //[SerializeField] private bool isSelfCast;
     [SerializeField] protected bool usesMana;
     [SerializeField] protected int manaCost;
     [SerializeField] protected bool charges;
@@ -31,7 +31,7 @@ public abstract class AbilitySO : ScriptableObject
     public bool IsOnArea { get => isOnArea; set => isOnArea = value; }
     public bool UsesMana { get => usesMana; set => usesMana = value; }
     public int ManaCost { get => manaCost; set => manaCost = value; }
-    public bool IsSelfCast { get => isSelfCast; set => isSelfCast = value; }
+    //public bool IsSelfCast { get => isSelfCast; set => isSelfCast = value; }
     public bool Charges { get => charges; set => charges = value; }
     public int ChargeAmount { get => chargeAmount; set => chargeAmount = value; }
     #endregion

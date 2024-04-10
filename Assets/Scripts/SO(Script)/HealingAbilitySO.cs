@@ -6,6 +6,9 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "New HealingAblity", menuName = "HealingAbility")]
 public class HealingAbilitySO : AbilitySO
 {
+    [SerializeField] private bool isAnItem;
+    public enum HealingType { HEALTH, MANA, REVIVE}
+    [SerializeField] private HealingType healType;
     [SerializeField] private int healingPower;
 
     public int HealingPower { get => healingPower; set => healingPower = value; }
@@ -26,14 +29,65 @@ public class HealingAbilitySO : AbilitySO
         }
         for (int i = 0; i < targets.Length; i++)
         {
-            if (targets[i].GetComponent<Unit>().CurrentHP > 0)
+            if(healType == HealingType.HEALTH)
             {
-                targets[i].GetComponent<Unit>().CurrentHP += (healingPower * caster.GetComponent<Unit>().CurrentMagicPower);
-                if (targets[i].GetComponent<Unit>().CurrentHP > targets[i].GetComponent<Unit>().MaxHP)
+                if (targets[i].GetComponent<Unit>().CurrentHP > 0)
                 {
-                    targets[i].GetComponent<Unit>().CurrentHP = targets[i].GetComponent<Unit>().MaxHP;
+                    if (isAnItem)
+                    {
+                        targets[i].GetComponent<Unit>().CurrentHP += healingPower;
+                    }
+                    else
+                    {
+                        targets[i].GetComponent<Unit>().CurrentHP += (healingPower * caster.GetComponent<Unit>().CurrentMagicPower);
+                    }
+
+                    if (targets[i].GetComponent<Unit>().CurrentHP > targets[i].GetComponent<Unit>().MaxHP)
+                    {
+                        targets[i].GetComponent<Unit>().CurrentHP = targets[i].GetComponent<Unit>().MaxHP;
+                    }
+                }  
+            }
+            else if(healType == HealingType.MANA)
+            {
+                if (targets[i].GetComponent<PlayableUnit>().CurrentHP > 0)
+                {
+                    if (isAnItem)
+                    {
+                        targets[i].GetComponent<PlayableUnit>().CurrentUnitMana += healingPower;
+                    }
+                    else
+                    {
+                        targets[i].GetComponent<PlayableUnit>().CurrentUnitMana += (healingPower * caster.GetComponent<Unit>().CurrentMagicPower);
+                    }
+
+                    if (targets[i].GetComponent<PlayableUnit>().CurrentUnitMana > targets[i].GetComponent<PlayableUnit>().InitialUnitMana)
+                    {
+                        targets[i].GetComponent<PlayableUnit>().CurrentUnitMana = targets[i].GetComponent<PlayableUnit>().InitialUnitMana;
+                    }
                 }
-            }            
+            }
+            else if(healType == HealingType.REVIVE)
+            {
+                if(targets[i].GetComponent<Unit>().CurrentHP <= 0)
+                {
+                    targets[i].GetComponent<Unit>().CurrentHP = 0;
+
+                    if (isAnItem)
+                    {
+                        targets[i].GetComponent<Unit>().CurrentHP += healingPower;
+                    }
+                    else
+                    {
+                        targets[i].GetComponent<Unit>().CurrentHP += (healingPower * caster.GetComponent<Unit>().CurrentMagicPower);
+                    }
+
+                    if (targets[i].GetComponent<Unit>().CurrentHP > targets[i].GetComponent<Unit>().MaxHP)
+                    {
+                        targets[i].GetComponent<Unit>().CurrentHP = targets[i].GetComponent<Unit>().MaxHP;
+                    }
+                }
+            }
         }
     }
 }

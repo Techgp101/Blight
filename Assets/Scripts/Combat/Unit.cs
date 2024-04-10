@@ -35,6 +35,8 @@ public abstract class Unit : MonoBehaviour
     [SerializeField] CombatManager combatManager;
 
     [SerializeField] List<AbilitySO> abilitiesList = new List<AbilitySO>();
+
+    [SerializeField] List<ItemSO> unitItemsList = new List<ItemSO>();
     #endregion
 
     #region Encapsulation
@@ -55,6 +57,7 @@ public abstract class Unit : MonoBehaviour
     public Sprite UnitIcon { get => unitIcon; set => unitIcon = value; }
     public List<AbilitySO> AbilitiesList { get => abilitiesList; set => abilitiesList = value; }
     public List<StatusAbilitySO.StatusType> StatusList { get => statusList; set => statusList = value; }
+    public List<ItemSO> UnitItemsList { get => unitItemsList; set => unitItemsList = value; }
 
     //public List<StatusSO> StatusList { get => statusList; set => statusList = value; }
 
@@ -91,6 +94,22 @@ public abstract class Unit : MonoBehaviour
         }     
     }
 
+    public void OnActionItem(ref int usedAbilityIndex, int targetIndex, Transform _enemyTr, Transform _enemyTr2, Transform _enemyTr3, Transform _enemyTr4, Transform _playerTr, Transform _playerTr2, Transform _playerTr3, Transform _playerTr4)
+    {
+        if (isPlayable == true)
+        {
+            if (unitItemsList[usedAbilityIndex].ItemAbility.IsTargetingEnemies)
+            {
+                UseItemOn(combatManager, UnitItemsList, usedAbilityIndex, targetIndex, _enemyTr, _enemyTr2, _enemyTr3, _enemyTr4);
+            }
+            else
+            {
+                UseItemOn(combatManager, UnitItemsList, usedAbilityIndex, targetIndex, _playerTr, _playerTr2, _playerTr3, _playerTr4);
+            }
+        }
+    }
+
     public abstract void UseAbilityOn(CombatManager combatManager, List<AbilitySO> abilitiesList, int _usedAbilityIndex, int targetIndex, Transform tr, Transform tr2, Transform tr3, Transform tr4);
 
+    public abstract void UseItemOn(CombatManager combatManager, List<ItemSO> itemsList, int _usedAbilityIndex, int targetIndex, Transform tr, Transform tr2, Transform tr3, Transform tr4);
 }

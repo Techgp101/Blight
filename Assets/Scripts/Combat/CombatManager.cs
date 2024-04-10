@@ -29,13 +29,15 @@ public class CombatManager : MonoBehaviour
 
     [SerializeField] List<Unit> aliveUnitsList = new List<Unit>();
 
+    [SerializeField] List<ItemSO> itemsList = new List<ItemSO>();
+
     [SerializeField] Transform enemyTr, enemyTr2, enemyTr3, enemyTr4;
     [SerializeField] Transform playerTr, playerTr2, playerTr3, playerTr4;
 
     [SerializeField] private int unitsListIndex = 0;
 
     [SerializeField] private int usedAbilityIndex = 0, targetIndex = 0;
-    [SerializeField] private bool usingPlayerMenu1 = false, usingPlayerMenu2 = false, selectingTarget = false;
+    [SerializeField] private bool usingPlayerMenu1 = false, usingPlayerMenu2 = false, selectingTarget = false, usingItems = false;
     [SerializeField] private bool selectingAbTgSingleEnemies = false, selectingAbTgAreaEnemies = false, selectingAbTgSingleAllies = false, selectingAbTgAreaAllies = false;
 
     [SerializeField] private bool combatEnded = false;
@@ -114,13 +116,20 @@ public class CombatManager : MonoBehaviour
         }
         if (usingPlayerMenu2)
         {
-            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].ManaCost <= unitsList[unitsListIndex].GetComponent<PlayableUnit>().CurrentUnitMana)
+            if(!usingItems)
+            {
+                if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].ManaCost <= unitsList[unitsListIndex].GetComponent<PlayableUnit>().CurrentUnitMana)
+                {
+                    StartCoroutine(PressSpace2());
+                }
+                else
+                {
+                    //sonido bruh de te falta mana
+                }
+            }
+            else // Usando items
             {
                 StartCoroutine(PressSpace2());
-            }
-            else
-            {
-                //sonido bruh
             }
         }
         if (selectingTarget)
@@ -133,7 +142,14 @@ public class CombatManager : MonoBehaviour
         {
             enemiesArrowsArray[targetIndex].gameObject.SetActive(false);
             selectingAbTgSingleEnemies = false;
-            UseAbility();
+            if(!usingItems)
+            {
+                UseAbility();
+            }
+            else
+            {
+                UseItem();
+            }
         }
         if (selectingAbTgAreaEnemies)
         {
@@ -145,13 +161,27 @@ public class CombatManager : MonoBehaviour
                 }
             }
             selectingAbTgAreaEnemies = false;
-            UseAbility();
+            if(!usingItems)
+            {
+                UseAbility();
+            }
+            else
+            {
+                UseItem();
+            }
         }
         if (selectingAbTgSingleAllies)
         {
             alliesArrowsArray[targetIndex].gameObject.SetActive(false);
             selectingAbTgSingleAllies = false;
-            UseAbility();
+            if(!usingItems)
+            {
+                UseAbility();
+            }
+            else
+            {
+                UseItem();
+            }
         }
         if (selectingAbTgAreaAllies)
         {
@@ -163,7 +193,14 @@ public class CombatManager : MonoBehaviour
                 }
             }
             selectingAbTgAreaAllies = false;
-            UseAbility();
+            if(!usingItems)
+            {
+                UseAbility();
+            }
+            else
+            {
+                UseItem();
+            }
         }
         if (combatEnded)
         {
@@ -227,7 +264,14 @@ public class CombatManager : MonoBehaviour
         }
         if (usingPlayerMenu2)
         {
-            MoveSelectionArrowDown(menuPanel2Buttons, menuArrow2, unitsList[unitsListIndex].AbilitiesList.Count);
+            if(!usingItems)
+            { 
+                MoveSelectionArrowDown(menuPanel2Buttons, menuArrow2, unitsList[unitsListIndex].AbilitiesList.Count);
+            }
+            else
+            {
+                MoveSelectionArrowDown(menuPanel2Buttons, menuArrow2, itemsList.Count);
+            }
             //SetAbilityDescription();
         }
         if (selectingTarget)
@@ -251,7 +295,14 @@ public class CombatManager : MonoBehaviour
         }
         if(usingPlayerMenu2)
         {
-            MoveSelectionArrowUp(menuPanel2Buttons, menuArrow2, unitsList[unitsListIndex].AbilitiesList.Count);
+            if(!usingItems)
+            {
+                MoveSelectionArrowUp(menuPanel2Buttons, menuArrow2, unitsList[unitsListIndex].AbilitiesList.Count);
+            }
+            else
+            {
+                MoveSelectionArrowUp(menuPanel2Buttons, menuArrow2, itemsList.Count);
+            }
             //SetAbilityDescription();
         }
         if(selectingTarget)
@@ -304,10 +355,17 @@ public class CombatManager : MonoBehaviour
         if(usingPlayerMenu2)
         {
             menuPanel2.SetActive(true);
-            MoveSelectionArrow(menuPanel2Buttons, menuArrow2, unitsList[unitsListIndex].AbilitiesList.Count);
-
-            SetAbilitiesButtons();
-            SetAbilityDescription();
+            if(!usingItems)
+            {
+                MoveSelectionArrow(menuPanel2Buttons, menuArrow2, unitsList[unitsListIndex].AbilitiesList.Count);
+                SetAbilitiesButtons();
+                SetAbilityDescription();
+            }
+            else
+            {
+                MoveSelectionArrow(menuPanel2Buttons, menuArrow2, itemsList.Count);
+                SetItemsButtons();
+            }
         }
         if (selectingTarget)
         {
@@ -456,7 +514,19 @@ public class CombatManager : MonoBehaviour
             playableUnits[i].GetComponent<SpriteRenderer>().material = charactersList[i].Material;
 
             playableUnits[i].UnitIcon = charactersList[i].HudIcon;
+
         }
+
+        // ES BASTANTE POSIBLE QUE ESTO NO HAGA FALTA CUANDO LA CARGA ENTRE ESCENAS Y SECUENCIACION FUNCIONE BIEN
+        for(int i = 0; i < itemsList.Count; i++)
+        {
+            if (itemsList[i].ItemAmount <= 0)
+            {
+                itemsList.Remove(itemsList[i]);
+            }
+        }
+
+        UpdateItemsListOnUnits();
     }
 
     void MixPlayersEnemies()
@@ -682,21 +752,26 @@ public class CombatManager : MonoBehaviour
     {
         menuArrow.rectTransform.position = arrayButtons[usedAbilityIndex].position + new Vector3(1, 0, 0) * -140;
 
-        usedAbilityIndex++;
-        if (usedAbilityIndex > buttonsAvaiable - 1)
+        if(buttonsAvaiable > 0)
         {
-            usedAbilityIndex = 0;
+            usedAbilityIndex++;
+            if (usedAbilityIndex > buttonsAvaiable - 1)
+            {
+                usedAbilityIndex = 0;
+            }
         }
-        
     }
     void MoveSelectionArrowUp(RectTransform[] arrayButtons, Image menuArrow, int buttonsAvaiable)
     {
         menuArrow.rectTransform.position = arrayButtons[usedAbilityIndex].position + new Vector3(1, 0, 0) * -140;
 
-        usedAbilityIndex--;
-        if (usedAbilityIndex < 0)
+        if(buttonsAvaiable > 0)
         {
-            usedAbilityIndex = buttonsAvaiable - 1;
+            usedAbilityIndex--;
+            if (usedAbilityIndex < 0)
+            {
+                usedAbilityIndex = buttonsAvaiable - 1;
+            }
         }
     }
 
@@ -902,13 +977,56 @@ public class CombatManager : MonoBehaviour
         StartCoroutine(PlayerUnitTurn());
     }
 
+    void UseItem()
+    {
+        unitsList[unitsListIndex].OnActionItem(ref usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
+
+        //AQUI HAY QUE BAJAR EN UNO EL ITEM NUMBER
+
+        eventText.text = unitsList[unitsListIndex].UnitName + " used " + unitsList[unitsListIndex].UnitItemsList[usedAbilityIndex].ItemAbility.AbilityName;
+
+        itemsList[usedAbilityIndex].ItemAmount--;
+        if (itemsList[usedAbilityIndex].ItemAmount <= 0)
+        {
+            itemsList.Remove(itemsList[usedAbilityIndex]);
+        }
+
+        UpdateItemsListOnUnits();
+
+        StartCoroutine(PlayerUnitTurn());
+    }
+
     void SetAbilitiesButtons()
     {
+        for(int i = 0; i < menuPanel2Buttons.Length; i++)
+        {
+            menuPanel2Buttons[i].gameObject.SetActive(false);
+        }
+
         for (int i = 0; i < unitsList[unitsListIndex].AbilitiesList.Count; i++)
         {
             menuPanel2Buttons[i].gameObject.SetActive(true);
             //arrayButtons[0].GetComponentInChildren<TextMeshProUGUI>().text = "pingo";
-            menuPanel2Buttons[i].GetComponentInChildren<TextMeshProUGUI>().text = unitsList[unitsListIndex].AbilitiesList[i].AbilityName;
+            //menuPanel2Buttons[i].GetComponentInChildren<TextMeshProUGUI>().text = unitsList[unitsListIndex].AbilitiesList[i].AbilityName;
+            TextMeshProUGUI[] arrayTextsButtons = menuPanel2Buttons[i].GetComponentsInChildren<TextMeshProUGUI>();
+            arrayTextsButtons[0].text = unitsList[unitsListIndex].AbilitiesList[i].AbilityName;
+            arrayTextsButtons[1].text = unitsList[unitsListIndex].AbilitiesList[i].ManaCost.ToString();
+        }
+    }
+
+    void SetItemsButtons()
+    {
+        for (int i = 0; i < menuPanel2Buttons.Length; i++)
+        {
+            menuPanel2Buttons[i].gameObject.SetActive(false);
+        }
+
+        for (int i = 0; i < itemsList.Count; i++)
+        {
+            menuPanel2Buttons[i].gameObject.SetActive(true);
+            TextMeshProUGUI[] arrayTextsButtons = menuPanel2Buttons[i].GetComponentsInChildren<TextMeshProUGUI>();
+            arrayTextsButtons[0].text = itemsList[i].ItemType1.ToString();
+            arrayTextsButtons[1].text = "x" + itemsList[i].ItemAmount;
         }
     }
 
@@ -924,27 +1042,14 @@ public class CombatManager : MonoBehaviour
         {
             abChargeNumberText.text = "0";
         }
+    }
 
-        //if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.OFFENSIVE)
-        //{
-        //    //abDamageText.text = "Damage : " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].<OffensiveAblitySO>().AbilityDamage;
-        //    abDamageText.text = "Offensive";
-        //}
-        //else if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.HEALING)
-        //{
-        //    //abDamageText.text = "Power : " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].GetComponent<HealingAbilitySO>().HealingPower;
-        //    abDamageText.text = "Healing";
-        //}
-        //else if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.STATUS)
-        //{
-        //    //abDamageText.text = "Status : " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].GetComponent<StatusAbilitySO>().statusName.ToString();
-        //    abDamageText.text = "Status";
-        //}
-        //else if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.STAT)
-        //{
-        //    //abDamageText.text = "Amount : " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].GetComponent<StatChangerAbilitySO>().ChangeAmount;
-        //    abDamageText.text = "Stat";
-        //}
+    void UpdateItemsListOnUnits()
+    {
+        for(int i = 0; i < maxPlayerUnits; i++)
+        {
+            playableUnits[i].UnitItemsList = itemsList;
+        }
     }
 
     void ResetAbilitiesButtons()
@@ -1189,6 +1294,7 @@ public class CombatManager : MonoBehaviour
                     break;
                 case 1:
                 //Abilities Button
+                usingItems = false;
                 usedAbilityIndex = 0;
                 usingPlayerMenu1 = false;
                 usingPlayerMenu2 = true;
@@ -1198,8 +1304,11 @@ public class CombatManager : MonoBehaviour
                 StartCoroutine(RestCoroutine());
                     break;
                 case 3:
-                FleeButton();
                 //Items Button
+                usingItems = true;
+                usedAbilityIndex = 0;
+                usingPlayerMenu1 = false;
+                usingPlayerMenu2 = true;
                 break;
                 case 4:
                 FleeButton();
@@ -1215,26 +1324,54 @@ public class CombatManager : MonoBehaviour
         yield return new WaitForEndOfFrame();
         //selectingAbilitiesTarget = true;
         usingPlayerMenu2 = false;
-        if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
+        if(!usingItems)
         {
-            if(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsOnArea)
+            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
             {
-                selectingAbTgAreaEnemies = true;
+                if(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsOnArea)
+                {
+                    selectingAbTgAreaEnemies = true;
+                }
+                else
+                {
+                    selectingAbTgSingleEnemies = true;
+                }
             }
             else
             {
-                selectingAbTgSingleEnemies = true;
+                if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsOnArea)
+                {
+                    selectingAbTgAreaAllies = true;
+                }
+                else
+                {
+                    selectingAbTgSingleAllies = true;
+                }
             }
         }
         else
         {
-            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsOnArea)
+            if (unitsList[unitsListIndex].UnitItemsList[usedAbilityIndex].ItemAbility.IsTargetingEnemies)
             {
-                selectingAbTgAreaAllies = true;
+                if (unitsList[unitsListIndex].UnitItemsList[usedAbilityIndex].ItemAbility.IsOnArea)
+                {
+                    selectingAbTgAreaEnemies = true;
+                }
+                else
+                {
+                    selectingAbTgSingleEnemies = true;
+                }
             }
             else
             {
-                selectingAbTgSingleAllies = true;
+                if(unitsList[unitsListIndex].UnitItemsList[usedAbilityIndex].ItemAbility.IsOnArea)
+                {
+                    selectingAbTgAreaAllies = true;
+                }
+                else
+                {
+                    selectingAbTgSingleAllies = true;
+                }
             }
         }
     }

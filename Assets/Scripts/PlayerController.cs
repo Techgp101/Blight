@@ -7,8 +7,8 @@ using static Cinemachine.CinemachineImpulseManager.ImpulseEvent;
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float speed;
-    private  Rigidbody rb;
-    private SpriteRenderer sr;
+    //private  Rigidbody rb;
+    //private SpriteRenderer sr;
     [SerializeField] private Animator animator;
 
     private Vector3 input;
@@ -17,11 +17,15 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private float gravityFactor;
 
-    [SerializeField] private bool walking = false, door1 = false, door2 = false;
-    [SerializeField] private bool canMove = true;
-
-    [SerializeField] private GameObject eCanvas, panelBossFight;
+    [SerializeField] private bool walking = false, menuOpened = false;// door1 = false, door2 = false;
+    //[SerializeField] private bool canMove = true;
+    [SerializeField] private GameObject menuPanel; 
+    //[SerializeField] private GameObject eCanvas, panelBossFight;
     [SerializeField] private SceneTransition sceneTr;
+
+    [SerializeField] private GameManagerSO gmSO;
+
+    //erializeField] private InventorySO itemsInventory;
 
     [SerializeField] private DataControllerSO dataCtrlSO;
 
@@ -30,7 +34,7 @@ public class PlayerController : MonoBehaviour
     private MyControlls controlls;
 
     public DataControllerSO DataCtrlSO { get => dataCtrlSO; set => dataCtrlSO = value; }
-    public bool CanMove { get => canMove; set => canMove = value; }
+    //public bool CanMove { get => canMove; set => canMove = value; }
 
     private void Awake()
     {
@@ -42,10 +46,15 @@ public class PlayerController : MonoBehaviour
         controlls = new MyControlls();
 
         controlls.GameplayOoC.Enable();
+        controlls.GameplayOoCMenu.Enable();
 
         controlls.GameplayOoC.Move.performed += Move_performed;
         controlls.GameplayOoC.Move.canceled += Move_canceled;
+
+        controlls.GameplayOoCMenu.OpenMenu.started += OpenMenu_started;
+
     }
+
 
     private void Move_performed(InputAction.CallbackContext ctx)
     {
@@ -55,77 +64,40 @@ public class PlayerController : MonoBehaviour
     {
         input = ctx.ReadValue<Vector2>();
     }
+    private void OpenMenu_started(InputAction.CallbackContext obj)
+    {
+        if (menuOpened == false)
+        {
+            controlls.GameplayOoC.Disable();
+            menuOpened = true;
+            menuPanel.SetActive(true);
+        }
+        else
+        {
+            controlls.GameplayOoC.Enable();
+            menuOpened = false;
+            menuPanel.SetActive(false);
+        }
+    }
     // Start is called before the first frame update
     void Start()
     {
-        //rb = gameObject.GetComponent<Rigidbody>();
-
         dataCtrlSO.CurrentPlayerZone = 1;
         transform.position = dataCtrlSO.PlayerPosition + new Vector3(0, 0.5f,0);
-
-        canMove = true;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(canMove)
-        {
-            Move();
-        }
         directionMov = new Vector3(input.x, 0, input.y);
         //Debug.Log(directionMov + "  " + input.x + "  " + input.y);
         chController.Move(directionMov * input.magnitude * speed * Time.deltaTime);
         ApplyGravity();
 
-        SetAnimantor2();
-
-        if(door1)
-        {
-            if(Input.GetKeyDown(KeyCode.E))
-            {
-                canMove = false;
-
-                dataCtrlSO.GotKey = true;
-                dataCtrlSO.CurrentPlayerZone = 2;
-                dataCtrlSO.PlayerPosition = transform.position;
-
-                sceneTr.FadeToScene("CombatScene");
-            }
-        }
-
-        if(door2 && dataCtrlSO.GotKey == true)
-        {
-            if(Input.GetKeyDown(KeyCode.E))
-            {
-                canMove = false;
-
-                dataCtrlSO.CurrentPlayerZone = 3;
-                dataCtrlSO.PlayerPosition = transform.position;
-
-                sceneTr.FadeToScene("CombatScene");
-            }            
-        }
-
-        if(door1 || door2)
-        {
-            eCanvas.SetActive(true);
-        }
-        else
-        {
-            eCanvas.SetActive(false);
-        }
+        SetAnimantor();
     }
 
-    void Move()
-    {
-        //x = Input.GetAxisRaw("Horizontal");
-        //y = Input.GetAxisRaw("Vertical");
-        //directionMov = new Vector3(x, 0, y);
-        //rb.velocity = directionMov.normalized * speed;
-    }
-
-    void SetAnimantor2()
+    void SetAnimantor()
     {
         if (input.magnitude == 0)
         {
@@ -148,25 +120,34 @@ public class PlayerController : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.CompareTag("SnowTrigger"))
-        {
-            door1 = true;
-        }
-        if (other.CompareTag("SnowTrigger2"))
-        {
-            door2 = true;
-        }
+
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("SnowTrigger"))
+
+    }
+
+
+    public void EnabledDisabledControlls(bool active)
+    {
+        if(active)
         {
-            door1 = false;
+            controlls.GameplayOoC.Enable();
+            controlls.GameplayOoCMenu.Enable();
         }
-        if (other.CompareTag("SnowTrigger2"))
+        else
         {
-            door2 = false;
+            controlls.GameplayOoC.Disable();
+            controlls.GameplayOoCMenu.Disable();
         }
     }
+    private void OnDisable()
+    {
+        controlls.GameplayOoC.Move.performed -= Move_performed;
+        controlls.GameplayOoC.Move.canceled -= Move_canceled;
+
+        controlls.GameplayOoCMenu.OpenMenu.started -= OpenMenu_started;
+    }
+
 }

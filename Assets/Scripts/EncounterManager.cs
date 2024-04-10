@@ -32,7 +32,7 @@ public class EncounterManager : MonoBehaviour
         //}
         if(Input.GetKeyDown(KeyCode.J))
         {
-            GetComponentInParent<PlayerController>().CanMove = false;
+            //GetComponentInParent<PlayerController>().CanMove = false;
 
             GetComponentInParent<PlayerController>().DataCtrlSO.PlayerPosition = GetComponentInParent<PlayerController>().transform.position;
 

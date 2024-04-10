@@ -378,6 +378,84 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 }
             ]
+        },
+        {
+            ""name"": ""GameplayOoCMenu"",
+            ""id"": ""22601a65-f706-47c2-a1e4-dc62d6fdb1f2"",
+            ""actions"": [
+                {
+                    ""name"": ""OpenMenu"",
+                    ""type"": ""Button"",
+                    ""id"": ""d17044d5-d939-422f-bf30-7e97f4cda0e8"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""30f4f19a-02ae-4ba3-a119-a4c6173286f5"",
+                    ""path"": ""<Keyboard>/x"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OpenMenu"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b0b36809-ac3e-4fed-9063-c26cd20f9866"",
+                    ""path"": ""<Gamepad>/buttonNorth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OpenMenu"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
+        },
+        {
+            ""name"": ""GameplayOoCInteract"",
+            ""id"": ""9f07f66c-4aaa-4ab6-acb8-737d29d1c6e3"",
+            ""actions"": [
+                {
+                    ""name"": ""Interact"",
+                    ""type"": ""Button"",
+                    ""id"": ""586cf99b-342b-4e9b-b3dd-6093a6d12938"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""36fc9a02-bff2-47d9-a28e-a2dbd595d011"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Interact"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d7e96539-9d35-493d-aadb-d1a218ae9b5b"",
+                    ""path"": ""<Gamepad>/buttonEast"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Interact"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
         }
     ],
     ""controlSchemes"": [
@@ -398,6 +476,12 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
         m_GameplayCombat_MoveDown = m_GameplayCombat.FindAction("MoveDown", throwIfNotFound: true);
         m_GameplayCombat_MoveUp = m_GameplayCombat.FindAction("MoveUp", throwIfNotFound: true);
         m_GameplayCombat_InfoButton = m_GameplayCombat.FindAction("InfoButton", throwIfNotFound: true);
+        // GameplayOoCMenu
+        m_GameplayOoCMenu = asset.FindActionMap("GameplayOoCMenu", throwIfNotFound: true);
+        m_GameplayOoCMenu_OpenMenu = m_GameplayOoCMenu.FindAction("OpenMenu", throwIfNotFound: true);
+        // GameplayOoCInteract
+        m_GameplayOoCInteract = asset.FindActionMap("GameplayOoCInteract", throwIfNotFound: true);
+        m_GameplayOoCInteract_Interact = m_GameplayOoCInteract.FindAction("Interact", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -551,6 +635,72 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
         }
     }
     public GameplayCombatActions @GameplayCombat => new GameplayCombatActions(this);
+
+    // GameplayOoCMenu
+    private readonly InputActionMap m_GameplayOoCMenu;
+    private IGameplayOoCMenuActions m_GameplayOoCMenuActionsCallbackInterface;
+    private readonly InputAction m_GameplayOoCMenu_OpenMenu;
+    public struct GameplayOoCMenuActions
+    {
+        private @MyControlls m_Wrapper;
+        public GameplayOoCMenuActions(@MyControlls wrapper) { m_Wrapper = wrapper; }
+        public InputAction @OpenMenu => m_Wrapper.m_GameplayOoCMenu_OpenMenu;
+        public InputActionMap Get() { return m_Wrapper.m_GameplayOoCMenu; }
+        public void Enable() { Get().Enable(); }
+        public void Disable() { Get().Disable(); }
+        public bool enabled => Get().enabled;
+        public static implicit operator InputActionMap(GameplayOoCMenuActions set) { return set.Get(); }
+        public void SetCallbacks(IGameplayOoCMenuActions instance)
+        {
+            if (m_Wrapper.m_GameplayOoCMenuActionsCallbackInterface != null)
+            {
+                @OpenMenu.started -= m_Wrapper.m_GameplayOoCMenuActionsCallbackInterface.OnOpenMenu;
+                @OpenMenu.performed -= m_Wrapper.m_GameplayOoCMenuActionsCallbackInterface.OnOpenMenu;
+                @OpenMenu.canceled -= m_Wrapper.m_GameplayOoCMenuActionsCallbackInterface.OnOpenMenu;
+            }
+            m_Wrapper.m_GameplayOoCMenuActionsCallbackInterface = instance;
+            if (instance != null)
+            {
+                @OpenMenu.started += instance.OnOpenMenu;
+                @OpenMenu.performed += instance.OnOpenMenu;
+                @OpenMenu.canceled += instance.OnOpenMenu;
+            }
+        }
+    }
+    public GameplayOoCMenuActions @GameplayOoCMenu => new GameplayOoCMenuActions(this);
+
+    // GameplayOoCInteract
+    private readonly InputActionMap m_GameplayOoCInteract;
+    private IGameplayOoCInteractActions m_GameplayOoCInteractActionsCallbackInterface;
+    private readonly InputAction m_GameplayOoCInteract_Interact;
+    public struct GameplayOoCInteractActions
+    {
+        private @MyControlls m_Wrapper;
+        public GameplayOoCInteractActions(@MyControlls wrapper) { m_Wrapper = wrapper; }
+        public InputAction @Interact => m_Wrapper.m_GameplayOoCInteract_Interact;
+        public InputActionMap Get() { return m_Wrapper.m_GameplayOoCInteract; }
+        public void Enable() { Get().Enable(); }
+        public void Disable() { Get().Disable(); }
+        public bool enabled => Get().enabled;
+        public static implicit operator InputActionMap(GameplayOoCInteractActions set) { return set.Get(); }
+        public void SetCallbacks(IGameplayOoCInteractActions instance)
+        {
+            if (m_Wrapper.m_GameplayOoCInteractActionsCallbackInterface != null)
+            {
+                @Interact.started -= m_Wrapper.m_GameplayOoCInteractActionsCallbackInterface.OnInteract;
+                @Interact.performed -= m_Wrapper.m_GameplayOoCInteractActionsCallbackInterface.OnInteract;
+                @Interact.canceled -= m_Wrapper.m_GameplayOoCInteractActionsCallbackInterface.OnInteract;
+            }
+            m_Wrapper.m_GameplayOoCInteractActionsCallbackInterface = instance;
+            if (instance != null)
+            {
+                @Interact.started += instance.OnInteract;
+                @Interact.performed += instance.OnInteract;
+                @Interact.canceled += instance.OnInteract;
+            }
+        }
+    }
+    public GameplayOoCInteractActions @GameplayOoCInteract => new GameplayOoCInteractActions(this);
     private int m_ControllsSchemeIndex = -1;
     public InputControlScheme ControllsScheme
     {
@@ -571,5 +721,13 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
         void OnMoveDown(InputAction.CallbackContext context);
         void OnMoveUp(InputAction.CallbackContext context);
         void OnInfoButton(InputAction.CallbackContext context);
+    }
+    public interface IGameplayOoCMenuActions
+    {
+        void OnOpenMenu(InputAction.CallbackContext context);
+    }
+    public interface IGameplayOoCInteractActions
+    {
+        void OnInteract(InputAction.CallbackContext context);
     }
 }

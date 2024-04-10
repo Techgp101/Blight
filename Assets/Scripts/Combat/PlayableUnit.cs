@@ -54,4 +54,30 @@ public class PlayableUnit : Unit
             }
         }
     }
+
+    public override void UseItemOn(CombatManager combatManager, List<ItemSO> itemsList, int _usedAbilityIndex, int targetIndex, Transform tr, Transform tr2, Transform tr3, Transform tr4)
+    {
+        if (itemsList[_usedAbilityIndex].ItemAbility.IsOnArea)
+        {
+            itemsList[_usedAbilityIndex].ItemAbility.UseThisAbility(this, tr, tr2, tr3, tr4);
+        }
+        else
+        {
+            switch (targetIndex)
+            {
+                case 0:
+                    itemsList[_usedAbilityIndex].ItemAbility.UseThisAbility(this, tr);
+                    break;
+                case 1:
+                    itemsList[_usedAbilityIndex].ItemAbility.UseThisAbility(this, tr2);
+                    break;
+                case 2:
+                    itemsList[_usedAbilityIndex].ItemAbility.UseThisAbility(this, tr3);
+                    break;
+                case 3:
+                    itemsList[_usedAbilityIndex].ItemAbility.UseThisAbility(this, tr4);
+                    break;
+            }
+        }
+    }
 }

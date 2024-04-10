@@ -17,10 +17,9 @@ public class EnemyUnit : Unit
         else
         {
         Checkpoint:
-            if (!abilitiesList[_usedAbilityIndex].IsSelfCast)
-            {
-                targetIndex = Random.Range(0, combatManager.MaxPlayerUnits);
-            }
+            
+            targetIndex = Random.Range(0, combatManager.MaxPlayerUnits);
+            
 
             switch (targetIndex)
             {
@@ -54,5 +53,10 @@ public class EnemyUnit : Unit
                     break;
             }
         }
+    }
+
+    public override void UseItemOn(CombatManager combatManager, List<ItemSO> itemsList, int _usedAbilityIndex, int targetIndex, Transform tr, Transform tr2, Transform tr3, Transform tr4)
+    {
+        // EN teoria se puede quedar así pero si no rellenalo con lo de arriba con items list
     }
 }
