@@ -391,6 +391,33 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MoveMenuUp"",
+                    ""type"": ""Button"",
+                    ""id"": ""730f2170-a5f9-4626-8657-d295a70c1d54"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MoveMenuDown"",
+                    ""type"": ""Button"",
+                    ""id"": ""26350641-32fb-43d8-ad01-bf6102009de3"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MenuSelection"",
+                    ""type"": ""Button"",
+                    ""id"": ""90149661-6369-447c-bc14-43dd68163c94"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -413,6 +440,72 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""OpenMenu"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""6cb7a46a-1856-4ea8-8015-1f54673150c9"",
+                    ""path"": ""<Keyboard>/w"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveMenuUp"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""674ddd0d-6f63-4272-a09a-ea11e6bfa77b"",
+                    ""path"": ""<Gamepad>/leftStick/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveMenuUp"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""48684d36-984c-4a24-8bd4-2992099bf363"",
+                    ""path"": ""<Keyboard>/s"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveMenuDown"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ab59c0fa-f474-467b-a4f5-ee3f03d8209f"",
+                    ""path"": ""<Gamepad>/leftStick/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveMenuDown"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""08c645a2-994c-4ba7-ba8e-c4a9e73f9ebe"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MenuSelection"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5f5817ed-fdaa-4887-b440-1f7b5609ca47"",
+                    ""path"": ""<Gamepad>/buttonEast"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MenuSelection"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -479,6 +572,9 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
         // GameplayOoCMenu
         m_GameplayOoCMenu = asset.FindActionMap("GameplayOoCMenu", throwIfNotFound: true);
         m_GameplayOoCMenu_OpenMenu = m_GameplayOoCMenu.FindAction("OpenMenu", throwIfNotFound: true);
+        m_GameplayOoCMenu_MoveMenuUp = m_GameplayOoCMenu.FindAction("MoveMenuUp", throwIfNotFound: true);
+        m_GameplayOoCMenu_MoveMenuDown = m_GameplayOoCMenu.FindAction("MoveMenuDown", throwIfNotFound: true);
+        m_GameplayOoCMenu_MenuSelection = m_GameplayOoCMenu.FindAction("MenuSelection", throwIfNotFound: true);
         // GameplayOoCInteract
         m_GameplayOoCInteract = asset.FindActionMap("GameplayOoCInteract", throwIfNotFound: true);
         m_GameplayOoCInteract_Interact = m_GameplayOoCInteract.FindAction("Interact", throwIfNotFound: true);
@@ -640,11 +736,17 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
     private readonly InputActionMap m_GameplayOoCMenu;
     private IGameplayOoCMenuActions m_GameplayOoCMenuActionsCallbackInterface;
     private readonly InputAction m_GameplayOoCMenu_OpenMenu;
+    private readonly InputAction m_GameplayOoCMenu_MoveMenuUp;
+    private readonly InputAction m_GameplayOoCMenu_MoveMenuDown;
+    private readonly InputAction m_GameplayOoCMenu_MenuSelection;
     public struct GameplayOoCMenuActions
     {
         private @MyControlls m_Wrapper;
         public GameplayOoCMenuActions(@MyControlls wrapper) { m_Wrapper = wrapper; }
         public InputAction @OpenMenu => m_Wrapper.m_GameplayOoCMenu_OpenMenu;
+        public InputAction @MoveMenuUp => m_Wrapper.m_GameplayOoCMenu_MoveMenuUp;
+        public InputAction @MoveMenuDown => m_Wrapper.m_GameplayOoCMenu_MoveMenuDown;
+        public InputAction @MenuSelection => m_Wrapper.m_GameplayOoCMenu_MenuSelection;
         public InputActionMap Get() { return m_Wrapper.m_GameplayOoCMenu; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -657,6 +759,15 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
                 @OpenMenu.started -= m_Wrapper.m_GameplayOoCMenuActionsCallbackInterface.OnOpenMenu;
                 @OpenMenu.performed -= m_Wrapper.m_GameplayOoCMenuActionsCallbackInterface.OnOpenMenu;
                 @OpenMenu.canceled -= m_Wrapper.m_GameplayOoCMenuActionsCallbackInterface.OnOpenMenu;
+                @MoveMenuUp.started -= m_Wrapper.m_GameplayOoCMenuActionsCallbackInterface.OnMoveMenuUp;
+                @MoveMenuUp.performed -= m_Wrapper.m_GameplayOoCMenuActionsCallbackInterface.OnMoveMenuUp;
+                @MoveMenuUp.canceled -= m_Wrapper.m_GameplayOoCMenuActionsCallbackInterface.OnMoveMenuUp;
+                @MoveMenuDown.started -= m_Wrapper.m_GameplayOoCMenuActionsCallbackInterface.OnMoveMenuDown;
+                @MoveMenuDown.performed -= m_Wrapper.m_GameplayOoCMenuActionsCallbackInterface.OnMoveMenuDown;
+                @MoveMenuDown.canceled -= m_Wrapper.m_GameplayOoCMenuActionsCallbackInterface.OnMoveMenuDown;
+                @MenuSelection.started -= m_Wrapper.m_GameplayOoCMenuActionsCallbackInterface.OnMenuSelection;
+                @MenuSelection.performed -= m_Wrapper.m_GameplayOoCMenuActionsCallbackInterface.OnMenuSelection;
+                @MenuSelection.canceled -= m_Wrapper.m_GameplayOoCMenuActionsCallbackInterface.OnMenuSelection;
             }
             m_Wrapper.m_GameplayOoCMenuActionsCallbackInterface = instance;
             if (instance != null)
@@ -664,6 +775,15 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
                 @OpenMenu.started += instance.OnOpenMenu;
                 @OpenMenu.performed += instance.OnOpenMenu;
                 @OpenMenu.canceled += instance.OnOpenMenu;
+                @MoveMenuUp.started += instance.OnMoveMenuUp;
+                @MoveMenuUp.performed += instance.OnMoveMenuUp;
+                @MoveMenuUp.canceled += instance.OnMoveMenuUp;
+                @MoveMenuDown.started += instance.OnMoveMenuDown;
+                @MoveMenuDown.performed += instance.OnMoveMenuDown;
+                @MoveMenuDown.canceled += instance.OnMoveMenuDown;
+                @MenuSelection.started += instance.OnMenuSelection;
+                @MenuSelection.performed += instance.OnMenuSelection;
+                @MenuSelection.canceled += instance.OnMenuSelection;
             }
         }
     }
@@ -725,6 +845,9 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
     public interface IGameplayOoCMenuActions
     {
         void OnOpenMenu(InputAction.CallbackContext context);
+        void OnMoveMenuUp(InputAction.CallbackContext context);
+        void OnMoveMenuDown(InputAction.CallbackContext context);
+        void OnMenuSelection(InputAction.CallbackContext context);
     }
     public interface IGameplayOoCInteractActions
     {

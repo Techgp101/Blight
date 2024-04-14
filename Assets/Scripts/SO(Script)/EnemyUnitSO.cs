@@ -5,6 +5,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "New EnemyUnit", menuName = "EnemyUnit")]
 public class EnemyUnitSO : UnitSO
 {
+    [Header("Enemy unique to:")]
     [SerializeField] private int unitID;
 
     [SerializeField] private string description;

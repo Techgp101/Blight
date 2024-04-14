@@ -6,6 +6,7 @@ using UnityEngine;
 public class PlayableUnitSO : UnitSO
 {
     #region Variables
+    [Header ("Playable unique to:")]
     [SerializeField] int mana;
 
     [SerializeField] int characterIndex;

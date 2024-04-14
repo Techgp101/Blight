@@ -26,6 +26,7 @@ MonoBehaviour:
   abilitiesList:
   - {fileID: 11400000, guid: c511787d973d2b4469502533a823b94f, type: 2}
   - {fileID: 11400000, guid: 4becf8d0edb0cb941a5f0273c691ebae, type: 2}
+  animOvController: {fileID: 22100000, guid: 84c3c0c3a65ccdb41bd1d9a83c8faf00, type: 2}
   mana: 50
   characterIndex: 1
   characterLevel: 1

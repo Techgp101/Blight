@@ -61,9 +61,15 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private Image[] alliesArrowsArray = new Image[4];
 
     [SerializeField] private Image[] arrayHUDicons = new Image[8];
+
+    [SerializeField] private Transform centerPositionCharacters;
+    [SerializeField] private float moveToCenterDuration = 2f;
+
     [SerializeField] private SceneTransition sceneTr;
 
     [SerializeField] private DataControllerSO dataCtrlSO;
+
+    [SerializeField] private GameManagerSO gmSO;
 
     private MyControlls controlls;
 
@@ -73,22 +79,27 @@ public class CombatManager : MonoBehaviour
 
     void Awake()
     {
-        currentZone = dataCtrlSO.CurrentPlayerZone;
-        if(currentZone == 1)
-        {
-            
-        }
-        else
-        {
-            currentZone = 2;
-        }
+        //currentZone = dataCtrlSO.CurrentPlayerZone;
+        //if(currentZone == 1)
+        //{
+
+        //}
+        //else
+        //{
+        //    currentZone = 2;
+        //}
+
+        currentZone = 99;
 
         maxEnemyUnits = Random.Range(2, 5);
         maxPlayerUnits = 4;
 
         aliveUnits = maxEnemyUnits + maxPlayerUnits;
 
+        itemsList = dataCtrlSO.CombatItemsListData;
+
         DeactivateExtraUnits();
+        //Hay que desactivar los huds de vida y mana de los personajes tambien
         InitializeEnemies();
         InitializeCharacters();      
 
@@ -155,10 +166,7 @@ public class CombatManager : MonoBehaviour
         {
             for (int i = 0; i < maxEnemyUnits; i++)
             {
-                if (enemyUnits[i].CurrentHP > 0)
-                {
-                    enemiesArrowsArray[i].gameObject.SetActive(false);
-                }
+                enemiesArrowsArray[i].gameObject.SetActive(false);
             }
             selectingAbTgAreaEnemies = false;
             if(!usingItems)
@@ -187,10 +195,7 @@ public class CombatManager : MonoBehaviour
         {
             for (int i = 0; i < maxPlayerUnits; i++)
             {
-                if (playableUnits[i].CurrentHP > 0)
-                {
-                    alliesArrowsArray[i].gameObject.SetActive(false);
-                }
+                alliesArrowsArray[i].gameObject.SetActive(false);
             }
             selectingAbTgAreaAllies = false;
             if(!usingItems)
@@ -335,7 +340,6 @@ public class CombatManager : MonoBehaviour
         }
     }
 
-
     void Start()
     {
         //enable las imagenes
@@ -365,6 +369,7 @@ public class CombatManager : MonoBehaviour
             {
                 MoveSelectionArrow(menuPanel2Buttons, menuArrow2, itemsList.Count);
                 SetItemsButtons();
+                SetItemsDrescription();
             }
         }
         if (selectingTarget)
@@ -468,6 +473,8 @@ public class CombatManager : MonoBehaviour
             enemyUnits[i].GetComponent<SpriteRenderer>().material = enemiesList[unitIndex].Material;
 
             enemyUnits[i].UnitIcon = enemiesList[unitIndex].HudIcon;
+
+            enemyUnits[i].AnimOverrideController = enemiesList[unitIndex].AnimOvController;
         }
     }
 
@@ -515,6 +522,9 @@ public class CombatManager : MonoBehaviour
 
             playableUnits[i].UnitIcon = charactersList[i].HudIcon;
 
+            //enemyUnits[i].AnimOverrideController = enemiesList[unitIndex].AnimOvController;
+
+            playableUnits[i].AnimOverrideController = charactersList[i].AnimOvController;
         }
 
         // ES BASTANTE POSIBLE QUE ESTO NO HAGA FALTA CUANDO LA CARGA ENTRE ESCENAS Y SECUENCIACION FUNCIONE BIEN
@@ -638,6 +648,7 @@ public class CombatManager : MonoBehaviour
             {
                 if (unitsList[unitsListIndex].IsPlayable)
                 {
+                    StartCoroutine(CharacterGoToCenter());
                     ResetAbilitiesButtons();
                     usingPlayerMenu1 = true;
                     usingPlayerMenu2 = false;
@@ -699,6 +710,11 @@ public class CombatManager : MonoBehaviour
                 unitsList[unitsListIndex].StatusList.Remove(StatusAbilitySO.StatusType.POISONED);
                 i = unitsList[unitsListIndex].StatusList.Count;
             }
+        }
+
+        if (unitsList[unitsListIndex].IsPlayable)
+        {
+            StartCoroutine(CharacterReturnFromCenter());
         }
         
 
@@ -891,15 +907,15 @@ public class CombatManager : MonoBehaviour
     void UseSingleTargetAbilityOnAllies()
     {
         alliesArrowsArray[targetIndex].gameObject.SetActive(true);
-        if (playableUnits[targetIndex].CurrentHP <= 0)
-        {
-            alliesArrowsArray[targetIndex].gameObject.SetActive(false);
-            targetIndex++;
-            if (targetIndex > maxPlayerUnits - 1)
-            {
-                targetIndex = 0;
-            }
-        }
+        //if (playableUnits[targetIndex].CurrentHP <= 0)
+        //{
+        //    alliesArrowsArray[targetIndex].gameObject.SetActive(false);
+        //    targetIndex++;
+        //    if (targetIndex > maxPlayerUnits - 1)
+        //    {
+        //        targetIndex = 0;
+        //    }
+        //}
     }
     void UseSingleTargetAbilityOnAlliesDown()
     {
@@ -909,11 +925,11 @@ public class CombatManager : MonoBehaviour
         {
             targetIndex = maxPlayerUnits - 1;
         }
-        if (playableUnits[targetIndex].CurrentHP <= 0)
-        {
-            alliesArrowsArray[targetIndex].gameObject.SetActive(false);
-            targetIndex--;
-        }
+        //if (playableUnits[targetIndex].CurrentHP <= 0)
+        //{
+        //    alliesArrowsArray[targetIndex].gameObject.SetActive(false);
+        //    targetIndex--;
+        //}
         if (targetIndex < 0)
         {
             targetIndex = maxPlayerUnits - 1;
@@ -928,11 +944,11 @@ public class CombatManager : MonoBehaviour
         {
             targetIndex = 0;
         }
-        if (playableUnits[targetIndex].CurrentHP <= 0)
-        {
-            alliesArrowsArray[targetIndex].gameObject.SetActive(false);
-            targetIndex++;
-        }
+        //if (playableUnits[targetIndex].CurrentHP <= 0)
+        //{
+        //    alliesArrowsArray[targetIndex].gameObject.SetActive(false);
+        //    targetIndex++;
+        //}
         if (targetIndex > maxPlayerUnits - 1)
         {
             targetIndex = 0;
@@ -944,10 +960,10 @@ public class CombatManager : MonoBehaviour
     {
         for (int i = 0; i < maxPlayerUnits; i++)
         {
-            if (playableUnits[i].CurrentHP > 0)
-            {
+            //if (playableUnits[i].CurrentHP > 0)
+            //{
                 alliesArrowsArray[i].gameObject.SetActive(true);
-            }
+            //}
         }
     }
 
@@ -973,6 +989,15 @@ public class CombatManager : MonoBehaviour
         unitsList[unitsListIndex].OnAction(ref usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
 
         eventText.text = unitsList[unitsListIndex].UnitName + " used " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].AbilityName;
+
+        if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].Animtrigger == AbilitySO.AnimationTrigger.ABILITY_1)
+        {
+            unitsList[unitsListIndex].TriggerAbility1Animation();
+        }
+        else if(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].Animtrigger == AbilitySO.AnimationTrigger.ABILITY_2)
+        {
+            unitsList[unitsListIndex].TriggerAbility2Animation();
+        }
 
         StartCoroutine(PlayerUnitTurn());
     }
@@ -1036,12 +1061,18 @@ public class CombatManager : MonoBehaviour
         abDamageText.text = unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].AbilityDataDescription;
         if(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].Charges)
         {
-            abChargeNumberText.text = "" + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].ChargeAmount;
+            abChargeNumberText.text = "Charge : " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].ChargeAmount;
         }
         else
         {
-            abChargeNumberText.text = "0";
+            abChargeNumberText.text = "Charge : 0";
         }
+    }
+    void SetItemsDrescription()
+    {
+        abDescriptionText.text = unitsList[unitsListIndex].UnitItemsList[usedAbilityIndex].ItemAbility.AbilityDescription;
+        abDamageText.text = unitsList[unitsListIndex].UnitItemsList[usedAbilityIndex].ItemAbility.AbilityDataDescription;
+        abChargeNumberText.text = "";
     }
 
     void UpdateItemsListOnUnits()
@@ -1051,6 +1082,7 @@ public class CombatManager : MonoBehaviour
             playableUnits[i].UnitItemsList = itemsList;
         }
     }
+
 
     void ResetAbilitiesButtons()
     {
@@ -1211,6 +1243,41 @@ public class CombatManager : MonoBehaviour
         }
     }
 
+    IEnumerator CharacterGoToCenter()
+    {
+        Unit currentUnit = unitsList[unitsListIndex];
+
+        float auxTimer = 0f;
+        Vector3 startingPosition = currentUnit.transform.position;
+        Vector3 finishPosition = centerPositionCharacters.position;
+
+        while(auxTimer < moveToCenterDuration)
+        {
+            currentUnit.transform.position = Vector3.Lerp(startingPosition, finishPosition, auxTimer / moveToCenterDuration);
+            auxTimer += Time.deltaTime;
+            yield return null;
+        }
+
+        currentUnit.transform.position = finishPosition;
+    }
+
+    IEnumerator CharacterReturnFromCenter()
+    {
+        Unit currentUnit = unitsList[unitsListIndex];
+
+        float auxTimer = 0f;
+        Vector3 startingPosition = currentUnit.transform.position;
+        Vector3 finishPosition = currentUnit.OgPosition;
+        while (auxTimer < moveToCenterDuration)
+        {
+            currentUnit.transform.position = Vector3.Lerp(startingPosition, finishPosition, auxTimer / moveToCenterDuration);
+            auxTimer += Time.deltaTime;
+            yield return null;
+        }
+
+        currentUnit.transform.position = finishPosition;
+    }
+
     void FleeButton()
     {
         usingPlayerMenu1 = false;
@@ -1267,6 +1334,17 @@ public class CombatManager : MonoBehaviour
         eventText.text = "The " + unitsList[unitsListIndex].UnitName + " used " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].AbilityName;
 
         //animasion de ataque
+
+        yield return new WaitForSeconds(1.5f);
+
+        if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].Animtrigger == AbilitySO.AnimationTrigger.ABILITY_1)
+        {
+            unitsList[unitsListIndex].TriggerAbility1Animation();
+        }
+        else if(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].Animtrigger == AbilitySO.AnimationTrigger.ABILITY_2)
+        {
+            unitsList[unitsListIndex].TriggerAbility2Animation();
+        }
 
         yield return new WaitForSeconds(3f);
 
@@ -1460,11 +1538,11 @@ public class CombatManager : MonoBehaviour
 
     private void OnDisable()
     {
-            controlls.GameplayCombat.Action.started -= Action_started;
-            controlls.GameplayCombat.MenuBack.started -= MenuBack_started;
-            controlls.GameplayCombat.MoveDown.started -= MoveDown_started;
-            controlls.GameplayCombat.MoveUp.started -= MoveUp_started;
-            controlls.GameplayCombat.InfoButton.started -= InfoButton_started;
-            controlls.GameplayCombat.InfoButton.canceled -= InfoButton_canceled;
+        controlls.GameplayCombat.Action.started -= Action_started;
+        controlls.GameplayCombat.MenuBack.started -= MenuBack_started;
+        controlls.GameplayCombat.MoveDown.started -= MoveDown_started;
+        controlls.GameplayCombat.MoveUp.started -= MoveUp_started;
+        controlls.GameplayCombat.InfoButton.started -= InfoButton_started;
+        controlls.GameplayCombat.InfoButton.canceled -= InfoButton_canceled;
     }
 }

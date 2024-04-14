@@ -4,6 +4,9 @@ using UnityEngine;
 
 public abstract class Unit : MonoBehaviour
 {
+
+    private Animator animator;
+
     #region Variables
     [SerializeField] string unitName;
     //[SerializeField] string unitEXP;
@@ -26,6 +29,8 @@ public abstract class Unit : MonoBehaviour
     [SerializeField] int currentSpeed;
     [SerializeField] int initialSpeed;
 
+    [SerializeField] Vector3 ogPosition;
+
     [SerializeField] private List<StatusAbilitySO.StatusType> statusList;
 
     [SerializeField] private bool isPlayable;
@@ -37,6 +42,8 @@ public abstract class Unit : MonoBehaviour
     [SerializeField] List<AbilitySO> abilitiesList = new List<AbilitySO>();
 
     [SerializeField] List<ItemSO> unitItemsList = new List<ItemSO>();
+
+    [SerializeField] AnimatorOverrideController animOverrideController;
     #endregion
 
     #region Encapsulation
@@ -58,6 +65,8 @@ public abstract class Unit : MonoBehaviour
     public List<AbilitySO> AbilitiesList { get => abilitiesList; set => abilitiesList = value; }
     public List<StatusAbilitySO.StatusType> StatusList { get => statusList; set => statusList = value; }
     public List<ItemSO> UnitItemsList { get => unitItemsList; set => unitItemsList = value; }
+    public AnimatorOverrideController AnimOverrideController { get => animOverrideController; set => animOverrideController = value; }
+    public Vector3 OgPosition { get => ogPosition; set => ogPosition = value; }
 
     //public List<StatusSO> StatusList { get => statusList; set => statusList = value; }
 
@@ -66,17 +75,45 @@ public abstract class Unit : MonoBehaviour
     //public List<Status> UnitStatuses { get => unitStatuses; set => unitStatuses = value; }
     #endregion
 
+    private void Start()
+    {
+        animator = GetComponent<Animator>();
+
+        animator.runtimeAnimatorController = animOverrideController;
+
+        ogPosition = this.transform.position;
+    }
+
+    #region Funciones de animacion
+
+    public void TriggerAbility1Animation()
+    {
+        animator.SetTrigger("ability1Trigger");
+    }
+
+    public void TriggerAbility2Animation()
+    {
+        animator.SetTrigger("ability2Trigger");
+    }
+
+    public void TriggerDamageAnimation()
+    {
+        animator.SetTrigger("damageTrigger");
+    }
+
+    #endregion
+
     public void OnAction(ref int usedAbilityIndex, int targetIndex, Transform _enemyTr, Transform _enemyTr2, Transform _enemyTr3, Transform _enemyTr4, Transform _playerTr, Transform _playerTr2, Transform _playerTr3, Transform _playerTr4)
     {
         if(isPlayable == true)
         {
             if (abilitiesList[usedAbilityIndex].IsTargetingEnemies)
             {
-                UseAbilityOn(combatManager, abilitiesList, usedAbilityIndex, targetIndex, _enemyTr, _enemyTr2, _enemyTr3, _enemyTr4);
+                UseAbilityOnEnemies(combatManager, abilitiesList, usedAbilityIndex, targetIndex, _enemyTr, _enemyTr2, _enemyTr3, _enemyTr4);
             }
             else
             {
-                UseAbilityOn(combatManager, abilitiesList, usedAbilityIndex, targetIndex, _playerTr, _playerTr2, _playerTr3, _playerTr4);
+                UseAbilityOnAllies(combatManager, abilitiesList, usedAbilityIndex, targetIndex, _playerTr, _playerTr2, _playerTr3, _playerTr4);
             }
         }
         else
@@ -85,11 +122,11 @@ public abstract class Unit : MonoBehaviour
 
             if (abilitiesList[usedAbilityIndex].IsTargetingEnemies)
             {
-                UseAbilityOn(combatManager, abilitiesList, usedAbilityIndex, targetIndex, _playerTr, _playerTr2, _playerTr3, _playerTr4);
+                UseAbilityOnEnemies(combatManager, abilitiesList, usedAbilityIndex, targetIndex, _playerTr, _playerTr2, _playerTr3, _playerTr4);
             }
             else
             {
-                UseAbilityOn(combatManager, abilitiesList, usedAbilityIndex, targetIndex, _enemyTr, _enemyTr2, _enemyTr3, _enemyTr4);
+                UseAbilityOnAllies(combatManager, abilitiesList, usedAbilityIndex, targetIndex, _enemyTr, _enemyTr2, _enemyTr3, _enemyTr4);
             }
         }     
     }
@@ -109,7 +146,8 @@ public abstract class Unit : MonoBehaviour
         }
     }
 
-    public abstract void UseAbilityOn(CombatManager combatManager, List<AbilitySO> abilitiesList, int _usedAbilityIndex, int targetIndex, Transform tr, Transform tr2, Transform tr3, Transform tr4);
+    public abstract void UseAbilityOnEnemies(CombatManager combatManager, List<AbilitySO> abilitiesList, int _usedAbilityIndex, int targetIndex, Transform tr, Transform tr2, Transform tr3, Transform tr4);
+    public abstract void UseAbilityOnAllies(CombatManager combatManager, List<AbilitySO> abilitiesList, int _usedAbilityIndex, int targetIndex, Transform tr, Transform tr2, Transform tr3, Transform tr4);
 
     public abstract void UseItemOn(CombatManager combatManager, List<ItemSO> itemsList, int _usedAbilityIndex, int targetIndex, Transform tr, Transform tr2, Transform tr3, Transform tr4);
 }

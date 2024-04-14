@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ManaPotion
   m_EditorClassIdentifier: 
   itemType: 2
-  itemAmount: 0
+  itemAmount: 1
   usableInCombat: 1
   indexOrder: 3
   itemAbility: {fileID: 11400000, guid: e5c99bb246775cd428a5b9a561b15f15, type: 2}

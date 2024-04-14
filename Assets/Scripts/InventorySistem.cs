@@ -9,6 +9,8 @@ public class InventorySistem : MonoBehaviour
     [SerializeField] private List<ItemSO> combatItems = new List<ItemSO>();
     [SerializeField] private List<ItemSO> nonCombatItems = new List<ItemSO>();
 
+    public List<ItemSO> CombatItems { get => combatItems; set => combatItems = value; }
+
     private void OnEnable()
     {
         gmSO.ItemObtained += GmSO_ItemObtained;

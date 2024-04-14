@@ -12,14 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac725ccd6a613ec4d94fd218e442d65e, type: 3}
   m_Name: PowerHealing
   m_EditorClassIdentifier: 
-  abilityType: 1
   abilityName: Power Healing
   abilityDescription: Heals all your party based on your magic damage
+  abilityDataDescription: 
   isTargetingEnemies: 0
   isOnArea: 1
-  isSelfCast: 0
   usesMana: 1
   manaCost: 15
   charges: 1
   chargeAmount: 30
+  animtrigger: 1
+  isAnItem: 0
+  healType: 0
+  statusToHealType: 0
   healingPower: 20

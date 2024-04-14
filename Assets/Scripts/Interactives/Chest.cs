@@ -24,12 +24,9 @@ public class Chest : Interactive
 
     public override void Interact(DetectionSystem interactor)
     {
-        Debug.Log("He interactuado con esto " + this.gameObject.name);
-
         currentInteractor = interactor;
 
         StartCoroutine(CorrutinaPrueba());
-
     }
 
     private IEnumerator CorrutinaPrueba()

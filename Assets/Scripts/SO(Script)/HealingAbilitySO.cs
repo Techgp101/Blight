@@ -7,8 +7,9 @@ using UnityEngine;
 public class HealingAbilitySO : AbilitySO
 {
     [SerializeField] private bool isAnItem;
-    public enum HealingType { HEALTH, MANA, REVIVE}
+    public enum HealingType { HEALTH, MANA, REVIVE, STATUS}
     [SerializeField] private HealingType healType;
+    [SerializeField] private StatusAbilitySO.StatusType statusToHealType;
     [SerializeField] private int healingPower;
 
     public int HealingPower { get => healingPower; set => healingPower = value; }
@@ -85,6 +86,34 @@ public class HealingAbilitySO : AbilitySO
                     if (targets[i].GetComponent<Unit>().CurrentHP > targets[i].GetComponent<Unit>().MaxHP)
                     {
                         targets[i].GetComponent<Unit>().CurrentHP = targets[i].GetComponent<Unit>().MaxHP;
+                    }
+                }
+            }
+            else if(healType == HealingType.STATUS)
+            {
+                if (targets[i].GetComponent<Unit>().CurrentHP > 0)
+                {
+                    if(isAnItem)
+                    {
+                        for(int j = 0; j < targets[i].GetComponent<Unit>().StatusList.Count; j++)
+                        {
+                            if (targets[i].GetComponent<Unit>().StatusList[j] == statusToHealType)
+                            {
+                                targets[i].GetComponent<Unit>().StatusList.Remove(targets[i].GetComponent<Unit>().StatusList[j]);
+                                j--;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        for (int j = 0; j < targets[i].GetComponent<Unit>().StatusList.Count; j++)
+                        {
+                            if (targets[i].GetComponent<Unit>().StatusList[j] == statusToHealType)
+                            {
+                                targets[i].GetComponent<Unit>().StatusList.Remove(targets[i].GetComponent<Unit>().StatusList[j]);
+                                j--;
+                            }
+                        }
                     }
                 }
             }

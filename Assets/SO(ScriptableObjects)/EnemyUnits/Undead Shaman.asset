@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   unitName: Undead Shaman
   sprite: {fileID: 21300000, guid: 6f7aa4633ade1cf41b07df411e315dfc, type: 3}
+  hudIcon: {fileID: 0}
   material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
   baseHealth: 2000
   baseAttack: 5
@@ -25,6 +26,7 @@ MonoBehaviour:
   abilitiesList:
   - {fileID: 11400000, guid: ae943bdece3d9bd4781df0db0ed84b59, type: 2}
   - {fileID: 11400000, guid: c5f99386ae803d24daa4a6ef3ec56a17, type: 2}
+  - {fileID: 11400000, guid: 1f35403101a18644cba09487b783f560, type: 2}
   unitID: 2
   description: "Un se\xF1or muy malo"
   givenEXP: 30

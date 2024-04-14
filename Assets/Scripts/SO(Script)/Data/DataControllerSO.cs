@@ -15,11 +15,14 @@ public class DataControllerSO : ScriptableObject
     [SerializeField] private bool gotKey;
     [SerializeField] private int currentPlayerZone;
 
+    [Header("Other")]
+    [SerializeField] private List<ItemSO> combatItemsListData;
+
 
     public Vector3 PlayerPosition { get => playerPosition; set => playerPosition = value; }
     public bool GotKey { get => gotKey; set => gotKey = value; }
     public int CurrentPlayerZone { get => currentPlayerZone; set => currentPlayerZone = value; }
-
+    public List<ItemSO> CombatItemsListData { get => combatItemsListData; set => combatItemsListData = value; }
 
     private void OnEnable()
     {
@@ -28,17 +31,4 @@ public class DataControllerSO : ScriptableObject
         gotKey = gotKeyInitial;
         currentPlayerZone= currentPlayerZoneInitial;
     }
-    void Start()
-    {
-        
-    }
-
-
-    void Update()
-    {
-        
-    }
-
-
-
 }

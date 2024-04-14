@@ -47,7 +47,6 @@ public class DetectionSystem : MonoBehaviour
 
     private void Finish_Interaction()
     {
-        Debug.Log("Accion terminado en el sistema de detecciones");
         //myPlayerController.enabled = true;
         currentInteractive = null;
         //controlls.GameplayOoC.Enable();

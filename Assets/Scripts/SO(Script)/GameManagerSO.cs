@@ -27,4 +27,5 @@ public class GameManagerSO : ScriptableObject
     {
         ItemObtained?.Invoke(item);
     }
+
 }

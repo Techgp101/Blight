@@ -16,7 +16,7 @@ MonoBehaviour:
   abilityDescription: Te revivi a los panas muertos
   abilityDataDescription: 'Heal : 150'
   isTargetingEnemies: 0
-  isOnArea: 1
+  isOnArea: 0
   usesMana: 0
   manaCost: 0
   charges: 0

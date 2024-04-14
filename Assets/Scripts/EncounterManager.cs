@@ -8,6 +8,13 @@ public class EncounterManager : MonoBehaviour
     //[SerializeField] private float encounterTimer = 0;
     [SerializeField] private SceneTransition sceneTr;
     [SerializeField] private PlayerController player;
+
+    [SerializeField] private GameManagerSO gmSO;
+    private void Awake()
+    {
+        player = GetComponent<PlayerController>();
+    }
+
     void Start()
     {
         //encounterTimer = 0;
@@ -35,6 +42,10 @@ public class EncounterManager : MonoBehaviour
             //GetComponentInParent<PlayerController>().CanMove = false;
 
             GetComponentInParent<PlayerController>().DataCtrlSO.PlayerPosition = GetComponentInParent<PlayerController>().transform.position;
+
+            List<ItemSO> auxList = GetComponent<InventorySistem>().CombatItems;
+
+            player.DataCtrlSO.CombatItemsListData = auxList;
 
             sceneTr.FadeToScene("CombatScene");
         }

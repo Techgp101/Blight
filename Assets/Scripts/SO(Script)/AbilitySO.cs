@@ -21,6 +21,10 @@ public abstract class AbilitySO : ScriptableObject
     [SerializeField] protected bool charges;
     [SerializeField] protected int chargeAmount;
 
+    public enum AnimationTrigger { ABILITY_1, ABILITY_2 };
+    [Header("Animations:")]
+    [SerializeField] protected AnimationTrigger animtrigger;
+
 
 
     #region Encapsulation
@@ -34,6 +38,7 @@ public abstract class AbilitySO : ScriptableObject
     //public bool IsSelfCast { get => isSelfCast; set => isSelfCast = value; }
     public bool Charges { get => charges; set => charges = value; }
     public int ChargeAmount { get => chargeAmount; set => chargeAmount = value; }
+    public AnimationTrigger Animtrigger { get => animtrigger; set => animtrigger = value; }
     #endregion
 
     public abstract void UseThisAbility(Unit caster, params Transform[] targets);

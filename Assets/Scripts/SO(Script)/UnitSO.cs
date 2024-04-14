@@ -26,6 +26,8 @@ public abstract class UnitSO : ScriptableObject
     [SerializeField] private bool isPlayable;
 
     [SerializeField] List<AbilitySO> abilitiesList = new List<AbilitySO>();
+
+    [SerializeField] AnimatorOverrideController animOvController;
     #endregion
 
     #region Encapsulation
@@ -42,5 +44,6 @@ public abstract class UnitSO : ScriptableObject
     public Sprite Sprite { get => sprite; set => sprite = value; }
     public Sprite HudIcon { get => hudIcon; set => hudIcon = value; }
     public Material Material { get => material; set => material = value; }
+    public AnimatorOverrideController AnimOvController { get => animOvController; set => animOvController = value; }
     #endregion
 }
