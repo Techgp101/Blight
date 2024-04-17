@@ -58,7 +58,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 1a5a644f9a386f547b78eb277ee55018, type: 3}
+        m_Texture: {fileID: 2800000, guid: e52b47d8028df0f4bae500d80fb51e3f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
@@ -66,7 +66,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
-        m_Texture: {fileID: 2800000, guid: 2a3bc6b7fc35385419c1b9464d0a1c6e, type: 3}
+        m_Texture: {fileID: 2800000, guid: 7e03b07ea63681547982468fb4f7283d, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ParallaxMap:
@@ -74,7 +74,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:
-        m_Texture: {fileID: 2800000, guid: c1755296cd5380b468845208ed21531b, type: 3}
+        m_Texture: {fileID: 2800000, guid: 2fc12142bcc7aed4c9f380cee3432bbe, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
