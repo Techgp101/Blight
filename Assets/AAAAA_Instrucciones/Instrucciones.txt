@@ -1,8 +1,0 @@
-Buenas Fernando, aquí te dejo las instrucciones para testear lo que llevamos avanzado en el juego.
-
-(Es recomendable probarlo en 16:9 de aspecto, ya que algunas cosas del HUD todavía no tienen las anclas bien 
-1:Lo primero es estar en la escena que se llama "SnowWorld", desde ahí podemos darle al play sin problemas.
-2:Para moverte usa WASD y las flechas (funciona con mando pero para testear es más cómodo el teclado)
-3:Los encuentros enemigos están desactivados automáticamente, pero para triggerearlos y probar el combate pulsa la tecla "J"
-4:Una vez en combate todo lo que ves funciona menos los "items" (ignora el balanceo de las cosas, hay cosas muy débiles y otras muy fuertes)
-5:Para salir del combate puedes o matar a los enemigos o intentar escapar

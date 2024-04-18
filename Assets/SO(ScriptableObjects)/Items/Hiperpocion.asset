@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Hiperpocion
   m_EditorClassIdentifier: 
   itemType: 1
-  itemAmount: 1
+  itemAmount: 2
   usableInCombat: 1
   indexOrder: 2
   itemAbility: {fileID: 11400000, guid: 5d716c0338ff01d469a2d4306fcb6659, type: 2}
