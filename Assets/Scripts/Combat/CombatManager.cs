@@ -155,7 +155,8 @@ public class CombatManager : MonoBehaviour
             selectingAbTgSingleEnemies = false;
             if(!usingItems)
             {
-                UseAbility();
+                //UseAbility();
+                StartCoroutine(UseAbility());
             }
             else
             {
@@ -171,7 +172,8 @@ public class CombatManager : MonoBehaviour
             selectingAbTgAreaEnemies = false;
             if(!usingItems)
             {
-                UseAbility();
+                //UseAbility();
+                StartCoroutine(UseAbility());
             }
             else
             {
@@ -184,7 +186,8 @@ public class CombatManager : MonoBehaviour
             selectingAbTgSingleAllies = false;
             if(!usingItems)
             {
-                UseAbility();
+                //UseAbility();
+                StartCoroutine(UseAbility());
             }
             else
             {
@@ -200,7 +203,8 @@ public class CombatManager : MonoBehaviour
             selectingAbTgAreaAllies = false;
             if(!usingItems)
             {
-                UseAbility();
+                //UseAbility();
+                StartCoroutine(UseAbility());
             }
             else
             {
@@ -475,6 +479,9 @@ public class CombatManager : MonoBehaviour
             enemyUnits[i].UnitIcon = enemiesList[unitIndex].HudIcon;
 
             enemyUnits[i].AnimOverrideController = enemiesList[unitIndex].AnimOvController;
+
+            enemyUnits[i].Ability1AnimationTimer = enemiesList[unitIndex].TimerAnim1;
+            enemyUnits[i].Ability2AnimationTimer = enemiesList[unitIndex].TimerAnim2;
         }
     }
 
@@ -525,6 +532,9 @@ public class CombatManager : MonoBehaviour
             //enemyUnits[i].AnimOverrideController = enemiesList[unitIndex].AnimOvController;
 
             playableUnits[i].AnimOverrideController = charactersList[i].AnimOvController;
+
+            playableUnits[i].Ability1AnimationTimer = charactersList[i].TimerAnim1;
+            playableUnits[i].Ability2AnimationTimer = charactersList[i].TimerAnim2;
         }
 
         // ES BASTANTE POSIBLE QUE ESTO NO HAGA FALTA CUANDO LA CARGA ENTRE ESCENAS Y SECUENCIACION FUNCIONE BIEN
@@ -984,20 +994,57 @@ public class CombatManager : MonoBehaviour
         StartCoroutine(PlayerUnitTurn());
     }
 
-    void UseAbility()
+    IEnumerator UseAbility()
     {
-        unitsList[unitsListIndex].OnAction(ref usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
-
+        float actionTextTime = 1f;
         eventText.text = unitsList[unitsListIndex].UnitName + " used " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].AbilityName;
+
+        yield return new WaitForSeconds(actionTextTime);
+
+        // VFX DE LA HABILIDAD
+        if(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsOnArea)
+        {
+            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
+            {
+                for(int i = 0; i < maxEnemyUnits; i++)
+                {
+                    if (enemyUnits[i].CurrentHP >  0)
+                    {
+                        StartCoroutine(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].InstantiateAbilityVFX(enemyUnits[i].transform.position));
+                    }
+                }
+            }
+            else
+            {
+
+            }
+        }
+        else
+        {
+            if(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
+            {
+                StartCoroutine(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].InstantiateAbilityVFX(enemyUnits[targetIndex].transform.position));
+            }
+            else
+            {
+                StartCoroutine(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].InstantiateAbilityVFX(playableUnits[targetIndex].transform.position));
+            }
+        }
 
         if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].Animtrigger == AbilitySO.AnimationTrigger.ABILITY_1)
         {
             unitsList[unitsListIndex].TriggerAbility1Animation();
+            yield return new WaitForSeconds(unitsList[unitsListIndex].Ability1AnimationTimer);
         }
         else if(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].Animtrigger == AbilitySO.AnimationTrigger.ABILITY_2)
         {
             unitsList[unitsListIndex].TriggerAbility2Animation();
+            yield return new WaitForSeconds(unitsList[usedAbilityIndex].Ability2AnimationTimer);
         }
+
+        // AQUI SE RECIBE EL HIT
+
+        unitsList[unitsListIndex].OnAction(ref usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
 
         StartCoroutine(PlayerUnitTurn());
     }
@@ -1327,26 +1374,31 @@ public class CombatManager : MonoBehaviour
 
     IEnumerator EnemyUnitTurn()
     {
-
-        unitsList[unitsListIndex].OnAction(ref usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
-
-
+        float actionTextTime = 1f;
         eventText.text = "The " + unitsList[unitsListIndex].UnitName + " used " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].AbilityName;
+
+        yield return new WaitForSeconds(actionTextTime);
 
         //animasion de ataque
 
-        yield return new WaitForSeconds(1.5f);
+        //yield return new WaitForSeconds(1.5f);
 
         if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].Animtrigger == AbilitySO.AnimationTrigger.ABILITY_1)
         {
             unitsList[unitsListIndex].TriggerAbility1Animation();
+            yield return new WaitForSeconds(unitsList[unitsListIndex].Ability1AnimationTimer);
         }
         else if(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].Animtrigger == AbilitySO.AnimationTrigger.ABILITY_2)
         {
             unitsList[unitsListIndex].TriggerAbility2Animation();
+            yield return new WaitForSeconds(unitsList[unitsListIndex].Ability2AnimationTimer);
         }
 
-        yield return new WaitForSeconds(3f);
+        // AQUI SE RECIBE EL HIT
+
+        unitsList[unitsListIndex].OnAction(ref usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
+
+        yield return new WaitForSeconds(2.5f);
 
         OnActionEnded();
     }
@@ -1354,7 +1406,7 @@ public class CombatManager : MonoBehaviour
     IEnumerator PlayerUnitTurn()
     {
         //animasion de ataque normal
-        yield return new WaitForSeconds(3f);
+        yield return new WaitForSeconds(2.5f);
 
         OnActionEnded();
     }

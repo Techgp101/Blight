@@ -44,6 +44,8 @@ public abstract class Unit : MonoBehaviour
     [SerializeField] List<ItemSO> unitItemsList = new List<ItemSO>();
 
     [SerializeField] AnimatorOverrideController animOverrideController;
+
+    [SerializeField] float ability1AnimationTimer, ability2AnimationTimer; 
     #endregion
 
     #region Encapsulation
@@ -67,6 +69,8 @@ public abstract class Unit : MonoBehaviour
     public List<ItemSO> UnitItemsList { get => unitItemsList; set => unitItemsList = value; }
     public AnimatorOverrideController AnimOverrideController { get => animOverrideController; set => animOverrideController = value; }
     public Vector3 OgPosition { get => ogPosition; set => ogPosition = value; }
+    public float Ability1AnimationTimer { get => ability1AnimationTimer; set => ability1AnimationTimer = value; }
+    public float Ability2AnimationTimer { get => ability2AnimationTimer; set => ability2AnimationTimer = value; }
 
     //public List<StatusSO> StatusList { get => statusList; set => statusList = value; }
 

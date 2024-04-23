@@ -5,7 +5,7 @@ using UnityEngine;
 public class VideoTut : MonoBehaviour
 {
 
-    [SerializeField] GameObject prefab1, prefab2, prefab3, prefab4, prefab5;
+    [SerializeField] GameObject prefab1, prefab2, prefab3, prefab4, prefab5, prefab0;
 
     // Update is called once per frame
     void Update()
@@ -31,5 +31,18 @@ public class VideoTut : MonoBehaviour
         {
             Instantiate(prefab5);
         }
+
+        if(Input.GetKeyDown(KeyCode.G))
+        {
+            StartCoroutine(AbilityVFX());
+        }
+
+    }
+
+    IEnumerator AbilityVFX()
+    {
+        GameObject vfxInstance = Instantiate(prefab3);
+        yield return new WaitForSeconds(2f);
+        Destroy(vfxInstance);
     }
 }

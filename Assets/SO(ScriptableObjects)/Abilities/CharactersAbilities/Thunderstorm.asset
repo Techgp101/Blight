@@ -14,12 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   abilityName: Thunderstorm
   abilityDescription: Shoots a bunch of lighting attakcs dealing damage to all enemies
+  abilityDataDescription: 
   isTargetingEnemies: 1
   isOnArea: 1
-  isSelfCast: 0
   usesMana: 1
   manaCost: 25
   charges: 1
   chargeAmount: 45
-  abilityDamage: 15
+  animtrigger: 0
+  prefabVFX: {fileID: 8802586636905349293, guid: abbb4662e7495204dbd3de5a35ee3c99,
+    type: 3}
+  timeToStartVFX: 0.75
+  timeToDestroyVFX: 1
+  displacement: {x: -0.5, y: 12.3, z: -0.5}
+  rotation: {x: 90, y: 0, z: 180}
+  abilityDamage: 50
   magicAttack: 1

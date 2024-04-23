@@ -28,7 +28,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c5f99386ae803d24daa4a6ef3ec56a17, type: 2}
   - {fileID: 11400000, guid: 13ddadc4e23415646a7c545c7d69b050, type: 2}
   - {fileID: 11400000, guid: 53b664c327e4490409dadf34630740fe, type: 2}
-  animOvController: {fileID: 22100000, guid: 84c3c0c3a65ccdb41bd1d9a83c8faf00, type: 2}
+  animOvController: {fileID: 22100000, guid: 1e7fb2b0b25c6f549ada502f00488f6c, type: 2}
+  timerAnim1: 1
+  timerAnim2: 1
   mana: 80
   characterIndex: 3
   characterLevel: 1

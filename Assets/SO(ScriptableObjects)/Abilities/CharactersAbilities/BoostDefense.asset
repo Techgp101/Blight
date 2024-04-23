@@ -22,6 +22,12 @@ MonoBehaviour:
   charges: 0
   chargeAmount: 0
   animtrigger: 1
+  prefabVFX: {fileID: 6393112649859651114, guid: b5355f5e8adf0ba4c9161c77eb266851,
+    type: 3}
+  timeToStartVFX: 0
+  timeToDestroyVFX: 3.5
+  displacement: {x: 0, y: 0, z: -2}
+  orientation: {x: 0, y: 0, z: 0, w: 0}
   changeAmount: 1.25
   changingAttackStat: 0
   changingMagicPowerStat: 0

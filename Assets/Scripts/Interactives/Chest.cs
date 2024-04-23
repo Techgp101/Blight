@@ -11,6 +11,8 @@ public class Chest : Interactive
     [SerializeField] float rotationTime;
 
     private DetectionSystem currentInteractor;
+
+    private Animator anim;
     // Start is called before the first frame update
     private void OnEnable()
     {
@@ -22,6 +24,11 @@ public class Chest : Interactive
         currentInteractor = null;
     }
 
+    private void Start()
+    {
+        anim = GetComponent<Animator>();
+    }
+
     public override void Interact(DetectionSystem interactor)
     {
         currentInteractor = interactor;
@@ -30,7 +37,7 @@ public class Chest : Interactive
     }
 
     private IEnumerator CorrutinaPrueba()
-    {
+    {/*
         float timer = 0f;
 
         Quaternion initialRotation = chestTopHalf.transform.rotation;
@@ -45,7 +52,10 @@ public class Chest : Interactive
             chestTopHalf.transform.Rotate(rotation);
             timer += Time.deltaTime;
             yield return null;
-        }
+        }*/
+
+        anim.SetTrigger("openTrigger");
+        yield return new WaitForSeconds(1f);
 
 
         gmSO.ShowObjectCanvas("You obtained a " + itemGiven.ItemType1.ToString());

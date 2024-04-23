@@ -25,6 +25,13 @@ public abstract class AbilitySO : ScriptableObject
     [Header("Animations:")]
     [SerializeField] protected AnimationTrigger animtrigger;
 
+    [Header("VFX")]
+    [SerializeField] protected GameObject prefabVFX;
+    [SerializeField] protected float timeToStartVFX;
+    [SerializeField] protected float timeToDestroyVFX;
+    [SerializeField] protected Vector3 displacement;
+    [SerializeField] protected Vector3 rotation;
+    //[SerializeField] protected float scaleModifier;
 
 
     #region Encapsulation
@@ -42,4 +49,20 @@ public abstract class AbilitySO : ScriptableObject
     #endregion
 
     public abstract void UseThisAbility(Unit caster, params Transform[] targets);
+
+    public IEnumerator InstantiateAbilityVFX(Vector3 placeToInstantiate)
+    {
+        if(prefabVFX != null)
+        {
+            yield return new WaitForSeconds(timeToStartVFX);
+            //GameObject clon = Instantiate(prefabVFX, placeToInstantiate.position + displacement);
+            //clon.transform.localScale *= scaleModifier;
+            GameObject clon = Instantiate(prefabVFX);
+            clon.transform.position = placeToInstantiate + displacement;
+            //clon.transform.Rotate(rotation);
+            yield return new WaitForSeconds(timeToDestroyVFX);
+            Destroy(clon);
+        }
+    }
+
 }

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd8bebb9df490c4c958f00879045e4e, type: 3}
+  m_Name: BlackRaven
+  m_EditorClassIdentifier: 
+  unitName: Black Raven
+  sprite: {fileID: 21300000, guid: 7bc55888d82617d4bb2abe581b8cbd14, type: 3}
+  hudIcon: {fileID: 21300000, guid: 7bc55888d82617d4bb2abe581b8cbd14, type: 3}
+  material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
+  baseHealth: 3000
+  baseAttack: 50
+  baseMagicPower: 50
+  baseDefense: 50
+  baseMagicDefense: 50
+  baseSpeed: 120
+  isPlayable: 0
+  abilitiesList:
+  - {fileID: 11400000, guid: 2ed7136c66365df4996653a5182b966f, type: 2}
+  - {fileID: 11400000, guid: c4b8c80601144e34b913c0e5a223052e, type: 2}
+  animOvController: {fileID: 22100000, guid: 9f8afce3ba8be9f40a90537d717c831a, type: 2}
+  timerAnim1: 1
+  timerAnim2: 1
+  unitID: 99
+  description: Cuervo negro
+  givenEXP: 50

@@ -28,6 +28,8 @@ public abstract class UnitSO : ScriptableObject
     [SerializeField] List<AbilitySO> abilitiesList = new List<AbilitySO>();
 
     [SerializeField] AnimatorOverrideController animOvController;
+
+    [SerializeField] private float timerAnim1, timerAnim2;
     #endregion
 
     #region Encapsulation
@@ -45,5 +47,7 @@ public abstract class UnitSO : ScriptableObject
     public Sprite HudIcon { get => hudIcon; set => hudIcon = value; }
     public Material Material { get => material; set => material = value; }
     public AnimatorOverrideController AnimOvController { get => animOvController; set => animOvController = value; }
+    public float TimerAnim1 { get => timerAnim1; set => timerAnim1 = value; }
+    public float TimerAnim2 { get => timerAnim2; set => timerAnim2 = value; }
     #endregion
 }
