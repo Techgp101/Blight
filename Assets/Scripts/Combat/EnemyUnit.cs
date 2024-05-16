@@ -34,7 +34,7 @@ public class EnemyUnit : Unit
         {
         Checkpoint:
             
-            targetIndex = Random.Range(0, combatManager.MaxPlayerUnits);
+            //targetIndex = Random.Range(0, combatManager.MaxPlayerUnits);
 
             switch (targetIndex)
             {

@@ -14,10 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   abilityName: Slash
   abilityDescription: Slashes all the opponents
+  abilityDataDescription: 
   isTargetingEnemies: 1
   isOnArea: 1
-  isSelfCast: 0
   usesMana: 0
   manaCost: 0
-  abilityDamage: 20
+  charges: 0
+  chargeAmount: 0
+  animtrigger: 0
+  prefabVFX: {fileID: 0}
+  timeToStartVFX: 0
+  timeToDestroyVFX: 0
+  displacement: {x: 0, y: 0, z: 0}
+  rotation: {x: 0, y: 0, z: 0}
+  abilityDamage: 5
   magicAttack: 0

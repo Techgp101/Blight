@@ -4,7 +4,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
-using UnityEditor.UI;
+//using UnityEditor.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.VFX;
 using Unity.VisualScripting;
@@ -62,10 +62,22 @@ public class CombatManager : MonoBehaviour
 
     [SerializeField] private Image[] arrayHUDicons = new Image[8];
 
+    [Header("DamageNumbersInCharacters")]
+    [SerializeField] private TMP_Text[] playersDamageTexts = new TMP_Text[4];
+    [SerializeField] private TMP_Text[] enemiesDamageTexts = new TMP_Text[4];
+
+    [SerializeField] private float[] playersDamageNumberToShow= new float[4];
+    [SerializeField] private float[] enemiesDamageNumberToShow= new float[4];
+
     [SerializeField] private Transform centerPositionCharacters;
     [SerializeField] private float moveToCenterDuration = 2f;
 
     [SerializeField] private SceneTransition sceneTr;
+
+    [SerializeField] private GameObject cameraContainer;
+    [SerializeField] private bool cameraOnIdle;
+    [SerializeField] private float cameraRotationSpeed;
+    [SerializeField] private float cameraRotationLimit;
 
     [SerializeField] private DataControllerSO dataCtrlSO;
 
@@ -349,6 +361,7 @@ public class CombatManager : MonoBehaviour
         //enable las imagenes
         EnableUnitsTurnsIcons();
         StartCoroutine(SetUpCombat());
+        cameraOnIdle = true;
     }
 
     // Update is called once per frame
@@ -405,6 +418,9 @@ public class CombatManager : MonoBehaviour
             menuPanel2.SetActive(false);
             UseAreaTargetAbilityOnAllies();
         }
+
+        CameraIdleMovement();
+
     }
 
     #region Functions
@@ -482,6 +498,9 @@ public class CombatManager : MonoBehaviour
 
             enemyUnits[i].Ability1AnimationTimer = enemiesList[unitIndex].TimerAnim1;
             enemyUnits[i].Ability2AnimationTimer = enemiesList[unitIndex].TimerAnim2;
+
+            enemyUnits[i].ScaleFact = enemiesList[unitIndex].ScaleFactor;
+            enemyUnits[i].Reposition = enemiesList[unitIndex].Reposicionamiento;
         }
     }
 
@@ -535,6 +554,9 @@ public class CombatManager : MonoBehaviour
 
             playableUnits[i].Ability1AnimationTimer = charactersList[i].TimerAnim1;
             playableUnits[i].Ability2AnimationTimer = charactersList[i].TimerAnim2;
+
+            playableUnits[i].ScaleFact = charactersList[i].ScaleFactor;
+            playableUnits[i].Reposition = charactersList[i].Reposicionamiento;
         }
 
         // ES BASTANTE POSIBLE QUE ESTO NO HAGA FALTA CUANDO LA CARGA ENTRE ESCENAS Y SECUENCIACION FUNCIONE BIEN
@@ -547,6 +569,38 @@ public class CombatManager : MonoBehaviour
         }
 
         UpdateItemsListOnUnits();
+    }
+
+    void InitializeScaleAndPosition()
+    {
+        for (int i = 0; i < maxPlayerUnits; i++)
+        {
+            if (playableUnits[i].ScaleFact != 0)
+            {
+                playableUnits[i].transform.localScale *= playableUnits[i].ScaleFact;
+            }
+            playableUnits[i].transform.position += playableUnits[i].Reposition;
+
+            playableUnits[i].InitializeOgPostiion();
+        }
+        for(int i = 0; i < maxEnemyUnits; i++)
+        {
+            if (enemyUnits[i].ScaleFact != 0)
+            { 
+                enemyUnits[i].transform.localScale *= enemyUnits[i].ScaleFact;
+            }
+            enemyUnits[i].transform.position += enemyUnits[i].Reposition;
+
+            enemyUnits[i].InitializeOgPostiion();
+        }
+        //for(int i = 0; i < unitsList.Count - 1; i++)
+        //{
+        //    if (unitsList[i].ScaleFact != 0)
+        //    {
+        //        unitsList[i].transform.localScale *= unitsList[i].ScaleFact;
+        //    }
+        //    unitsList[i].transform.position += unitsList[i].Reposition;
+        //}
     }
 
     void MixPlayersEnemies()
@@ -1016,7 +1070,13 @@ public class CombatManager : MonoBehaviour
             }
             else
             {
-
+                for (int i = 0; i < maxPlayerUnits; i++)
+                {
+                    if (playableUnits[i].CurrentHP > 0)
+                    {
+                        StartCoroutine(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].InstantiateAbilityVFX(playableUnits[i].transform.position));
+                    }
+                }
             }
         }
         else
@@ -1044,9 +1104,50 @@ public class CombatManager : MonoBehaviour
 
         // AQUI SE RECIBE EL HIT
 
+        float[] auxHPArray2 = new float[4];
+
+        if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
+        {
+            for(int i = 0; i < maxEnemyUnits; i++)
+            {
+                auxHPArray2[i] = enemyUnits[i].CurrentHP;
+            }
+        }
+        else
+        {
+            for (int i = 0; i < maxPlayerUnits; i++)
+            {
+                auxHPArray2[i] = playableUnits[i].CurrentHP;
+            }
+        }
+
         unitsList[unitsListIndex].OnAction(ref usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
 
-        StartCoroutine(PlayerUnitTurn());
+        yield return new WaitForEndOfFrame();
+
+        if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
+        {
+            for(int i = 0; i < maxEnemyUnits; i++)
+            {
+                auxHPArray2[i] = auxHPArray2[i] - enemyUnits[i].CurrentHP;
+                auxHPArray2[i] = Mathf.Abs(auxHPArray2[i]);
+                enemiesDamageTexts[i].text = "" + auxHPArray2[i];
+            }
+            StartCoroutine(ShowDamageNumbersPlayers());
+        }
+        else
+        {
+            for (int i = 0; i < maxPlayerUnits; i++)
+            {
+                auxHPArray2[i] = auxHPArray2[i] - playableUnits[i].CurrentHP;
+                auxHPArray2[i] = Mathf.Abs(auxHPArray2[i]);
+                playersDamageTexts[i].text = "" + auxHPArray2[i];
+            }
+            StartCoroutine(ShowDamageNumbersPlayers());
+        }
+
+
+            StartCoroutine(PlayerUnitTurn());
     }
 
     void UseItem()
@@ -1298,6 +1399,8 @@ public class CombatManager : MonoBehaviour
         Vector3 startingPosition = currentUnit.transform.position;
         Vector3 finishPosition = centerPositionCharacters.position;
 
+        finishPosition.y += currentUnit.Reposition.y;
+
         while(auxTimer < moveToCenterDuration)
         {
             currentUnit.transform.position = Vector3.Lerp(startingPosition, finishPosition, auxTimer / moveToCenterDuration);
@@ -1356,6 +1459,18 @@ public class CombatManager : MonoBehaviour
         sceneTr.FadeToScene("SnowWorld");
     }
 
+    void CameraIdleMovement()
+    {
+        if(cameraOnIdle)
+        {
+            cameraContainer.transform.eulerAngles += new Vector3(0, 1, 0) * cameraRotationSpeed * Time.deltaTime;
+            if(cameraContainer.transform.eulerAngles.y > cameraRotationLimit || cameraContainer.transform.eulerAngles.y < -cameraRotationLimit)
+            {
+                cameraRotationSpeed *= -1;
+            }
+        }
+    }
+
     #endregion 
 
     #region Coroutines
@@ -1363,6 +1478,8 @@ public class CombatManager : MonoBehaviour
     {
         SetCharactersHUDs();
         MixPlayersEnemies();
+        yield return new WaitForEndOfFrame();
+        InitializeScaleAndPosition();
         SetTurnOrder();
 
         eventText.text = "Enemies appeared!";
@@ -1375,6 +1492,9 @@ public class CombatManager : MonoBehaviour
     IEnumerator EnemyUnitTurn()
     {
         float actionTextTime = 1f;
+
+        usedAbilityIndex = Random.Range(0, unitsList[unitsListIndex].AbilitiesList.Count);
+
         eventText.text = "The " + unitsList[unitsListIndex].UnitName + " used " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].AbilityName;
 
         yield return new WaitForSeconds(actionTextTime);
@@ -1396,11 +1516,160 @@ public class CombatManager : MonoBehaviour
 
         // AQUI SE RECIBE EL HIT
 
+        float[] auxHPArray = new float[4];
+
+        if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
+        {
+            for(int i = 0; i < maxPlayerUnits; i ++)
+            {
+                auxHPArray[i] = playableUnits[i].CurrentHP;
+            }
+        }
+        else
+        {
+            for (int i = 0; i < maxEnemyUnits; i++)
+            {
+                auxHPArray[i] = enemyUnits[i].CurrentHP;
+            }
+        }
+
+        targetIndex = Random.Range(0, maxPlayerUnits);
+        while (playableUnits[targetIndex].CurrentHP <= 0)
+        {
+            targetIndex = Random.Range(0, maxPlayerUnits);
+        }
+
         unitsList[unitsListIndex].OnAction(ref usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
+
+        if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
+        {
+            
+            for(int i = 0; i < maxPlayerUnits; i++)
+            {
+                auxHPArray[i] = auxHPArray[i] - playableUnits[i].CurrentHP;
+                auxHPArray[i] = Mathf.Abs(auxHPArray[i]);
+                playersDamageTexts[i].text = "" + auxHPArray[i];
+            }
+            for(int i = 0; i < maxPlayerUnits; i++)
+            {
+            }
+            StartCoroutine(ShowDamageNumbersEnemies());
+
+        }
+        else
+        {
+            for (int i = 0; i < maxEnemyUnits; i++)
+            {
+                auxHPArray[i] = auxHPArray[i] - enemyUnits[i].CurrentHP;
+                auxHPArray[i] = Mathf.Abs(auxHPArray[i]);
+            }
+            for (int i = 0; i < maxEnemyUnits; i++)
+            {
+                enemiesDamageTexts[i].text = "" + auxHPArray[i];
+            }
+            StartCoroutine(ShowDamageNumbersEnemies());
+        }
 
         yield return new WaitForSeconds(2.5f);
 
         OnActionEnded();
+    }
+
+    IEnumerator ShowDamageNumbersEnemies()
+    {
+        if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
+        {
+            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsOnArea)
+            {
+                for(int i = 0; i < maxPlayerUnits; i++)
+                {
+                    if (playableUnits[i].CurrentHP > 0)
+                    {
+                        playersDamageTexts[i].enabled = true;
+                        playersDamageTexts[i].color= Color.red;
+                    }
+                }
+            }
+            else
+            {
+                playersDamageTexts[targetIndex].enabled = true;
+                playersDamageTexts[targetIndex].color = Color.red;
+            }
+        }
+        else
+        {
+            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsOnArea)
+            {
+                for (int i = 0; i < maxEnemyUnits; i++)
+                {
+                    if (enemyUnits[i].CurrentHP > 0)
+                    {
+                        enemiesDamageTexts[i].enabled = true;
+                        enemiesDamageTexts[i].color = Color.green;
+                    }
+                }
+            }
+            else
+            {
+                enemiesDamageTexts[targetIndex].enabled = true;
+                enemiesDamageTexts[targetIndex].color = Color.green;
+            }
+        }
+        yield return new WaitForSeconds(2f);
+        for(int i = 0; i < 4; i++)
+        {
+            playersDamageTexts[i].enabled = false;
+            enemiesDamageTexts[i].enabled = false;
+        }
+    }
+
+    IEnumerator ShowDamageNumbersPlayers()
+    {
+        if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
+        {
+            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsOnArea)
+            {
+                for (int i = 0; i < maxEnemyUnits; i++)
+                {
+                    if (enemyUnits[i].CurrentHP > 0)
+                    {
+                        enemiesDamageTexts[i].enabled = true;
+                        enemiesDamageTexts[i].color = Color.red;
+                    }
+                }
+            }
+            else
+            {
+                enemiesDamageTexts[targetIndex].enabled = true;
+                enemiesDamageTexts[targetIndex].color = Color.red;
+            }
+        }
+        else
+        {
+            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsOnArea)
+            {
+                for (int i = 0; i < maxPlayerUnits; i++)
+                {
+                    if (playableUnits[i].CurrentHP > 0)
+                    {
+                        playersDamageTexts[i].enabled = true;
+                        playersDamageTexts[i].color = Color.green;
+                    }
+                }
+            }
+            else
+            {
+                playersDamageTexts[targetIndex].enabled = true;
+                playersDamageTexts[targetIndex].color = Color.green;
+            }
+        }
+        yield return new WaitForSeconds(2f);
+        for (int i = 0; i < 4; i++)
+        {
+            playersDamageTexts[i].enabled = false;
+            enemiesDamageTexts[i].enabled = false;
+        }
+        //yield return new WaitForSeconds(2f);
     }
 
     IEnumerator PlayerUnitTurn()

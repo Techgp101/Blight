@@ -21,5 +21,11 @@ MonoBehaviour:
   manaCost: 0
   charges: 0
   chargeAmount: 0
+  animtrigger: 1
+  prefabVFX: {fileID: 0}
+  timeToStartVFX: 0
+  timeToDestroyVFX: 0
+  displacement: {x: 0, y: 0, z: 0}
+  rotation: {x: 0, y: 0, z: 0}
   addedTurns: 2
   statusName: 2

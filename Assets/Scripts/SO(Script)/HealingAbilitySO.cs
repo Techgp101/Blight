@@ -6,6 +6,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "New HealingAblity", menuName = "HealingAbility")]
 public class HealingAbilitySO : AbilitySO
 {
+    [Header("Healing related : ")]
     [SerializeField] private bool isAnItem;
     public enum HealingType { HEALTH, MANA, REVIVE, STATUS}
     [SerializeField] private HealingType healType;

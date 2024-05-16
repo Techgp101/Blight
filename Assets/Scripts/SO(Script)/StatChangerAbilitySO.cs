@@ -5,6 +5,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "New StatChangerAblity", menuName = "StatChangerAbility")]
 public class StatChangerAbilitySO : AbilitySO
 {
+    [Header("Stat Changer related :")]
     [SerializeField] private float changeAmount;
 
     [SerializeField] private bool changingAttackStat;

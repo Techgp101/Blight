@@ -6,6 +6,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "New OffensiveAblity", menuName = "OffensiveAblity")]
 public class OffensiveAblitySO : AbilitySO
 {
+    [Header("Offensive related :")]
     [SerializeField] private int abilityDamage;
     [SerializeField] private bool magicAttack;
 

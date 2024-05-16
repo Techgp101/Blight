@@ -6,6 +6,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "New StatusAblity", menuName = "StatusAbility")]
 public class StatusAbilitySO : AbilitySO
 {
+    [Header("Status related :")]
     [SerializeField] private int addedTurns;
 
     public enum StatusType { POISONED, SLEEPED, BURNT , OVERCHARGED}

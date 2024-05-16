@@ -13,6 +13,7 @@ public abstract class UnitSO : ScriptableObject
     [SerializeField] private Sprite hudIcon;
     [SerializeField] private Material material;
 
+    [Header ("Unit Stats :")]
     [SerializeField] private int baseHealth;
 
     [SerializeField] private int baseAttack;
@@ -25,11 +26,16 @@ public abstract class UnitSO : ScriptableObject
 
     [SerializeField] private bool isPlayable;
 
-    [SerializeField] List<AbilitySO> abilitiesList = new List<AbilitySO>();
-
+    [Header("Animations related :")]
     [SerializeField] AnimatorOverrideController animOvController;
 
     [SerializeField] private float timerAnim1, timerAnim2;
+
+    [SerializeField] List<AbilitySO> abilitiesList = new List<AbilitySO>();
+
+    [Header("Position and scale :")]
+    [SerializeField] private float scaleFactor;
+    [SerializeField] private Vector3 reposicionamiento;
     #endregion
 
     #region Encapsulation
@@ -49,5 +55,7 @@ public abstract class UnitSO : ScriptableObject
     public AnimatorOverrideController AnimOvController { get => animOvController; set => animOvController = value; }
     public float TimerAnim1 { get => timerAnim1; set => timerAnim1 = value; }
     public float TimerAnim2 { get => timerAnim2; set => timerAnim2 = value; }
+    public float ScaleFactor { get => scaleFactor; set => scaleFactor = value; }
+    public Vector3 Reposicionamiento { get => reposicionamiento; set => reposicionamiento = value; }
     #endregion
 }

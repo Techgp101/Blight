@@ -7,6 +7,8 @@ public abstract class Unit : MonoBehaviour
 
     private Animator animator;
 
+    private SpriteRenderer sr;
+
     #region Variables
     [SerializeField] string unitName;
     //[SerializeField] string unitEXP;
@@ -45,7 +47,11 @@ public abstract class Unit : MonoBehaviour
 
     [SerializeField] AnimatorOverrideController animOverrideController;
 
-    [SerializeField] float ability1AnimationTimer, ability2AnimationTimer; 
+    [SerializeField] float ability1AnimationTimer, ability2AnimationTimer;
+
+    [SerializeField] private float scaleFact;
+
+    [SerializeField] private Vector3 reposition;
     #endregion
 
     #region Encapsulation
@@ -71,6 +77,8 @@ public abstract class Unit : MonoBehaviour
     public Vector3 OgPosition { get => ogPosition; set => ogPosition = value; }
     public float Ability1AnimationTimer { get => ability1AnimationTimer; set => ability1AnimationTimer = value; }
     public float Ability2AnimationTimer { get => ability2AnimationTimer; set => ability2AnimationTimer = value; }
+    public float ScaleFact { get => scaleFact; set => scaleFact = value; }
+    public Vector3 Reposition { get => reposition; set => reposition = value; }
 
     //public List<StatusSO> StatusList { get => statusList; set => statusList = value; }
 
@@ -82,10 +90,10 @@ public abstract class Unit : MonoBehaviour
     private void Start()
     {
         animator = GetComponent<Animator>();
+        sr = GetComponent<SpriteRenderer>();
 
         animator.runtimeAnimatorController = animOverrideController;
-
-        ogPosition = this.transform.position;
+       
     }
 
     #region Funciones de animacion
@@ -103,6 +111,24 @@ public abstract class Unit : MonoBehaviour
     public void TriggerDamageAnimation()
     {
         animator.SetTrigger("damageTrigger");
+        StartCoroutine(BlinkSR());
+    }
+
+    public void InitializeOgPostiion()
+    {
+        ogPosition = this.transform.position;
+    }
+
+    IEnumerator BlinkSR()
+    {
+        yield return new WaitForSeconds(0.1f);
+        GetComponent<SpriteRenderer>().enabled = false;
+        yield return new WaitForSeconds(0.1f);
+        GetComponent<SpriteRenderer>().enabled = true;
+        yield return new WaitForSeconds(0.1f);
+        GetComponent<SpriteRenderer>().enabled = false;
+        yield return new WaitForSeconds(0.1f);
+        GetComponent<SpriteRenderer>().enabled = true;
     }
 
     #endregion
@@ -122,7 +148,7 @@ public abstract class Unit : MonoBehaviour
         }
         else
         {
-            usedAbilityIndex = Random.Range(0, abilitiesList.Count);
+            //usedAbilityIndex = Random.Range(0, abilitiesList.Count);
 
             if (abilitiesList[usedAbilityIndex].IsTargetingEnemies)
             {

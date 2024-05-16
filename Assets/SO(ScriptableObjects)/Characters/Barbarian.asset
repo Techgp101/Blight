@@ -23,12 +23,14 @@ MonoBehaviour:
   baseMagicDefense: 60
   baseSpeed: 70
   isPlayable: 1
-  abilitiesList:
-  - {fileID: 11400000, guid: c511787d973d2b4469502533a823b94f, type: 2}
-  - {fileID: 11400000, guid: 4becf8d0edb0cb941a5f0273c691ebae, type: 2}
-  animOvController: {fileID: 22100000, guid: 1e7fb2b0b25c6f549ada502f00488f6c, type: 2}
+  animOvController: {fileID: 22100000, guid: 5c6fc5074b776644db59a8484376b33b, type: 2}
   timerAnim1: 1
   timerAnim2: 1
+  abilitiesList:
+  - {fileID: 11400000, guid: 4becf8d0edb0cb941a5f0273c691ebae, type: 2}
+  - {fileID: 11400000, guid: c511787d973d2b4469502533a823b94f, type: 2}
+  scaleFactor: 1.11
+  reposicionamiento: {x: 0, y: 1.14, z: 0}
   mana: 50
   characterIndex: 1
   characterLevel: 1

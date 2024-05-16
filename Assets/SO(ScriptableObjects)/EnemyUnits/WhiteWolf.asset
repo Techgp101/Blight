@@ -23,12 +23,15 @@ MonoBehaviour:
   baseMagicDefense: 50
   baseSpeed: 50
   isPlayable: 0
-  abilitiesList:
-  - {fileID: 11400000, guid: ab71cf91203377a419f3910bb62bb558, type: 2}
-  - {fileID: 11400000, guid: 2ed7136c66365df4996653a5182b966f, type: 2}
   animOvController: {fileID: 22100000, guid: 8452e7be65de80b44aa73ab477a9ec70, type: 2}
   timerAnim1: 1
   timerAnim2: 1
+  abilitiesList:
+  - {fileID: 11400000, guid: 2ed7136c66365df4996653a5182b966f, type: 2}
+  - {fileID: 11400000, guid: d890b0e1285d7fe47983dab665603584, type: 2}
+  - {fileID: 11400000, guid: ab71cf91203377a419f3910bb62bb558, type: 2}
+  scaleFactor: 0
+  reposicionamiento: {x: 0, y: 0, z: 0}
   unitID: 99
   description: Epicardo white wolf
   givenEXP: 50
