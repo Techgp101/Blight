@@ -21,6 +21,7 @@ MonoBehaviour:
   manaCost: 0
   charges: 0
   chargeAmount: 0
+  showDamageNumbers: 1
   animtrigger: 0
   prefabVFX: {fileID: 0}
   timeToStartVFX: 0

@@ -32,6 +32,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ab71cf91203377a419f3910bb62bb558, type: 2}
   scaleFactor: 0
   reposicionamiento: {x: 0, y: 0, z: 0}
-  unitID: 99
+  unitID: 98
   description: Epicardo white wolf
   givenEXP: 50

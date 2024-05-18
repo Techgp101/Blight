@@ -21,7 +21,13 @@ MonoBehaviour:
   manaCost: 15
   charges: 1
   chargeAmount: 30
+  showDamageNumbers: 1
   animtrigger: 1
+  prefabVFX: {fileID: 0}
+  timeToStartVFX: 0
+  timeToDestroyVFX: 0
+  displacement: {x: 0, y: 0, z: 0}
+  rotation: {x: 0, y: 0, z: 0}
   isAnItem: 0
   healType: 0
   statusToHealType: 0

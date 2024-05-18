@@ -12,14 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac725ccd6a613ec4d94fd218e442d65e, type: 3}
   m_Name: Hiperpocion
   m_EditorClassIdentifier: 
-  abilityType: 1
   abilityName: Hiperpocion
   abilityDescription: Bro te cura, en plan, como pokemon u know
+  abilityDataDescription: 
   isTargetingEnemies: 0
   isOnArea: 0
-  isSelfCast: 0
   usesMana: 0
   manaCost: 0
   charges: 0
   chargeAmount: 0
+  showDamageNumbers: 1
+  animtrigger: 0
+  prefabVFX: {fileID: 0}
+  timeToStartVFX: 0
+  timeToDestroyVFX: 0
+  displacement: {x: 0, y: 0, z: 0}
+  rotation: {x: 0, y: 0, z: 0}
+  isAnItem: 0
+  healType: 0
+  statusToHealType: 0
   healingPower: 200

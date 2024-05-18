@@ -14,9 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   abilityName: Colazo
   abilityDescription: Te pega con la cola
+  abilityDataDescription: 
   isTargetingEnemies: 1
   isOnArea: 1
   usesMana: 0
   manaCost: 2
+  charges: 0
+  chargeAmount: 0
+  showDamageNumbers: 1
+  animtrigger: 0
+  prefabVFX: {fileID: 0}
+  timeToStartVFX: 0
+  timeToDestroyVFX: 0
+  displacement: {x: 0, y: 0, z: 0}
+  rotation: {x: 0, y: 0, z: 0}
   abilityDamage: 12
   magicAttack: 0

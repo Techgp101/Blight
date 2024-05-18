@@ -14,9 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   abilityName: Cuernazo
   abilityDescription: Te pega el cuerno
+  abilityDataDescription: 
   isTargetingEnemies: 1
   isOnArea: 0
   usesMana: 0
   manaCost: 0
+  charges: 0
+  chargeAmount: 0
+  showDamageNumbers: 1
+  animtrigger: 0
+  prefabVFX: {fileID: 0}
+  timeToStartVFX: 0
+  timeToDestroyVFX: 0
+  displacement: {x: 0, y: 0, z: 0}
+  rotation: {x: 0, y: 0, z: 0}
   abilityDamage: 50
   magicAttack: 0

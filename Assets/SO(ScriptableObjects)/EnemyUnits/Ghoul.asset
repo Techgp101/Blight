@@ -31,6 +31,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ab71cf91203377a419f3910bb62bb558, type: 2}
   scaleFactor: 1.3
   reposicionamiento: {x: 0, y: 1.3, z: 0}
-  unitID: 99
+  unitID: 98
   description: Ghould description
   givenEXP: 50

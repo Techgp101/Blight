@@ -20,6 +20,7 @@ public abstract class AbilitySO : ScriptableObject
     [SerializeField] protected int manaCost;
     [SerializeField] protected bool charges;
     [SerializeField] protected int chargeAmount;
+    [SerializeField] protected bool showDamageNumbers;
 
     public enum AnimationTrigger { ABILITY_1, ABILITY_2 };
     [Header("Animations:")]
@@ -46,6 +47,7 @@ public abstract class AbilitySO : ScriptableObject
     public bool Charges { get => charges; set => charges = value; }
     public int ChargeAmount { get => chargeAmount; set => chargeAmount = value; }
     public AnimationTrigger Animtrigger { get => animtrigger; set => animtrigger = value; }
+    public bool ShowDamageNumbers { get => showDamageNumbers; set => showDamageNumbers = value; }
     #endregion
 
     public abstract void UseThisAbility(Unit caster, params Transform[] targets);

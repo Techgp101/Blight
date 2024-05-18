@@ -14,12 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   abilityName: Sword Attack
   abilityDescription: Strong swing with the sword to a single enemy
+  abilityDataDescription: 
   isTargetingEnemies: 1
   isOnArea: 0
-  isSelfCast: 0
   usesMana: 1
   manaCost: 20
   charges: 1
   chargeAmount: 20
+  showDamageNumbers: 1
+  animtrigger: 0
+  prefabVFX: {fileID: 0}
+  timeToStartVFX: 0
+  timeToDestroyVFX: 0
+  displacement: {x: 0, y: 0, z: 0}
+  rotation: {x: 0, y: 0, z: 0}
   abilityDamage: 40
   magicAttack: 0

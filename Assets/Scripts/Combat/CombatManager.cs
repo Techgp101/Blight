@@ -104,6 +104,7 @@ public class CombatManager : MonoBehaviour
         currentZone = 99;
 
         maxEnemyUnits = Random.Range(2, 5);
+        //maxEnemyUnits = 4;
         maxPlayerUnits = 4;
 
         aliveUnits = maxEnemyUnits + maxPlayerUnits;
@@ -1133,7 +1134,10 @@ public class CombatManager : MonoBehaviour
                 auxHPArray2[i] = Mathf.Abs(auxHPArray2[i]);
                 enemiesDamageTexts[i].text = "" + auxHPArray2[i];
             }
-            StartCoroutine(ShowDamageNumbersPlayers());
+            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].ShowDamageNumbers)
+            {
+                StartCoroutine(ShowDamageNumbersPlayers());
+            }
         }
         else
         {
@@ -1143,7 +1147,10 @@ public class CombatManager : MonoBehaviour
                 auxHPArray2[i] = Mathf.Abs(auxHPArray2[i]);
                 playersDamageTexts[i].text = "" + auxHPArray2[i];
             }
-            StartCoroutine(ShowDamageNumbersPlayers());
+            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].ShowDamageNumbers)
+            {
+                StartCoroutine(ShowDamageNumbersPlayers());
+            }
         }
 
 
@@ -1495,11 +1502,63 @@ public class CombatManager : MonoBehaviour
 
         usedAbilityIndex = Random.Range(0, unitsList[unitsListIndex].AbilitiesList.Count);
 
+        if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
+        {
+            targetIndex = Random.Range(0, maxPlayerUnits);
+            while (playableUnits[targetIndex].CurrentHP <= 0)
+            {
+                targetIndex = Random.Range(0, maxPlayerUnits);
+            }
+        }
+        else
+        {
+            targetIndex = Random.Range(0, maxEnemyUnits);
+            while (enemyUnits[targetIndex].CurrentHP <= 0)
+            {
+                targetIndex = Random.Range(0, maxEnemyUnits);
+            }
+        }
+
         eventText.text = "The " + unitsList[unitsListIndex].UnitName + " used " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].AbilityName;
 
         yield return new WaitForSeconds(actionTextTime);
 
         //animasion de ataque
+
+        if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsOnArea)
+        {
+            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
+            {
+                for(int i = 0; i < maxPlayerUnits; i++)
+                {
+                    if (playableUnits[i].CurrentHP > 0)
+                    {
+                        StartCoroutine(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].InstantiateAbilityVFX(playableUnits[i].transform.position));
+                    }
+                }
+            }
+            else
+            {
+                for (int i = 0; i < maxEnemyUnits; i++)
+                {
+                    if (enemyUnits[i].CurrentHP > 0)
+                    {
+                        StartCoroutine(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].InstantiateAbilityVFX(enemyUnits[i].transform.position));
+                    }
+                }
+            }
+        }
+        else
+        {
+            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
+            {
+                StartCoroutine(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].InstantiateAbilityVFX(playableUnits[targetIndex].transform.position));
+            }
+            else
+            {
+                StartCoroutine(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].InstantiateAbilityVFX(enemyUnits[targetIndex].transform.position));
+            }
+        }
 
         //yield return new WaitForSeconds(1.5f);
 
@@ -1533,11 +1592,6 @@ public class CombatManager : MonoBehaviour
             }
         }
 
-        targetIndex = Random.Range(0, maxPlayerUnits);
-        while (playableUnits[targetIndex].CurrentHP <= 0)
-        {
-            targetIndex = Random.Range(0, maxPlayerUnits);
-        }
 
         unitsList[unitsListIndex].OnAction(ref usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
 
@@ -1550,11 +1604,10 @@ public class CombatManager : MonoBehaviour
                 auxHPArray[i] = Mathf.Abs(auxHPArray[i]);
                 playersDamageTexts[i].text = "" + auxHPArray[i];
             }
-            for(int i = 0; i < maxPlayerUnits; i++)
+            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].ShowDamageNumbers)
             {
+                StartCoroutine(ShowDamageNumbersEnemies());
             }
-            StartCoroutine(ShowDamageNumbersEnemies());
-
         }
         else
         {
@@ -1567,7 +1620,10 @@ public class CombatManager : MonoBehaviour
             {
                 enemiesDamageTexts[i].text = "" + auxHPArray[i];
             }
-            StartCoroutine(ShowDamageNumbersEnemies());
+            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].ShowDamageNumbers)
+            {
+                StartCoroutine(ShowDamageNumbersEnemies());
+            }
         }
 
         yield return new WaitForSeconds(2.5f);
