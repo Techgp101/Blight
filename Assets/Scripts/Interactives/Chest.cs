@@ -37,23 +37,7 @@ public class Chest : Interactive
     }
 
     private IEnumerator CorrutinaPrueba()
-    {/*
-        float timer = 0f;
-
-        Quaternion initialRotation = chestTopHalf.transform.rotation;
-        Vector3 rotationDirection = new Vector3(0, 0, 60);
-        Quaternion finalRotation = Quaternion.LookRotation(rotationDirection);
-
-        while(timer < rotationTime)
-        {
-            //chestTopHalf.transform.rotation = Quaternion.Slerp(initialRotation, finalRotation, timer/rotationTime);
-            //chestTopHalf.transform.eulerAngles += new Vector3(-0.5f, 0, 0);
-            Vector3 rotation = new Vector3(-0.75f, 0, 0);
-            chestTopHalf.transform.Rotate(rotation);
-            timer += Time.deltaTime;
-            yield return null;
-        }*/
-
+    {
         anim.SetTrigger("openTrigger");
         yield return new WaitForSeconds(1f);
 

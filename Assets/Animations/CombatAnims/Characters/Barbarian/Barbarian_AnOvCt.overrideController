@@ -10,10 +10,10 @@ AnimatorOverrideController:
   m_Controller: {fileID: 9100000, guid: 534fb479e747d53458fc4c79d15eaf4b, type: 2}
   m_Clips:
   - m_OriginalClip: {fileID: 7400000, guid: 356380d46e5de144db5875f60b6621ef, type: 2}
-    m_OverrideClip: {fileID: 7400000, guid: e5be05f30d50a0642b52045e93030ac5, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e12a90413d304d749a12b2882c00f5cf, type: 2}
   - m_OriginalClip: {fileID: 7400000, guid: 71a7240eb2775f4479c9e144285c59fc, type: 2}
-    m_OverrideClip: {fileID: 7400000, guid: e5be05f30d50a0642b52045e93030ac5, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 17f1d11724b319046825f61a43953066, type: 2}
   - m_OriginalClip: {fileID: 7400000, guid: ffe9bd608986c034088d3f62199e41ec, type: 2}
-    m_OverrideClip: {fileID: 7400000, guid: e5be05f30d50a0642b52045e93030ac5, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 27e679fc67651774783795968d35706b, type: 2}
   - m_OriginalClip: {fileID: 7400000, guid: faeeffbc094520b4999914ea1c10ef55, type: 2}
     m_OverrideClip: {fileID: 7400000, guid: e5be05f30d50a0642b52045e93030ac5, type: 2}
