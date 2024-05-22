@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: CLizard_AnOVCt
+  m_Controller: {fileID: 9100000, guid: 534fb479e747d53458fc4c79d15eaf4b, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 356380d46e5de144db5875f60b6621ef, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: c76069afc154fdc4c88f592b1c147430, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 71a7240eb2775f4479c9e144285c59fc, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: c76069afc154fdc4c88f592b1c147430, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: ffe9bd608986c034088d3f62199e41ec, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b1448c51b4efaa047b0f83e0f9b967aa, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: faeeffbc094520b4999914ea1c10ef55, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 0e3bbdc7aae03714f9d592451905cb29, type: 2}

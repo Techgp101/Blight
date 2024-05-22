@@ -12,7 +12,10 @@ public class NPC : Interactive
 
     [SerializeField] private GameObject textCanvas;
     [SerializeField] private TMP_Text canvasText;
-    [SerializeField] private string textToSay;
+    [SerializeField] private TMP_Text nameCanvasText;
+    //[SerializeField] private string textToSay;
+    [SerializeField] private string npcName;
+    [SerializeField] private List<string> phraseList = new List<string>();
     [SerializeField] private float textSpeed;
     [SerializeField] private float timeToRead;
 
@@ -26,6 +29,11 @@ public class NPC : Interactive
         currentInteractor = null;
     }
 
+    private void Start()
+    {
+        nameCanvasText.text = npcName;
+    }
+
     public override void Interact(DetectionSystem interactor)
     {
         currentInteractor = interactor;
@@ -36,13 +44,17 @@ public class NPC : Interactive
 
     IEnumerator TextCorrutine()
     {
-        char[] caracteresSeparados = textToSay.ToCharArray();
-        for(int i = 0; i < caracteresSeparados.Length; i++)
+        for(int i = 0; i < phraseList.Count; i++)
         {
-            canvasText.text += caracteresSeparados[i];
-            yield return new WaitForSeconds(textSpeed);
+            canvasText.text = string.Empty;
+            char[] caracteresSeparados = phraseList[i].ToCharArray();
+            for(int j = 0; j < caracteresSeparados.Length; j++)
+            {
+                canvasText.text += caracteresSeparados[j];
+                yield return new WaitForSeconds(textSpeed);
+            }
+            yield return new WaitForSeconds(timeToRead);
         }
-        yield return new WaitForSeconds(timeToRead);
         textCanvas.SetActive(false);
         gmSO.EndOfInteraction();
     }
