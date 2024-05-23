@@ -30,6 +30,7 @@ public abstract class AbilitySO : ScriptableObject
     [SerializeField] protected GameObject prefabVFX;
     [SerializeField] protected float timeToStartVFX;
     [SerializeField] protected float timeToDestroyVFX;
+    [SerializeField] private bool areaBUT;
     [SerializeField] protected Vector3 displacement;
     [SerializeField] protected Vector3 rotation;
     //[SerializeField] protected float scaleModifier;
@@ -48,6 +49,7 @@ public abstract class AbilitySO : ScriptableObject
     public int ChargeAmount { get => chargeAmount; set => chargeAmount = value; }
     public AnimationTrigger Animtrigger { get => animtrigger; set => animtrigger = value; }
     public bool ShowDamageNumbers { get => showDamageNumbers; set => showDamageNumbers = value; }
+    public bool AreaBUT { get => areaBUT; set => areaBUT = value; }
     #endregion
 
     public abstract void UseThisAbility(Unit caster, params Transform[] targets);

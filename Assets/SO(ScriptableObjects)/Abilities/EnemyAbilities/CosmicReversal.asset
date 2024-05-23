@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77b3937ad11f65548a82aa74695e098c, type: 3}
+  m_Name: CosmicReversal
+  m_EditorClassIdentifier: 
+  abilityName: Cosmic Reversal
+  abilityDescription: Cosmic Reversal
+  abilityDataDescription: Cosmic Reversal
+  isTargetingEnemies: 1
+  isOnArea: 1
+  usesMana: 1
+  manaCost: 50
+  charges: 1
+  chargeAmount: 180
+  showDamageNumbers: 1
+  animtrigger: 0
+  prefabVFX: {fileID: 1757415103155996200, guid: ab6816b23f2ee6c4ca73227b5b36915d,
+    type: 3}
+  timeToStartVFX: 0.15
+  timeToDestroyVFX: 2.5
+  areaBUT: 1
+  displacement: {x: 16, y: 0, z: 0}
+  rotation: {x: 0, y: 0, z: 0}
+  abilityDamage: 500
+  magicAttack: 1

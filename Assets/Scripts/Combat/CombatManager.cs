@@ -1059,23 +1059,30 @@ public class CombatManager : MonoBehaviour
         // VFX DE LA HABILIDAD
         if(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsOnArea)
         {
-            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
+            if(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].AreaBUT)
             {
-                for(int i = 0; i < maxEnemyUnits; i++)
-                {
-                    if (enemyUnits[i].CurrentHP >  0)
-                    {
-                        StartCoroutine(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].InstantiateAbilityVFX(enemyUnits[i].transform.position));
-                    }
-                }
+                StartCoroutine(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].InstantiateAbilityVFX(unitsList[unitsListIndex].transform.position));
             }
             else
             {
-                for (int i = 0; i < maxPlayerUnits; i++)
+                if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
                 {
-                    if (playableUnits[i].CurrentHP > 0)
+                    for(int i = 0; i < maxEnemyUnits; i++)
                     {
-                        StartCoroutine(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].InstantiateAbilityVFX(playableUnits[i].transform.position));
+                        if (enemyUnits[i].CurrentHP >  0)
+                        {
+                            StartCoroutine(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].InstantiateAbilityVFX(enemyUnits[i].transform.position));
+                        }
+                    }
+                }
+                else
+                {
+                    for (int i = 0; i < maxPlayerUnits; i++)
+                    {
+                        if (playableUnits[i].CurrentHP > 0)
+                        {
+                            StartCoroutine(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].InstantiateAbilityVFX(playableUnits[i].transform.position));
+                        }
                     }
                 }
             }

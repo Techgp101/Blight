@@ -16,13 +16,13 @@ namespace GameBuffs.FreeStylizedTextures
         /// </summary>
         static GameBuffsInitializer()
         {
-            var initializedFreeTextures = EditorPrefs.GetBool(GameBuffsInitializedPackagePrefKey, false);
-            if (!initializedFreeTextures)
-            {
-                EditorPrefs.SetBool(GameBuffsInitializedPackagePrefKey, true);
+            //var initializedFreeTextures = EditorPrefs.GetBool(GameBuffsInitializedPackagePrefKey, false);
+            //if (!initializedFreeTextures)
+            //{
+            //    EditorPrefs.SetBool(GameBuffsInitializedPackagePrefKey, true);
 
-                OpenMegapackUrl();
-            }
+            //    OpenMegapackUrl();
+            //}
         }
 
         /// <summary>
