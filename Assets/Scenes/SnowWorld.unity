@@ -2803,7 +2803,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 95105585}
-  m_LocalRotation: {x: 0.15270524, y: 0.000000006231623, z: -9.628948e-10, w: 0.9882718}
+  m_LocalRotation: {x: 0.15270524, y: -0.000000007534711, z: 0.0000000011642445, w: 0.9882718}
   m_LocalPosition: {x: -89.5, y: 13.622929, z: -52.9907}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -4388,10 +4388,10 @@ MonoBehaviour:
   textCanvas: {fileID: 1034046207}
   canvasText: {fileID: 2113452868}
   nameCanvasText: {fileID: 1657221029}
-  npcName: Jose Juan
+  npcName: Luis Cerezo
   phraseList:
-  - "Hola, buenos d\xEDas"
-  - Soy un NPC muy nice
+  - Me gusta mucho Fol
+  - "Deber\xEDas estudiar Fol"
   textSpeed: 0.05
   timeToRead: 3
 --- !u!65 &158266137
@@ -48424,8 +48424,8 @@ MonoBehaviour:
   m_fontSizeBase: 0.2
   m_fontWeight: 400
   m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMin: 0.08
+  m_fontSizeMax: 0.15
   m_fontStyle: 33
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -63322,12 +63322,12 @@ PrefabInstance:
     - target: {fileID: 383619958154833535, guid: e1cfeeb166792ea44997c42264c449b6,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.000000008194707
+      value: 0.0000000069376496
       objectReference: {fileID: 0}
     - target: {fileID: 383619958154833535, guid: e1cfeeb166792ea44997c42264c449b6,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.0000000025943931
+      value: -0.0000000021964166
       objectReference: {fileID: 0}
     - target: {fileID: 383619958154833535, guid: e1cfeeb166792ea44997c42264c449b6,
         type: 3}

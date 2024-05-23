@@ -1534,23 +1534,30 @@ public class CombatManager : MonoBehaviour
 
         if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsOnArea)
         {
-            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
+            if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].AreaBUT)
             {
-                for(int i = 0; i < maxPlayerUnits; i++)
-                {
-                    if (playableUnits[i].CurrentHP > 0)
-                    {
-                        StartCoroutine(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].InstantiateAbilityVFX(playableUnits[i].transform.position));
-                    }
-                }
+                StartCoroutine(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].InstantiateAbilityVFX(unitsList[unitsListIndex].transform.position));
             }
             else
             {
-                for (int i = 0; i < maxEnemyUnits; i++)
+                if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
                 {
-                    if (enemyUnits[i].CurrentHP > 0)
+                    for(int i = 0; i < maxPlayerUnits; i++)
                     {
-                        StartCoroutine(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].InstantiateAbilityVFX(enemyUnits[i].transform.position));
+                        if (playableUnits[i].CurrentHP > 0)
+                        {
+                            StartCoroutine(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].InstantiateAbilityVFX(playableUnits[i].transform.position));
+                        }
+                    }
+                }
+                else
+                {
+                    for (int i = 0; i < maxEnemyUnits; i++)
+                    {
+                        if (enemyUnits[i].CurrentHP > 0)
+                        {
+                            StartCoroutine(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].InstantiateAbilityVFX(enemyUnits[i].transform.position));
+                        }
                     }
                 }
             }

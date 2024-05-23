@@ -42,6 +42,8 @@ public class DetectionSystem : MonoBehaviour
             //currentInteractive.ChangeIconState(false);
             interacting = true;
             currentInteractive.ChangeIconState(false);
+
+            controlls.GameplayOoCInteract.Disable();
         }
     }
 
@@ -55,6 +57,8 @@ public class DetectionSystem : MonoBehaviour
         myPlayerController.EnabledDisabledControlls(true);
         interacting = false;
         //currentInteractive.ChangeIconState(true);
+
+        controlls.GameplayOoCInteract.Enable();
     }
 
     private void Awake()

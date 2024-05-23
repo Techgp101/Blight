@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
+  m_IndirectSpecularColor: {r: 0.17186645, g: 0.20550376, b: 0.24453907, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -12669,6 +12669,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6a0c31f7c8bd57c46bdbae9abb71938c, type: 2}
   - {fileID: 11400000, guid: d1bfd1a455ed06c4ea348460bf927bd5, type: 2}
   - {fileID: 11400000, guid: 3e6aa156d1d60a24b96ab7ec09f7ad53, type: 2}
+  - {fileID: 11400000, guid: 1e6f8d84cf875a740b23a611f24c394b, type: 2}
+  - {fileID: 11400000, guid: 4a1bf0f993d7f014a9b350b8f4b2852e, type: 2}
   - {fileID: 11400000, guid: 27b3fa7d4d3df2b47b46828de9b53de0, type: 2}
   charactersList:
   - {fileID: 11400000, guid: a5b2c079764a1fb49b7111db52ac265e, type: 2}
