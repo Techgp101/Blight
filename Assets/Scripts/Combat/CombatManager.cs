@@ -1511,7 +1511,18 @@ public class CombatManager : MonoBehaviour
 
         if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
         {
+            int aux = 0;
             targetIndex = Random.Range(0, maxPlayerUnits);
+            //aux = Random.Range(0, playableUnits[0].aggroValue + playableUnits[1].aggroValue + playableUnits[2].aggroValue + playableUnits[3].aggroValue);
+            /*
+             * if(0 <= aux < playabale[0].aggroValue)
+             * {
+             * targetInde = 0; 
+             * }
+             * esle if(playable[0].agvaue <= aux < playable[0] + playable[1].aggr0)
+             * {
+             * if(playable[0] + playable[1].aggr0 + playable[2]
+             * */
             while (playableUnits[targetIndex].CurrentHP <= 0)
             {
                 targetIndex = Random.Range(0, maxPlayerUnits);
