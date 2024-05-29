@@ -31,6 +31,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c511787d973d2b4469502533a823b94f, type: 2}
   scaleFactor: 1.35
   reposicionamiento: {x: 0, y: 1.57, z: 0}
-  unitID: 99
+  unitID: 98
   description: Wyverno epico
   givenEXP: 50

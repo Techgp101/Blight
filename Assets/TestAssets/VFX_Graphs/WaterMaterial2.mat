@@ -37,13 +37,13 @@ Material:
     m_Floats:
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _RippleDensity: 8.43
-    - _RippleSlimness: 8.24
-    - _RippleSpeed: 0
+    - _RippleDensity: 100
+    - _RippleSlimness: 12
+    - _RippleSpeed: 1.5
     - _WaveSpeed: 0.05
     m_Colors:
-    - _BaseColor: {r: 0.11120505, g: 0.35615677, b: 0.46226418, a: 0}
-    - _RippleColor: {r: 0.2050714, g: 1.054237, b: 1.780392, a: 0}
+    - _BaseColor: {r: 0.11084905, g: 0.343632, b: 0.4433962, a: 0}
+    - _RippleColor: {r: 0.35629112, g: 1.3485005, b: 2.6046102, a: 0}
   m_BuildTextureStacks: []
 --- !u!114 &6978733190236313435
 MonoBehaviour:
