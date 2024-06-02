@@ -27,7 +27,8 @@ MonoBehaviour:
     type: 3}
   timeToStartVFX: 0.75
   timeToDestroyVFX: 1
+  areaBUT: 0
   displacement: {x: -0.5, y: 12.3, z: -0.5}
   rotation: {x: 90, y: 0, z: 180}
-  abilityDamage: 50
+  abilityDamage: 5000
   magicAttack: 1

@@ -827,11 +827,11 @@ public class CombatManager : MonoBehaviour
 
     void MoveSelectionArrow(RectTransform[] arrayButtons, Image menuArrow, int buttonsAvaiable)
     {
-        menuArrow.rectTransform.position = arrayButtons[usedAbilityIndex].position + new Vector3 (1, 0, 0) * -140;
+        menuArrow.rectTransform.position = arrayButtons[usedAbilityIndex].position + new Vector3 (-150, -5, 0);
     }
     void MoveSelectionArrowDown(RectTransform[] arrayButtons, Image menuArrow, int buttonsAvaiable)
     {
-        menuArrow.rectTransform.position = arrayButtons[usedAbilityIndex].position + new Vector3(1, 0, 0) * -140;
+        menuArrow.rectTransform.position = arrayButtons[usedAbilityIndex].position + new Vector3(-150, -5, 0);
 
         if(buttonsAvaiable > 0)
         {
@@ -844,7 +844,8 @@ public class CombatManager : MonoBehaviour
     }
     void MoveSelectionArrowUp(RectTransform[] arrayButtons, Image menuArrow, int buttonsAvaiable)
     {
-        menuArrow.rectTransform.position = arrayButtons[usedAbilityIndex].position + new Vector3(1, 0, 0) * -140;
+        menuArrow.rectTransform.position = arrayButtons[usedAbilityIndex].position + new Vector3(-150, -5, 0);
+        //menuArrow.rectTransform.position.y = arrayButtons[usedAbilityIndex].position.y ;
 
         if(buttonsAvaiable > 0)
         {
@@ -1511,7 +1512,7 @@ public class CombatManager : MonoBehaviour
 
         if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
         {
-            int aux = 0;
+            //int aux = 0;
             targetIndex = Random.Range(0, maxPlayerUnits);
             //aux = Random.Range(0, playableUnits[0].aggroValue + playableUnits[1].aggroValue + playableUnits[2].aggroValue + playableUnits[3].aggroValue);
             /*

@@ -12,8 +12,15 @@ public class OffensiveAblitySO : AbilitySO
 
     public int AbilityDamage { get => abilityDamage; set => abilityDamage = value; }
 
+    private float defenseImpact;
+    private float defenseMultiplier, defenseFactor;
+    private float abilityDamageCause;
+
+    private float totalDamage;
+
     public override void UseThisAbility(Unit caster, params Transform[] targets)
     {
+        defenseImpact = 500;
         if(usesMana == true && caster.IsPlayable)
         {
             caster.GetComponent<PlayableUnit>().CurrentUnitMana -= manaCost;
@@ -30,14 +37,42 @@ public class OffensiveAblitySO : AbilitySO
         {
             for (int i = 0; i < targets.Length; i++)
             {
-                targets[i].GetComponent<Unit>().CurrentHP -= (abilityDamage * caster.CurrentMagicPower);
+                defenseMultiplier = targets[i].GetComponent<Unit>().CurrentMagicDefense / (targets[i].GetComponent<Unit>().CurrentMagicDefense + defenseImpact);
+                defenseFactor = 1 - defenseMultiplier;
+
+                abilityDamageCause = (abilityDamage * caster.CurrentMagicPower) / 100;
+
+                float aux = abilityDamageCause * defenseFactor;
+
+                float aux2 = Random.Range(100, 115);
+                aux2 = aux2 / 100;
+
+                totalDamage = aux * aux2;
+                Mathf.Round(totalDamage);
+
+                targets[i].GetComponent<Unit>().CurrentHP -= (int)totalDamage;
+
+                //targets[i].GetComponent<Unit>().CurrentHP -= (abilityDamage * caster.CurrentMagicPower);
             }
         }
         else
         {
             for (int i = 0; i < targets.Length; i++)
             {
-                targets[i].GetComponent<Unit>().CurrentHP -= (abilityDamage * caster.CurrentAttack);
+                defenseMultiplier = targets[i].GetComponent<Unit>().CurrentDefense / (targets[i].GetComponent<Unit>().CurrentDefense + defenseImpact);
+                defenseFactor = 1 - defenseMultiplier;
+
+                abilityDamageCause = (abilityDamage * caster.CurrentAttack) / 100;
+
+                float aux = abilityDamageCause * defenseFactor;
+
+                float aux2 = Random.Range(100, 115);
+                aux2 = aux2 / 100;
+
+                totalDamage = aux * aux2;
+                Mathf.Round(totalDamage);
+
+                targets[i].GetComponent<Unit>().CurrentHP -= (int)totalDamage;
             }
         }
     }

@@ -27,10 +27,8 @@ MonoBehaviour:
   timerAnim1: 1
   timerAnim2: 1
   abilitiesList:
-  - {fileID: 11400000, guid: ae943bdece3d9bd4781df0db0ed84b59, type: 2}
   - {fileID: 11400000, guid: c5f99386ae803d24daa4a6ef3ec56a17, type: 2}
   - {fileID: 11400000, guid: 13ddadc4e23415646a7c545c7d69b050, type: 2}
-  - {fileID: 11400000, guid: 53b664c327e4490409dadf34630740fe, type: 2}
   - {fileID: 11400000, guid: 6ebd3fd43b7527249ab7c1e32f0884be, type: 2}
   - {fileID: 11400000, guid: 48e1fd33916376546a4f5a76666f01f5, type: 2}
   - {fileID: 11400000, guid: 8d63e9b4e16654d4a827c7a0ddc17cd9, type: 2}
