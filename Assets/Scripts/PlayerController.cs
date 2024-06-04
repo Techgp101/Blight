@@ -8,16 +8,21 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float speed;
     //private  Rigidbody rb;
-    //private SpriteRenderer sr;
+    private SpriteRenderer sr;
     [SerializeField] private Animator animator;
 
-    private Vector3 input;
-    private Vector3 directionMov;
+    [SerializeField] private Vector3 input;
+    [SerializeField] private Vector3 directionMov;
     private Vector3 verticalMovement;
+    [SerializeField] private float lastXinput;
 
     [SerializeField] private float gravityFactor;
 
     [SerializeField] private bool walking = false, menuOpened = false;// door1 = false, door2 = false;
+
+    [SerializeField] private List<AnimatorOverrideController> animOverrides = new List<AnimatorOverrideController>();
+    [SerializeField] private int animOverrsIndex = 0;
+
     //[SerializeField] private bool canMove = true;
     [SerializeField] private GameObject menuPanel; 
     //[SerializeField] private GameObject eCanvas, panelBossFight;
@@ -39,6 +44,7 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         chController= GetComponent<CharacterController>();
+        sr = GetComponent<SpriteRenderer>();
     }
 
     private void OnEnable()
@@ -50,15 +56,37 @@ public class PlayerController : MonoBehaviour
 
         controlls.GameplayOoC.Move.performed += Move_performed;
         controlls.GameplayOoC.Move.canceled += Move_canceled;
+        controlls.GameplayOoC.NextIndex.started += NextIndex_started;
+        controlls.GameplayOoC.PreviousIndex.started += PreviousIndex_started;
 
         controlls.GameplayOoCMenu.OpenMenu.started += OpenMenu_started;
 
     }
 
+    private void PreviousIndex_started(InputAction.CallbackContext obj)
+    {
+        animOverrsIndex--;
+        if(animOverrsIndex < 0)
+        {
+            animOverrsIndex = animOverrides.Count - 1;
+        }
+        UpdateAnimator();
+    }
+
+    private void NextIndex_started(InputAction.CallbackContext obj)
+    {
+        animOverrsIndex++;
+        if (animOverrsIndex > animOverrides.Count - 1)
+        {
+            animOverrsIndex = 0;
+        }
+        UpdateAnimator();
+    }
 
     private void Move_performed(InputAction.CallbackContext ctx)
     {
         input = ctx.ReadValue<Vector2>();
+        lastXinput = input.x;
     }
     private void Move_canceled(InputAction.CallbackContext ctx)
     {
@@ -97,19 +125,42 @@ public class PlayerController : MonoBehaviour
         SetAnimantor();
     }
 
+    void UpdateAnimator()
+    {
+        animator.runtimeAnimatorController = animOverrides[animOverrsIndex];
+    }
+
     void SetAnimantor()
     {
         if (input.magnitude == 0)
         {
             walking = false;
+            if(lastXinput > 0)
+            {
+                sr.flipX = false;
+            }
+            else if(lastXinput < 0)
+            {
+                sr.flipX = true;
+            }
         }
         else
         {
+            sr.flipX = false;
             walking = true;
         }
+        //if(input.x > 0)
+        //{
+        //    sr.flipX = false;
+        //}
+        //else if(input.x < 0)
+        //{
+        //    sr.flipX = true;
+        //}
 
         animator.SetBool("walking", walking);
         animator.SetFloat("x", input.x);
+        animator.SetFloat("y", directionMov.z);
     }
 
     void ApplyGravity()
@@ -146,6 +197,8 @@ public class PlayerController : MonoBehaviour
     {
         controlls.GameplayOoC.Move.performed -= Move_performed;
         controlls.GameplayOoC.Move.canceled -= Move_canceled;
+        controlls.GameplayOoC.NextIndex.started -= NextIndex_started;
+        controlls.GameplayOoC.PreviousIndex.started -= PreviousIndex_started;
 
         controlls.GameplayOoCMenu.OpenMenu.started -= OpenMenu_started;
     }

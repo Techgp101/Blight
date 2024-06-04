@@ -32,6 +32,7 @@ MonoBehaviour:
   scaleFactor: 1.11
   reposicionamiento: {x: 0, y: 1.14, z: 0}
   mana: 50
+  aggroValue: 8
   characterIndex: 1
   characterLevel: 1
   currentEXP: 20

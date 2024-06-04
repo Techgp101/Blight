@@ -25,6 +25,8 @@ public class CombatManager : MonoBehaviour
     [SerializeField] List<EnemyUnitSO> enemiesList;
     [SerializeField] List<PlayableUnitSO> charactersList;
 
+    [SerializeField] EnemyUnitSO rebirthUnit;
+
     [SerializeField] List<Unit> unitsList = new List<Unit>();
 
     [SerializeField] List<Unit> aliveUnitsList = new List<Unit>();
@@ -40,6 +42,8 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private bool usingPlayerMenu1 = false, usingPlayerMenu2 = false, selectingTarget = false, usingItems = false;
     [SerializeField] private bool selectingAbTgSingleEnemies = false, selectingAbTgAreaEnemies = false, selectingAbTgSingleAllies = false, selectingAbTgAreaAllies = false;
 
+    [SerializeField] private bool hasAttackedTwice = false;
+
     [SerializeField] private bool combatEnded = false;
 
     [SerializeField] private TMP_Text eventText;
@@ -54,6 +58,7 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private TMP_Text expGainedText;
 
     [SerializeField] private Image[] characterChargeBarIcons = new Image[4];
+    [SerializeField] private Image[] overchargedHudIcons = new Image[4];
 
     [SerializeField] private RectTransform[] menuPanel1Buttons = new RectTransform[5];
     [SerializeField] private RectTransform[] menuPanel2Buttons = new RectTransform[10];
@@ -502,6 +507,13 @@ public class CombatManager : MonoBehaviour
 
             enemyUnits[i].ScaleFact = enemiesList[unitIndex].ScaleFactor;
             enemyUnits[i].Reposition = enemiesList[unitIndex].Reposicionamiento;
+
+            enemyUnits[i].MyIndex = i;
+
+            if (enemyUnits[i].UnitName == "Skull Witch")
+            {
+                enemyUnits[i].StatusList.Add(StatusAbilitySO.StatusType.REBIRTH);
+            }
         }
     }
 
@@ -558,6 +570,11 @@ public class CombatManager : MonoBehaviour
 
             playableUnits[i].ScaleFact = charactersList[i].ScaleFactor;
             playableUnits[i].Reposition = charactersList[i].Reposicionamiento;
+
+            playableUnits[i].InitialAgroValue = charactersList[i].AggroValue;
+            playableUnits[i].CurrentAgroValue = charactersList[i].AggroValue;
+
+            playableUnits[i].MyIndex = i;
         }
 
         // ES BASTANTE POSIBLE QUE ESTO NO HAGA FALTA CUANDO LA CARGA ENTRE ESCENAS Y SECUENCIACION FUNCIONE BIEN
@@ -684,17 +701,6 @@ public class CombatManager : MonoBehaviour
         {
             usedAbilityIndex = 0;
             bool skipTurn = false;
-            // IF QUEMADO 
-            unitsList[unitsListIndex].CurrentAttack = unitsList[unitsListIndex].InitialAttack;
-            for (int i = 0; i < unitsList[unitsListIndex].StatusList.Count; i++)
-            {
-                if (unitsList[unitsListIndex].StatusList[i] == StatusAbilitySO.StatusType.BURNT)
-                {
-                    unitsList[unitsListIndex].CurrentAttack = unitsList[unitsListIndex].InitialAttack / 2;
-                    unitsList[unitsListIndex].StatusList.Remove(StatusAbilitySO.StatusType.BURNT);
-                    i = unitsList[unitsListIndex].StatusList.Count;
-                }
-            }
 
             // COMPROBACIÓN OVERCHARGED
 
@@ -766,7 +772,8 @@ public class CombatManager : MonoBehaviour
     void OnActionEnded()
     {
         // AQUI COMPROBAR LOS ESTADOS DE DESPUES DE TU TURNO
-
+        #region
+        // COMPROBACION ESTADO POISONED
         for (int i = 0; i < unitsList[unitsListIndex].StatusList.Count; i++)
         {
             if (unitsList[unitsListIndex].StatusList[i] == StatusAbilitySO.StatusType.POISONED)
@@ -777,11 +784,87 @@ public class CombatManager : MonoBehaviour
             }
         }
 
-        if (unitsList[unitsListIndex].IsPlayable)
+        //COMPROBACION ESTADO MATA_TAX Y MANA_FLOW
+        for(int i = 0; i < unitsList[unitsListIndex].StatusList.Count; i++)
         {
-            StartCoroutine(CharacterReturnFromCenter());
+            if (unitsList[unitsListIndex].StatusList[i] == StatusAbilitySO.StatusType.MATA_TAX)
+            {
+                unitsList[unitsListIndex].StatusList.Remove(StatusAbilitySO.StatusType.MATA_TAX);
+                i = unitsList[unitsListIndex].StatusList.Count;
+            }
         }
-        
+        for (int i = 0; i < unitsList[unitsListIndex].StatusList.Count; i++)
+        {
+            if (unitsList[unitsListIndex].StatusList[i] == StatusAbilitySO.StatusType.MANA_FLOW)
+            {
+                unitsList[unitsListIndex].StatusList.Remove(StatusAbilitySO.StatusType.MANA_FLOW);
+                i = unitsList[unitsListIndex].StatusList.Count;
+            }
+        }
+
+        //COMPROBACIÓN HOT Y MOT
+        for(int i = 0; i < unitsList[unitsListIndex].StatusList.Count; i++)
+        {
+            if (unitsList[unitsListIndex].StatusList[i] == StatusAbilitySO.StatusType.HOT)
+            {
+                int auxHP = unitsList[unitsListIndex].MaxHP * 10 / 100;
+                unitsList[unitsListIndex].CurrentHP += auxHP;
+                unitsList[unitsListIndex].StatusList.Remove(StatusAbilitySO.StatusType.HOT);
+                i = unitsList[unitsListIndex].StatusList.Count;
+            }
+        }
+        for (int i = 0; i < unitsList[unitsListIndex].StatusList.Count; i++)
+        {
+            if (unitsList[unitsListIndex].StatusList[i] == StatusAbilitySO.StatusType.MOT)
+            {
+                int auxMana = unitsList[unitsListIndex].GetComponent<PlayableUnit>().InitialUnitMana * 15 / 100;
+                unitsList[unitsListIndex].GetComponent<PlayableUnit>().CurrentUnitMana += auxMana;
+                unitsList[unitsListIndex].StatusList.Remove(StatusAbilitySO.StatusType.MOT);
+                i = unitsList[unitsListIndex].StatusList.Count;
+            }
+        }
+
+        //COMPROBACIÓN EXTRATURN
+        bool hasExtraTurn = false;
+        for (int i = 0; i < unitsList[unitsListIndex].StatusList.Count; i++)
+        {
+            if (unitsList[unitsListIndex].StatusList[i] == StatusAbilitySO.StatusType.EXTRATURN)
+            {
+                hasExtraTurn = true;
+                if(!hasAttackedTwice)
+                {
+                    unitsList[unitsListIndex].StatusList.Remove(StatusAbilitySO.StatusType.EXTRATURN);
+                }
+                i = unitsList[unitsListIndex].StatusList.Count;
+            }
+        }
+
+        //COMPROBACIÓN BLEED 
+        int bleedPorcetange = 0;
+        bool isBleeding = false;
+        for (int i = 0; i < unitsList[unitsListIndex].StatusList.Count; i++)
+        {
+            if (unitsList[unitsListIndex].StatusList[i] == StatusAbilitySO.StatusType.BLEED)
+            {
+                bleedPorcetange += 5;
+                isBleeding = true;
+            }
+        }
+        if(isBleeding)
+        {
+            Debug.Log("bled" + bleedPorcetange);
+            unitsList[unitsListIndex].CurrentHP = unitsList[unitsListIndex].CurrentHP - (unitsList[unitsListIndex].CurrentHP * bleedPorcetange / 100);
+            unitsList[unitsListIndex].StatusList.Add(StatusAbilitySO.StatusType.BLEED);
+        }
+
+        #endregion
+
+
+        //if (unitsList[unitsListIndex].IsPlayable && !hasAttackedTwice)
+        //{
+        //    StartCoroutine(CharacterReturnFromCenter());
+        //}
+
 
         ManageUnitsHps();
         SetAliveUnits();
@@ -792,11 +875,26 @@ public class CombatManager : MonoBehaviour
         EnableUnitsTurnsIcons();
         UpdateUnitsTunsIcons();
 
+        UpdateChargeState();
         ManageChargeBarHUD();
 
-        if (CheckIsOneSideDead() == 0) //nadie muerto
+        if (CheckIsOneSideDead() == 0) //ningun lado muerto muerto
         {
-            unitsListIndex++;
+            if(hasExtraTurn && !hasAttackedTwice)
+            {
+                hasAttackedTwice = true;
+            }
+            else
+            {
+                hasAttackedTwice= false;
+                if (unitsList[unitsListIndex].IsPlayable)
+                {
+                    StartCoroutine(CharacterReturnFromCenter());
+                }
+                
+                unitsListIndex++;
+            }
+            
             if (unitsListIndex > (maxEnemyUnits + maxPlayerUnits) - 1)
             {
                 ////// AQUI SE ACABO LA RONDA /////
@@ -1272,9 +1370,84 @@ public class CombatManager : MonoBehaviour
             {
                 //restar al int de untisvivas uno
                 //aliveUnits--;
-                enemyUnits[i].gameObject.SetActive(false);
+                bool witchRebirth = false;
+                for(int j = 0; j < enemyUnits[i].StatusList.Count; j++)
+                {
+                    Debug.Log("Entras");
+                    if (enemyUnits[i].StatusList[j] == StatusAbilitySO.StatusType.REBIRTH)
+                    {
+                        witchRebirth = true;
+                        enemyUnits[i].StatusList.Remove(StatusAbilitySO.StatusType.REBIRTH);
+                    }
+                }
+
+                if(!witchRebirth)
+                {
+                    enemyUnits[i].gameObject.SetActive(false);
+                }
+                else
+                {
+                    StartCoroutine(WitchRebirth(enemyUnits[i]));
+                    //WitchRebirth(enemyUnits[i]);
+                }
             }
         }
+    }
+
+    IEnumerator WitchRebirth(EnemyUnit enemyUnit)
+    {
+        enemyUnit.TriggerRebirthAnimation();
+
+
+        enemyUnit.UnitName = rebirthUnit.UnitName;
+
+        enemyUnit.CurrentHP = rebirthUnit.BaseHealth;
+        enemyUnit.MaxHP = rebirthUnit.BaseHealth;
+
+        yield return new WaitForSeconds(1.25f);
+
+        enemyUnit.InitialAttack = rebirthUnit.BaseAttack;
+        enemyUnit.CurrentAttack = rebirthUnit.BaseAttack;
+
+        enemyUnit.InitialDefense= rebirthUnit.BaseDefense;
+        enemyUnit.CurrentDefense = rebirthUnit.BaseDefense;
+
+        enemyUnit.InitialMagicPower = rebirthUnit.BaseMagicPower;
+        enemyUnit.CurrentMagicPower= rebirthUnit.BaseMagicPower;
+
+        enemyUnit.CurrentMagicDefense= rebirthUnit.BaseMagicDefense;
+        enemyUnit.InitialMagicDefense= rebirthUnit.BaseMagicDefense;
+
+        enemyUnit.InitialSpeed = rebirthUnit.BaseSpeed;
+        enemyUnit.CurrentSpeed = rebirthUnit.BaseSpeed;
+
+        enemyUnit.IsPlayable = false;
+
+        enemyUnit.GivenExp = rebirthUnit.GivenEXP;
+
+        enemyUnit.AbilitiesList = rebirthUnit.AbilitiesList;
+
+        enemyUnit.GetComponent<SpriteRenderer>().material = rebirthUnit.Material;
+        enemyUnit.GetComponent<SpriteRenderer>().sprite = rebirthUnit.Sprite;
+
+        enemyUnit.UnitIcon = rebirthUnit.HudIcon;
+
+        enemyUnit.AnimOverrideController = rebirthUnit.AnimOvController;
+
+        enemyUnit.Ability1AnimationTimer = rebirthUnit.TimerAnim1;
+        enemyUnit.Ability2AnimationTimer = rebirthUnit.TimerAnim2;
+
+        enemyUnit.transform.localScale /= enemyUnit.ScaleFact;
+        enemyUnit.ScaleFact = rebirthUnit.ScaleFactor;
+        enemyUnit.transform.localScale *= enemyUnit.ScaleFact;
+
+        enemyUnit.transform.position -= enemyUnit.Reposition;
+        enemyUnit.Reposition = rebirthUnit.Reposicionamiento;
+        enemyUnit.transform.position += enemyUnit.Reposition;
+
+        //enemyUnit.MyIndex = rebirthUnit.Index
+
+        enemyUnit.GetComponent<Animator>().runtimeAnimatorController = enemyUnit.AnimOverrideController;
     }
 
     void SetAliveUnits()
@@ -1350,11 +1523,11 @@ public class CombatManager : MonoBehaviour
                 }
                 else if(unitsList[i].GetComponent<PlayableUnit>().ChgeState == PlayableUnit.ChargeState.MEDIUM)
                 {
-                    unitsList[i].CurrentSpeed = (int)Mathf.Round(unitsList[i].InitialSpeed * 1.25f);
+                    unitsList[i].CurrentSpeed = (int)Mathf.Round(unitsList[i].InitialSpeed * 1.5f);
                 }
                 else if(unitsList[i].GetComponent<PlayableUnit>().ChgeState == PlayableUnit.ChargeState.HIGH)
                 {
-                    unitsList[i].CurrentSpeed = (int)Mathf.Round(unitsList[i].InitialSpeed * 1.5f);
+                    unitsList[i].CurrentSpeed = (int)Mathf.Round(unitsList[i].InitialSpeed * 2f);
                 }
                 else if(unitsList[i].GetComponent<PlayableUnit>().ChgeState == PlayableUnit.ChargeState.OVERCHARGE)
                 {
@@ -1386,22 +1559,36 @@ public class CombatManager : MonoBehaviour
 
     void ManageChargeBarHUD()
     {
+        Color32 green = new Color32(203, 255, 191, 255);
+        Color32 yellow = new Color32(255, 252, 191, 255);
+        Color32 orange = new Color32(255, 220, 191, 255);
+        Color32 red = new Color32(255, 191, 194, 255);
+        
         for(int i = 0; i < maxPlayerUnits; i++)
         {
-            //if (playableUnits[i].ChargeAmount == 100)
+            //if (playableUnits[i] == unitsList[unitsListIndex])
             //{
-            //    characterChargeBarIcons[i].rectTransform.position = new Vector3(characterChargeBarIcons[i].rectTransform.position.x, 0, characterChargeBarIcons[i].rectTransform.position.z);
+            //    float aux = (playableUnits[i].ChargeAmount * 280 / 200) - 140;
+            //    //characterChargeBarIcons[i].rectTransform.Translate(new Vector3(-aux, 0, 0), Space.Self);
+            //    characterChargeBarIcons[i].rectTransform.anchoredPosition = new Vector2(characterChargeBarIcons[i].rectTransform.anchoredPosition.x, aux);
+            //    //characterChargeBarIcons[i].rectTransform.position = new Vector3(characterChargeBarIcons[i].rectTransform.position.x, aux -140, characterChargeBarIcons[i].rectTransform.position.z);
             //}
-            //else if(playableUnits[i].ChargeAmount > 100)
-            //{
-
-            //}
-            if (playableUnits[i] == unitsList[unitsListIndex])
+            
+            if (playableUnits[i].ChgeState == PlayableUnit.ChargeState.LOW)
             {
-                float aux = (playableUnits[i].ChargeAmount * 280 / 200) - 140;
-                //characterChargeBarIcons[i].rectTransform.Translate(new Vector3(-aux, 0, 0), Space.Self);
-                characterChargeBarIcons[i].rectTransform.anchoredPosition = new Vector2(characterChargeBarIcons[i].rectTransform.anchoredPosition.x, aux);
-                //characterChargeBarIcons[i].rectTransform.position = new Vector3(characterChargeBarIcons[i].rectTransform.position.x, aux -140, characterChargeBarIcons[i].rectTransform.position.z);
+                overchargedHudIcons[i].color = green;
+            }
+            else if(playableUnits[i].ChgeState == PlayableUnit.ChargeState.MEDIUM)
+            {
+                overchargedHudIcons[i].color = yellow;
+            }
+            else if(playableUnits[i].ChgeState == PlayableUnit.ChargeState.HIGH)
+            {
+                overchargedHudIcons[i].color = orange;
+            }
+            else if(playableUnits[i].ChgeState == PlayableUnit.ChargeState.OVERCHARGE)
+            {
+                overchargedHudIcons[i].color = red;
             }
         }
     }
@@ -1512,22 +1699,60 @@ public class CombatManager : MonoBehaviour
 
         if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
         {
-            //int aux = 0;
-            targetIndex = Random.Range(0, maxPlayerUnits);
-            //aux = Random.Range(0, playableUnits[0].aggroValue + playableUnits[1].aggroValue + playableUnits[2].aggroValue + playableUnits[3].aggroValue);
-            /*
-             * if(0 <= aux < playabale[0].aggroValue)
-             * {
-             * targetInde = 0; 
-             * }
-             * esle if(playable[0].agvaue <= aux < playable[0] + playable[1].aggr0)
-             * {
-             * if(playable[0] + playable[1].aggr0 + playable[2]
-             * */
+            int aux = 0, aux2 = 0;
+            targetIndex = 0;
+
+            for (int i = 0; i < playableUnits.Length; i++)
+            {
+                aux2 = aux2 + playableUnits[i].CurrentAgroValue;
+            }
+
+            aux = Random.Range(0, aux2);
+
+            if(aux <= playableUnits[0].CurrentAgroValue)
+            {
+                targetIndex = 0;
+            }
+            else if (playableUnits[0].CurrentAgroValue < aux && aux <= playableUnits[0].CurrentAgroValue + playableUnits[1].CurrentAgroValue)
+            {
+                targetIndex = 1;
+            }
+            else if(playableUnits[0].CurrentAgroValue + playableUnits[1].CurrentAgroValue < aux &&
+                    aux <= playableUnits[0].CurrentAgroValue + playableUnits[1].CurrentAgroValue + playableUnits[2].CurrentAgroValue)
+            {
+                targetIndex = 2;
+            }
+            else if(playableUnits[0].CurrentAgroValue + playableUnits[1].CurrentAgroValue + playableUnits[2].CurrentAgroValue < aux &&
+                    aux <= playableUnits[0].CurrentAgroValue + playableUnits[1].CurrentAgroValue + playableUnits[2].CurrentAgroValue + playableUnits[3].CurrentAgroValue)
+            {
+                targetIndex = 3;
+            }
+
             while (playableUnits[targetIndex].CurrentHP <= 0)
             {
-                targetIndex = Random.Range(0, maxPlayerUnits);
+                aux = Random.Range(0, aux2);
+
+                if (aux <= playableUnits[0].CurrentAgroValue)
+                {
+                    targetIndex = 0;
+                }
+                else if (playableUnits[0].CurrentAgroValue < aux && aux <= playableUnits[1].CurrentAgroValue)
+                {
+                    targetIndex = 1;
+                }
+                else if (playableUnits[1].CurrentAgroValue < aux && aux <= playableUnits[2].CurrentAgroValue)
+                {
+                    targetIndex = 2;
+                }
+                else if (playableUnits[2].CurrentAgroValue < aux && aux <= playableUnits[3].CurrentAgroValue)
+                {
+                    targetIndex = 3;
+                }
             }
+
+            //Debug.Log("aux : " + aux);
+            //Debug.Log("aux2 : " + aux2);
+            //Debug.Log("targetIndex : " + targetIndex);
         }
         else
         {
@@ -1536,6 +1761,7 @@ public class CombatManager : MonoBehaviour
             {
                 targetIndex = Random.Range(0, maxEnemyUnits);
             }
+
         }
 
         eventText.text = "The " + unitsList[unitsListIndex].UnitName + " used " + unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].AbilityName;
@@ -1618,7 +1844,7 @@ public class CombatManager : MonoBehaviour
             }
         }
 
-
+        Debug.Log("targetIndex2 : " + targetIndex);
         unitsList[unitsListIndex].OnAction(ref usedAbilityIndex, targetIndex, enemyTr, enemyTr2, enemyTr3, enemyTr4, playerTr, playerTr2, playerTr3, playerTr4);
 
         if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].IsTargetingEnemies)
@@ -1913,6 +2139,15 @@ public class CombatManager : MonoBehaviour
         menuPanel1.SetActive(false);
 
         eventText.text = unitsList[unitsListIndex].UnitName + " rested";
+
+        for(int i = 0; i < unitsList[unitsListIndex].StatusList.Count; i++) 
+        {
+            if (unitsList[unitsListIndex].StatusList[i] == StatusAbilitySO.StatusType.BLEED)
+            {
+                unitsList[unitsListIndex].StatusList.Remove(unitsList[unitsListIndex].StatusList[i]);
+                i--;
+            }
+        }
 
         yield return new WaitForSeconds(3f);
 

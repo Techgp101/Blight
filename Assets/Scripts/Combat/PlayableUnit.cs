@@ -12,6 +12,9 @@ public class PlayableUnit : Unit
     [SerializeField] private int currentUnitMana;
     [SerializeField] private int initialUnitMana;
 
+    [SerializeField] private int currentAgroValue;
+    [SerializeField] private int initialAgroValue;
+
     [SerializeField] int chargeAmount;
     public enum ChargeState { LOW, MEDIUM, HIGH , OVERCHARGE}
     [SerializeField] private ChargeState chgeState;
@@ -26,6 +29,8 @@ public class PlayableUnit : Unit
     public int InitialUnitMana { get => initialUnitMana; set => initialUnitMana = value; }
     public int ChargeAmount { get => chargeAmount; set => chargeAmount = value; }
     public ChargeState ChgeState { get => chgeState; set => chgeState = value; }
+    public int CurrentAgroValue { get => currentAgroValue; set => currentAgroValue = value; }
+    public int InitialAgroValue { get => initialAgroValue; set => initialAgroValue = value; }
 
     #endregion
 

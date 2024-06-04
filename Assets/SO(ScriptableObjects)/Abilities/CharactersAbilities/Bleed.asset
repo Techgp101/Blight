@@ -10,22 +10,25 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cbbb2472f40c3564a865003db9fce2f3, type: 3}
-  m_Name: Burn
+  m_Name: Bleed
   m_EditorClassIdentifier: 
-  abilityName: Burn
-  abilityDescription: It burns, Ouch!
-  abilityDataDescription: 'Status : BURNT'
+  abilityName: Bleed
+  abilityDescription: Bleed
+  abilityDataDescription: Bleed
   isTargetingEnemies: 1
   isOnArea: 1
+  isSelfCast: 0
   usesMana: 0
   manaCost: 0
   charges: 0
   chargeAmount: 0
-  animtrigger: 1
+  showDamageNumbers: 0
+  animtrigger: 0
   prefabVFX: {fileID: 0}
   timeToStartVFX: 0
   timeToDestroyVFX: 0
+  areaBUT: 0
   displacement: {x: 0, y: 0, z: 0}
   rotation: {x: 0, y: 0, z: 0}
-  addedTurns: 2
-  statusName: 2
+  addedTurns: 1
+  statusName: 6

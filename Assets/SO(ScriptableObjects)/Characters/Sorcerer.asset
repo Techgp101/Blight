@@ -18,7 +18,7 @@ MonoBehaviour:
   material: {fileID: 2100000, guid: e13256a730eb8f24d95cf482cf2075be, type: 2}
   baseHealth: 1500
   baseAttack: 25
-  baseMagicPower: 50
+  baseMagicPower: 500
   baseDefense: 45
   baseMagicDefense: 80
   baseSpeed: 100
@@ -28,13 +28,14 @@ MonoBehaviour:
   timerAnim2: 1
   abilitiesList:
   - {fileID: 11400000, guid: c5f99386ae803d24daa4a6ef3ec56a17, type: 2}
-  - {fileID: 11400000, guid: 13ddadc4e23415646a7c545c7d69b050, type: 2}
   - {fileID: 11400000, guid: 6ebd3fd43b7527249ab7c1e32f0884be, type: 2}
-  - {fileID: 11400000, guid: 48e1fd33916376546a4f5a76666f01f5, type: 2}
   - {fileID: 11400000, guid: 8d63e9b4e16654d4a827c7a0ddc17cd9, type: 2}
+  - {fileID: 11400000, guid: 47b6177eacdb1b04cb40362d7421d263, type: 2}
+  - {fileID: 11400000, guid: 997eae7a12a01424c8e024a3b8290f55, type: 2}
   scaleFactor: 1.067
   reposicionamiento: {x: 0, y: 0.75, z: 0}
   mana: 80
+  aggroValue: 4
   characterIndex: 3
   characterLevel: 1
   currentEXP: 10

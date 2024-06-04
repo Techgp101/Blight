@@ -29,9 +29,13 @@ MonoBehaviour:
   abilitiesList:
   - {fileID: 11400000, guid: d890b0e1285d7fe47983dab665603584, type: 2}
   - {fileID: 11400000, guid: a6d5e2ee05c12004fba24df3aba55eb5, type: 2}
+  - {fileID: 11400000, guid: 2a1dde216a9c32245a69e82a47fadfc5, type: 2}
+  - {fileID: 11400000, guid: 9f8451d629fc6594ca8902f1718611b1, type: 2}
+  - {fileID: 11400000, guid: 9048c327eebeffb488815c3d50a821cd, type: 2}
   scaleFactor: 0.9
   reposicionamiento: {x: 0.5, y: -1, z: 0}
   mana: 100
+  aggroValue: 5
   characterIndex: 2
   characterLevel: 1
   currentEXP: 10

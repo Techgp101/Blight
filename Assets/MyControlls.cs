@@ -35,6 +35,24 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""NextIndex"",
+                    ""type"": ""Button"",
+                    ""id"": ""ea836094-09ec-4b74-add1-88a904aff0c0"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PreviousIndex"",
+                    ""type"": ""Button"",
+                    ""id"": ""f5b26bb5-a1a6-45ac-bf3e-ef6897d21d04"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -156,6 +174,50 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""2e997650-6910-4389-997e-46e6635a5236"",
+                    ""path"": ""<Keyboard>/c"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""NextIndex"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""910f3c0f-f92a-4020-830d-323a772a5849"",
+                    ""path"": ""<Gamepad>/rightShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""NextIndex"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4889758a-54a0-4e46-8c27-de8541c04390"",
+                    ""path"": ""<Keyboard>/z"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PreviousIndex"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""6071d8a6-52e8-46f1-8ed6-3985b11f903b"",
+                    ""path"": ""<Gamepad>/leftShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PreviousIndex"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -376,6 +438,28 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
                     ""action"": ""InfoButton"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""34044e03-a6e9-46c6-be42-b174e4bc1d58"",
+                    ""path"": ""<Gamepad>/buttonNorth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""InfoButton"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1d17c8f2-79d3-4186-8902-540e38e8410b"",
+                    ""path"": ""<Gamepad>/leftShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""InfoButton"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -549,6 +633,204 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 }
             ]
+        },
+        {
+            ""name"": ""MainMenuControlls"",
+            ""id"": ""19328d61-f52a-4ee1-92d8-43eca81ceab5"",
+            ""actions"": [
+                {
+                    ""name"": ""Interact"",
+                    ""type"": ""Button"",
+                    ""id"": ""50e09178-2b6c-4282-8cc8-07908d1273d4"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MoveUp"",
+                    ""type"": ""Button"",
+                    ""id"": ""abcb0fe1-2088-453e-9e72-cf907a573628"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MoveDown"",
+                    ""type"": ""Button"",
+                    ""id"": ""5a5ab36b-b331-4108-8692-08ddca5d7e1f"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""GoBack"",
+                    ""type"": ""Button"",
+                    ""id"": ""e8309ab0-46a1-4283-a95d-436806388b0c"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""f73bfe96-0ab6-4c28-9a30-6765ac191180"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Interact"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""10dac36f-b4ea-487a-88bb-06c0c5e8da49"",
+                    ""path"": ""<Gamepad>/buttonEast"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Interact"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""436bc100-0333-4e40-93a1-3b724d08275e"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Interact"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0188c078-bcaa-4b8c-927e-069e0f80c3b0"",
+                    ""path"": ""<Keyboard>/w"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveUp"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""13f2e072-3845-4a9a-afa2-51f83b8d794f"",
+                    ""path"": ""<Keyboard>/upArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveUp"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""00244ea1-5ab4-4061-b996-9a3e6fcb8aef"",
+                    ""path"": ""<Gamepad>/dpad/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveUp"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5ae4b7a5-df9b-45ea-ac5c-57077db3d265"",
+                    ""path"": ""<Gamepad>/leftStick/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveUp"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""15f43f6f-7daa-42f8-9f22-3b0103c7fcd9"",
+                    ""path"": ""<Keyboard>/s"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveDown"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c9b32852-fa0d-442a-bda8-322dbef53117"",
+                    ""path"": ""<Keyboard>/downArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveDown"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""2ba2c706-ad03-4d2e-bc9f-9700e0d8d471"",
+                    ""path"": ""<Gamepad>/leftStick/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveDown"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c6345620-6ecc-43f3-afe8-7af4a18751cb"",
+                    ""path"": ""<Gamepad>/dpad/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveDown"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""6a18a69b-95f5-4aa6-8d55-4d355faaf6ab"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""GoBack"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f27b9fc5-01a9-43ff-b15f-701fe4a55183"",
+                    ""path"": ""<Keyboard>/backspace"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""GoBack"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""fe0ce701-7217-4efc-ae52-cda924d9338b"",
+                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""GoBack"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
         }
     ],
     ""controlSchemes"": [
@@ -562,6 +844,8 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
         // GameplayOoC
         m_GameplayOoC = asset.FindActionMap("GameplayOoC", throwIfNotFound: true);
         m_GameplayOoC_Move = m_GameplayOoC.FindAction("Move", throwIfNotFound: true);
+        m_GameplayOoC_NextIndex = m_GameplayOoC.FindAction("NextIndex", throwIfNotFound: true);
+        m_GameplayOoC_PreviousIndex = m_GameplayOoC.FindAction("PreviousIndex", throwIfNotFound: true);
         // GameplayCombat
         m_GameplayCombat = asset.FindActionMap("GameplayCombat", throwIfNotFound: true);
         m_GameplayCombat_Action = m_GameplayCombat.FindAction("Action", throwIfNotFound: true);
@@ -578,6 +862,12 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
         // GameplayOoCInteract
         m_GameplayOoCInteract = asset.FindActionMap("GameplayOoCInteract", throwIfNotFound: true);
         m_GameplayOoCInteract_Interact = m_GameplayOoCInteract.FindAction("Interact", throwIfNotFound: true);
+        // MainMenuControlls
+        m_MainMenuControlls = asset.FindActionMap("MainMenuControlls", throwIfNotFound: true);
+        m_MainMenuControlls_Interact = m_MainMenuControlls.FindAction("Interact", throwIfNotFound: true);
+        m_MainMenuControlls_MoveUp = m_MainMenuControlls.FindAction("MoveUp", throwIfNotFound: true);
+        m_MainMenuControlls_MoveDown = m_MainMenuControlls.FindAction("MoveDown", throwIfNotFound: true);
+        m_MainMenuControlls_GoBack = m_MainMenuControlls.FindAction("GoBack", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -638,11 +928,15 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
     private readonly InputActionMap m_GameplayOoC;
     private IGameplayOoCActions m_GameplayOoCActionsCallbackInterface;
     private readonly InputAction m_GameplayOoC_Move;
+    private readonly InputAction m_GameplayOoC_NextIndex;
+    private readonly InputAction m_GameplayOoC_PreviousIndex;
     public struct GameplayOoCActions
     {
         private @MyControlls m_Wrapper;
         public GameplayOoCActions(@MyControlls wrapper) { m_Wrapper = wrapper; }
         public InputAction @Move => m_Wrapper.m_GameplayOoC_Move;
+        public InputAction @NextIndex => m_Wrapper.m_GameplayOoC_NextIndex;
+        public InputAction @PreviousIndex => m_Wrapper.m_GameplayOoC_PreviousIndex;
         public InputActionMap Get() { return m_Wrapper.m_GameplayOoC; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -655,6 +949,12 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
                 @Move.started -= m_Wrapper.m_GameplayOoCActionsCallbackInterface.OnMove;
                 @Move.performed -= m_Wrapper.m_GameplayOoCActionsCallbackInterface.OnMove;
                 @Move.canceled -= m_Wrapper.m_GameplayOoCActionsCallbackInterface.OnMove;
+                @NextIndex.started -= m_Wrapper.m_GameplayOoCActionsCallbackInterface.OnNextIndex;
+                @NextIndex.performed -= m_Wrapper.m_GameplayOoCActionsCallbackInterface.OnNextIndex;
+                @NextIndex.canceled -= m_Wrapper.m_GameplayOoCActionsCallbackInterface.OnNextIndex;
+                @PreviousIndex.started -= m_Wrapper.m_GameplayOoCActionsCallbackInterface.OnPreviousIndex;
+                @PreviousIndex.performed -= m_Wrapper.m_GameplayOoCActionsCallbackInterface.OnPreviousIndex;
+                @PreviousIndex.canceled -= m_Wrapper.m_GameplayOoCActionsCallbackInterface.OnPreviousIndex;
             }
             m_Wrapper.m_GameplayOoCActionsCallbackInterface = instance;
             if (instance != null)
@@ -662,6 +962,12 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
                 @Move.started += instance.OnMove;
                 @Move.performed += instance.OnMove;
                 @Move.canceled += instance.OnMove;
+                @NextIndex.started += instance.OnNextIndex;
+                @NextIndex.performed += instance.OnNextIndex;
+                @NextIndex.canceled += instance.OnNextIndex;
+                @PreviousIndex.started += instance.OnPreviousIndex;
+                @PreviousIndex.performed += instance.OnPreviousIndex;
+                @PreviousIndex.canceled += instance.OnPreviousIndex;
             }
         }
     }
@@ -821,6 +1127,63 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
         }
     }
     public GameplayOoCInteractActions @GameplayOoCInteract => new GameplayOoCInteractActions(this);
+
+    // MainMenuControlls
+    private readonly InputActionMap m_MainMenuControlls;
+    private IMainMenuControllsActions m_MainMenuControllsActionsCallbackInterface;
+    private readonly InputAction m_MainMenuControlls_Interact;
+    private readonly InputAction m_MainMenuControlls_MoveUp;
+    private readonly InputAction m_MainMenuControlls_MoveDown;
+    private readonly InputAction m_MainMenuControlls_GoBack;
+    public struct MainMenuControllsActions
+    {
+        private @MyControlls m_Wrapper;
+        public MainMenuControllsActions(@MyControlls wrapper) { m_Wrapper = wrapper; }
+        public InputAction @Interact => m_Wrapper.m_MainMenuControlls_Interact;
+        public InputAction @MoveUp => m_Wrapper.m_MainMenuControlls_MoveUp;
+        public InputAction @MoveDown => m_Wrapper.m_MainMenuControlls_MoveDown;
+        public InputAction @GoBack => m_Wrapper.m_MainMenuControlls_GoBack;
+        public InputActionMap Get() { return m_Wrapper.m_MainMenuControlls; }
+        public void Enable() { Get().Enable(); }
+        public void Disable() { Get().Disable(); }
+        public bool enabled => Get().enabled;
+        public static implicit operator InputActionMap(MainMenuControllsActions set) { return set.Get(); }
+        public void SetCallbacks(IMainMenuControllsActions instance)
+        {
+            if (m_Wrapper.m_MainMenuControllsActionsCallbackInterface != null)
+            {
+                @Interact.started -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnInteract;
+                @Interact.performed -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnInteract;
+                @Interact.canceled -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnInteract;
+                @MoveUp.started -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnMoveUp;
+                @MoveUp.performed -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnMoveUp;
+                @MoveUp.canceled -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnMoveUp;
+                @MoveDown.started -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnMoveDown;
+                @MoveDown.performed -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnMoveDown;
+                @MoveDown.canceled -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnMoveDown;
+                @GoBack.started -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnGoBack;
+                @GoBack.performed -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnGoBack;
+                @GoBack.canceled -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnGoBack;
+            }
+            m_Wrapper.m_MainMenuControllsActionsCallbackInterface = instance;
+            if (instance != null)
+            {
+                @Interact.started += instance.OnInteract;
+                @Interact.performed += instance.OnInteract;
+                @Interact.canceled += instance.OnInteract;
+                @MoveUp.started += instance.OnMoveUp;
+                @MoveUp.performed += instance.OnMoveUp;
+                @MoveUp.canceled += instance.OnMoveUp;
+                @MoveDown.started += instance.OnMoveDown;
+                @MoveDown.performed += instance.OnMoveDown;
+                @MoveDown.canceled += instance.OnMoveDown;
+                @GoBack.started += instance.OnGoBack;
+                @GoBack.performed += instance.OnGoBack;
+                @GoBack.canceled += instance.OnGoBack;
+            }
+        }
+    }
+    public MainMenuControllsActions @MainMenuControlls => new MainMenuControllsActions(this);
     private int m_ControllsSchemeIndex = -1;
     public InputControlScheme ControllsScheme
     {
@@ -833,6 +1196,8 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
     public interface IGameplayOoCActions
     {
         void OnMove(InputAction.CallbackContext context);
+        void OnNextIndex(InputAction.CallbackContext context);
+        void OnPreviousIndex(InputAction.CallbackContext context);
     }
     public interface IGameplayCombatActions
     {
@@ -852,5 +1217,12 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
     public interface IGameplayOoCInteractActions
     {
         void OnInteract(InputAction.CallbackContext context);
+    }
+    public interface IMainMenuControllsActions
+    {
+        void OnInteract(InputAction.CallbackContext context);
+        void OnMoveUp(InputAction.CallbackContext context);
+        void OnMoveDown(InputAction.CallbackContext context);
+        void OnGoBack(InputAction.CallbackContext context);
     }
 }

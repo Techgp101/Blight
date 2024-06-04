@@ -6,7 +6,10 @@ public class EnemyUnit : Unit
 {
     [SerializeField] int givenExp;
 
+    //[SerializeField] int myIndex;
+
     public int GivenExp { get => givenExp; set => givenExp = value; }
+    //public int MyIndex { get => myIndex; set => myIndex = value; }
 
     public override void UseAbilityOnEnemies(CombatManager combatManager, List<AbilitySO> abilitiesList, int _usedAbilityIndex, int targetIndex, Transform tr, Transform tr2, Transform tr3, Transform tr4)
     {

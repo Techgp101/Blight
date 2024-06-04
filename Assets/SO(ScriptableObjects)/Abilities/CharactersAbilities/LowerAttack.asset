@@ -17,14 +17,17 @@ MonoBehaviour:
   abilityDataDescription: 
   isTargetingEnemies: 1
   isOnArea: 1
+  isSelfCast: 0
   usesMana: 1
   manaCost: 15
   charges: 1
-  chargeAmount: 60
+  chargeAmount: 150
+  showDamageNumbers: 0
   animtrigger: 1
   prefabVFX: {fileID: 0}
   timeToStartVFX: 0
   timeToDestroyVFX: 0
+  areaBUT: 0
   displacement: {x: 0, y: 0, z: 0}
   rotation: {x: 0, y: 0, z: 0}
   changeAmount: 0.75

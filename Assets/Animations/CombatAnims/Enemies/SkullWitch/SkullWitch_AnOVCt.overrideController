@@ -7,7 +7,7 @@ AnimatorOverrideController:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: SkullWitch_AnOVCt
-  m_Controller: {fileID: 9100000, guid: 534fb479e747d53458fc4c79d15eaf4b, type: 2}
+  m_Controller: {fileID: 9100000, guid: e5dd03b56b7d1ff40add7a9fef5cb699, type: 2}
   m_Clips:
   - m_OriginalClip: {fileID: 7400000, guid: 356380d46e5de144db5875f60b6621ef, type: 2}
     m_OverrideClip: {fileID: 7400000, guid: 3417ee074d3d63d40b4159d34794b31e, type: 2}
@@ -17,3 +17,5 @@ AnimatorOverrideController:
     m_OverrideClip: {fileID: 7400000, guid: b7e6f3e2788c8254ab859cdcbc9633db, type: 2}
   - m_OriginalClip: {fileID: 7400000, guid: faeeffbc094520b4999914ea1c10ef55, type: 2}
     m_OverrideClip: {fileID: 7400000, guid: dba8d81a08e95b2458a04f593e2cefad, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d4b737ec00b173444a90f8c10f51153b, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: d4b737ec00b173444a90f8c10f51153b, type: 2}

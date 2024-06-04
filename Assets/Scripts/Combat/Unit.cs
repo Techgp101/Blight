@@ -31,6 +31,8 @@ public abstract class Unit : MonoBehaviour
     [SerializeField] int currentSpeed;
     [SerializeField] int initialSpeed;
 
+    [SerializeField] int myIndex;
+
     [SerializeField] Vector3 ogPosition;
 
     [SerializeField] private List<StatusAbilitySO.StatusType> statusList;
@@ -79,6 +81,7 @@ public abstract class Unit : MonoBehaviour
     public float Ability2AnimationTimer { get => ability2AnimationTimer; set => ability2AnimationTimer = value; }
     public float ScaleFact { get => scaleFact; set => scaleFact = value; }
     public Vector3 Reposition { get => reposition; set => reposition = value; }
+    public int MyIndex { get => myIndex; set => myIndex = value; }
 
     //public List<StatusSO> StatusList { get => statusList; set => statusList = value; }
 
@@ -112,6 +115,11 @@ public abstract class Unit : MonoBehaviour
     {
         animator.SetTrigger("damageTrigger");
         StartCoroutine(BlinkSR());
+    }
+
+    public void TriggerRebirthAnimation()
+    {
+        animator.SetTrigger("rebirthTrigger");
     }
 
     public void InitializeOgPostiion()

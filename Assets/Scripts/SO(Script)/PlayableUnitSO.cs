@@ -9,6 +9,8 @@ public class PlayableUnitSO : UnitSO
     [Header ("Playable unique to:")]
     [SerializeField] int mana;
 
+    [SerializeField] int aggroValue;
+
     [SerializeField] int characterIndex;
     [SerializeField] int characterLevel;
 
@@ -20,6 +22,7 @@ public class PlayableUnitSO : UnitSO
     public int CharacterLevel { get => characterLevel; set => characterLevel = value; }
     public int CurrentEXP { get => currentEXP; set => currentEXP = value; }
     public int LevelUpEXP { get => levelUpEXP; set => levelUpEXP = value; }
+    public int AggroValue { get => aggroValue; set => aggroValue = value; }
 
     #endregion
 }

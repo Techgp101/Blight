@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MainMenuScene.unity
+    guid: 58e7044ae0745c4449316f0d5e599895
+  - enabled: 1
     path: Assets/Scenes/ForestWorld.unity
     guid: a591f9b53bc03b2489b35330aee43c7e
   - enabled: 1
@@ -14,6 +17,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/CombatScene.unity
     guid: a148b9f3bdc733948bf288b23079e36e
+  - enabled: 1
+    path: Assets/Scenes/CampfireScene.unity
+    guid: 0ea48721dd623484c940ac85e0232570
+  - enabled: 1
+    path: Assets/Scenes/MolinoScene.unity
+    guid: 4527b8001f9d9b44ba38e6f60fb62009
+  - enabled: 1
+    path: Assets/Scenes/CabinScene.unity
+    guid: 2f5a933cbc8a87e4a831a629dc17fd3e
+  - enabled: 1
+    path: Assets/Scenes/CastleScene.unity
+    guid: 330a11876bff1ba458d909a41b835c43
   - enabled: 0
     path: Assets/Scenes/OctopathSiEs.unity
     guid: ff0d62c4505d8a845bac9544ca9f84bb

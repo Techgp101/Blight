@@ -28,10 +28,9 @@ MonoBehaviour:
   timerAnim2: 1
   abilitiesList:
   - {fileID: 11400000, guid: c5f99386ae803d24daa4a6ef3ec56a17, type: 2}
-  - {fileID: 11400000, guid: a6d5e2ee05c12004fba24df3aba55eb5, type: 2}
-  - {fileID: 11400000, guid: d890b0e1285d7fe47983dab665603584, type: 2}
+  - {fileID: 11400000, guid: 8bb0c7174023ba142998272b8fd2a951, type: 2}
   scaleFactor: 1.23
   reposicionamiento: {x: 0, y: 0.58, z: 0}
-  unitID: 98
+  unitID: 99
   description: Skull with
   givenEXP: 50

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static StatusAbilitySO;
 
 [CreateAssetMenu(fileName = "New StatChangerAblity", menuName = "StatChangerAbility")]
 public class StatChangerAbilitySO : AbilitySO
@@ -17,10 +18,37 @@ public class StatChangerAbilitySO : AbilitySO
 
     public override void UseThisAbility(Unit caster, params Transform[] targets)
     {
+        int manaAUX = manaCost;
         if (usesMana == true && caster.IsPlayable)
         {
-            caster.GetComponent<PlayableUnit>().CurrentUnitMana -= manaCost;
+            bool hasManaTax = false;
+            for (int i = 0; i < caster.GetComponent<Unit>().StatusList.Count; i++)
+            {
+                if (caster.GetComponent<Unit>().StatusList[i] == StatusType.MATA_TAX)
+                {
+                    hasManaTax = true;
+                }
+            }
+            if (hasManaTax)
+            {
+                manaAUX = manaAUX * 125 / 100;
+            }
+
+            bool hasManaFlow = false;
+            for (int i = 0; i < caster.GetComponent<Unit>().StatusList.Count; i++)
+            {
+                if (caster.GetComponent<Unit>().StatusList[i] == StatusType.MANA_FLOW)
+                {
+                    hasManaFlow = true;
+                }
+            }
+            if(hasManaFlow)
+            {
+                manaAUX = manaAUX * 75 / 100;
+            }
+            caster.GetComponent<PlayableUnit>().CurrentUnitMana -= manaAUX;
         }
+
         if (charges == true && caster.IsPlayable)
         {
             caster.GetComponent<PlayableUnit>().ChargeAmount += chargeAmount;
