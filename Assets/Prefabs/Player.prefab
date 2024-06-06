@@ -52,11 +52,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f35ba02fb89918348b22dd25219f9750, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 7
+  speed: 5
   animator: {fileID: 6706587283068702917}
+  input: {x: 0, y: 0, z: 0}
+  directionMov: {x: 0, y: 0, z: 0}
+  lastXinput: 0
   gravityFactor: 2
   walking: 0
   menuOpened: 0
+  animOverrides:
+  - {fileID: 22100000, guid: cbd384abf0f4d6348ab1bcb2deb8b45d, type: 2}
+  - {fileID: 22100000, guid: d474a7094e7cb2c4ebc5b6ef246ae4c7, type: 2}
+  animOverrsIndex: 0
   menuPanel: {fileID: 0}
   sceneTr: {fileID: 0}
   gmSO: {fileID: 11400000, guid: 96dafd3bb4e0b3640a0ae6ab6a41e365, type: 2}
@@ -131,7 +138,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
+  - {fileID: 2100000, guid: 886b0f3b1f8320d41a7ffd6770ce889b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -224,10 +231,10 @@ CharacterController:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Height: 2.47
+  m_Height: 2.15
   m_Radius: 0.77
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0.17, z: 0}
+  m_Center: {x: 0, y: -0.14, z: 0}
