@@ -62,6 +62,8 @@ MonoBehaviour:
   menuOpened: 0
   animOverrides:
   - {fileID: 22100000, guid: cbd384abf0f4d6348ab1bcb2deb8b45d, type: 2}
+  - {fileID: 22100000, guid: 9ff65b6338499f2408bc13c194c7185d, type: 2}
+  - {fileID: 22100000, guid: bad833e5320448a4eb5ade8e27b4d8d5, type: 2}
   - {fileID: 22100000, guid: d474a7094e7cb2c4ebc5b6ef246ae4c7, type: 2}
   animOverrsIndex: 0
   menuPanel: {fileID: 0}

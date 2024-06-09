@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbbb2472f40c3564a865003db9fce2f3, type: 3}
   m_Name: HealingOverTime
   m_EditorClassIdentifier: 
+  abilityType: 2
   abilityName: HOT
   abilityDescription: HOT
   abilityDataDescription: HOT

@@ -12,16 +12,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36cb058771941e84fa96bec79835c653, type: 3}
   m_Name: Howl
   m_EditorClassIdentifier: 
+  abilityType: 3
   abilityName: Howl
   abilityDescription: Aullido que sube el ataque de todas las unidad aliadas
   abilityDataDescription: 
   isTargetingEnemies: 0
   isOnArea: 1
+  isSelfCast: 0
   usesMana: 0
   manaCost: 0
   charges: 0
   chargeAmount: 0
+  showDamageNumbers: 0
   animtrigger: 1
+  prefabVFX: {fileID: 0}
+  timeToStartVFX: 0
+  timeToDestroyVFX: 0
+  areaBUT: 0
+  displacement: {x: 0, y: 0, z: 0}
+  rotation: {x: 0, y: 0, z: 0}
   changeAmount: 1.25
   changingAttackStat: 1
   changingMagicPowerStat: 0

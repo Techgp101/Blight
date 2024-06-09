@@ -84,6 +84,8 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private float cameraRotationSpeed;
     [SerializeField] private float cameraRotationLimit;
 
+    [SerializeField] private CameraShake shakeCam;
+
     [SerializeField] private DataControllerSO dataCtrlSO;
 
     [SerializeField] private GameManagerSO gmSO;
@@ -600,6 +602,9 @@ public class CombatManager : MonoBehaviour
             playableUnits[i].transform.position += playableUnits[i].Reposition;
 
             playableUnits[i].InitializeOgPostiion();
+
+            alliesArrowsArray[i].rectTransform.localScale /= playableUnits[i].ScaleFact;
+            alliesArrowsArray[i].rectTransform.position -= playableUnits[i].Reposition;
         }
         for(int i = 0; i < maxEnemyUnits; i++)
         {
@@ -1209,6 +1214,11 @@ public class CombatManager : MonoBehaviour
             yield return new WaitForSeconds(unitsList[usedAbilityIndex].Ability2AnimationTimer);
         }
 
+        if(unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.OFFENSIVE)
+        {
+            StartCoroutine(shakeCam.ShakeCamera());
+        }
+
         // AQUI SE RECIBE EL HIT
 
         float[] auxHPArray2 = new float[4];
@@ -1404,7 +1414,7 @@ public class CombatManager : MonoBehaviour
         enemyUnit.CurrentHP = rebirthUnit.BaseHealth;
         enemyUnit.MaxHP = rebirthUnit.BaseHealth;
 
-        yield return new WaitForSeconds(1.25f);
+        enemyUnit.AbilitiesList = rebirthUnit.AbilitiesList;
 
         enemyUnit.InitialAttack = rebirthUnit.BaseAttack;
         enemyUnit.CurrentAttack = rebirthUnit.BaseAttack;
@@ -1425,12 +1435,13 @@ public class CombatManager : MonoBehaviour
 
         enemyUnit.GivenExp = rebirthUnit.GivenEXP;
 
-        enemyUnit.AbilitiesList = rebirthUnit.AbilitiesList;
 
         enemyUnit.GetComponent<SpriteRenderer>().material = rebirthUnit.Material;
         enemyUnit.GetComponent<SpriteRenderer>().sprite = rebirthUnit.Sprite;
 
         enemyUnit.UnitIcon = rebirthUnit.HudIcon;
+
+        yield return new WaitForSeconds(1.25f);
 
         enemyUnit.AnimOverrideController = rebirthUnit.AnimOvController;
 
@@ -1825,6 +1836,11 @@ public class CombatManager : MonoBehaviour
             yield return new WaitForSeconds(unitsList[unitsListIndex].Ability2AnimationTimer);
         }
 
+        if (unitsList[unitsListIndex].AbilitiesList[usedAbilityIndex].abilityType == AbilitySO.AbilityType.OFFENSIVE)
+        {
+            StartCoroutine(shakeCam.ShakeCamera());
+        }
+
         // AQUI SE RECIBE EL HIT
 
         float[] auxHPArray = new float[4];
@@ -1893,6 +1909,8 @@ public class CombatManager : MonoBehaviour
                 {
                     if (playableUnits[i].CurrentHP > 0)
                     {
+                        Animator auxAnim = playersDamageTexts[i].GetComponent<Animator>();
+                        auxAnim.SetTrigger("textTrigger");
                         playersDamageTexts[i].enabled = true;
                         playersDamageTexts[i].color= Color.red;
                     }
@@ -1900,6 +1918,8 @@ public class CombatManager : MonoBehaviour
             }
             else
             {
+                Animator auxAnim = playersDamageTexts[targetIndex].GetComponent<Animator>();
+                auxAnim.SetTrigger("textTrigger");
                 playersDamageTexts[targetIndex].enabled = true;
                 playersDamageTexts[targetIndex].color = Color.red;
             }
@@ -1912,6 +1932,8 @@ public class CombatManager : MonoBehaviour
                 {
                     if (enemyUnits[i].CurrentHP > 0)
                     {
+                        Animator auxAnim = enemiesDamageTexts[i].GetComponent<Animator>();
+                        auxAnim.SetTrigger("textTrigger");
                         enemiesDamageTexts[i].enabled = true;
                         enemiesDamageTexts[i].color = Color.green;
                     }
@@ -1919,6 +1941,8 @@ public class CombatManager : MonoBehaviour
             }
             else
             {
+                Animator auxAnim = enemiesDamageTexts[targetIndex].GetComponent<Animator>();
+                auxAnim.SetTrigger("textTrigger");
                 enemiesDamageTexts[targetIndex].enabled = true;
                 enemiesDamageTexts[targetIndex].color = Color.green;
             }
@@ -1941,6 +1965,8 @@ public class CombatManager : MonoBehaviour
                 {
                     if (enemyUnits[i].CurrentHP > 0)
                     {
+                        Animator auxAnim = enemiesDamageTexts[i].GetComponent<Animator>();
+                        auxAnim.SetTrigger("textTrigger");
                         enemiesDamageTexts[i].enabled = true;
                         enemiesDamageTexts[i].color = Color.red;
                     }
@@ -1948,6 +1974,8 @@ public class CombatManager : MonoBehaviour
             }
             else
             {
+                Animator auxAnim = enemiesDamageTexts[targetIndex].GetComponent<Animator>();
+                auxAnim.SetTrigger("textTrigger");
                 enemiesDamageTexts[targetIndex].enabled = true;
                 enemiesDamageTexts[targetIndex].color = Color.red;
             }
@@ -1960,6 +1988,8 @@ public class CombatManager : MonoBehaviour
                 {
                     if (playableUnits[i].CurrentHP > 0)
                     {
+                        Animator auxAnim = playersDamageTexts[i].GetComponent<Animator>();
+                        auxAnim.SetTrigger("textTrigger");
                         playersDamageTexts[i].enabled = true;
                         playersDamageTexts[i].color = Color.green;
                     }
@@ -1967,11 +1997,13 @@ public class CombatManager : MonoBehaviour
             }
             else
             {
+                Animator auxAnim = playersDamageTexts[targetIndex].GetComponent<Animator>();
+                auxAnim.SetTrigger("textTrigger");
                 playersDamageTexts[targetIndex].enabled = true;
                 playersDamageTexts[targetIndex].color = Color.green;
             }
         }
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(1.75f);
         for (int i = 0; i < 4; i++)
         {
             playersDamageTexts[i].enabled = false;

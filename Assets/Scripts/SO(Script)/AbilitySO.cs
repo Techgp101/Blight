@@ -8,8 +8,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "New Ability", menuName = "Ability")]
 public abstract class AbilitySO : ScriptableObject
 {
-    //public enum AbilityType { OFFENSIVE, HEALING, STATUS, STAT }
-    //public AbilityType abilityType;
+    public enum AbilityType { OFFENSIVE, HEALING, STATUS, STAT }
+    public AbilityType abilityType;
     [SerializeField] protected string abilityName;
     [SerializeField] protected string abilityDescription;
     [SerializeField] private string abilityDataDescription;
