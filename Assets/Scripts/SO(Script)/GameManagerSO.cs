@@ -12,6 +12,8 @@ public class GameManagerSO : ScriptableObject
 
     public event Action<ItemSO> ItemObtained;
 
+    public event Action<int> TalkIndex;
+
     public void EndOfInteraction()
     {
         InteractionEnded?.Invoke();
@@ -26,6 +28,11 @@ public class GameManagerSO : ScriptableObject
     public void ObtainItem(ItemSO item)
     {
         ItemObtained?.Invoke(item);
+    }
+
+    public void IndexTalk(int index)
+    {
+        TalkIndex?.Invoke(index);
     }
 
 }

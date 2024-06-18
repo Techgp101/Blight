@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: WildMan
   m_EditorClassIdentifier: 
   unitName: Wild Man
-  sprite: {fileID: 21300000, guid: 581921c7c1e2b5c46b65b7574f4501d6, type: 3}
-  hudIcon: {fileID: 21300000, guid: 581921c7c1e2b5c46b65b7574f4501d6, type: 3}
+  sprite: {fileID: 21300000, guid: 0c72b49d2a8bee444b88fb6363bc834c, type: 3}
+  hudIcon: {fileID: 21300000, guid: 0c72b49d2a8bee444b88fb6363bc834c, type: 3}
   material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
   baseHealth: 8000
   baseAttack: 10
