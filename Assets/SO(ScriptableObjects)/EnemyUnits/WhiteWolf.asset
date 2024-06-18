@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: WhiteWolf
   m_EditorClassIdentifier: 
   unitName: White Wolf
-  sprite: {fileID: 21300000, guid: cda686ae5e980bc439737f082e6207e7, type: 3}
-  hudIcon: {fileID: 21300000, guid: bdff04157d02d5b4098d20bb6f853c36, type: 3}
+  sprite: {fileID: 21300000, guid: 3baf2416830509e4ea96ba0af26d5ac0, type: 3}
+  hudIcon: {fileID: 21300000, guid: 3baf2416830509e4ea96ba0af26d5ac0, type: 3}
   material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
   baseHealth: 5000
   baseAttack: 50
@@ -32,6 +32,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ab71cf91203377a419f3910bb62bb558, type: 2}
   scaleFactor: 0
   reposicionamiento: {x: 0, y: 0, z: 0}
-  unitID: 98
+  unitID: 99
   description: Epicardo white wolf
   givenEXP: 50

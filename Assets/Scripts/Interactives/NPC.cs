@@ -16,12 +16,22 @@ public class NPC : Interactive
     //[SerializeField] private string textToSay;
     [SerializeField] private string npcName;
     [SerializeField] private List<string> phraseList = new List<string>();
+    [SerializeField] private List<string> distinctPhraseList = new List<string>();
+    [SerializeField, Range(0,3)] private int exclusivePhraseIndex;
+    [SerializeField] private int indexToExclsuive;
+
     [SerializeField] private float textSpeed;
     [SerializeField] private float timeToRead;
 
     private void OnEnable()
     {
         gmSO.InteractionEnded += GmSO_InteractionEnded;
+        gmSO.TalkIndex += GmSO_TalkIndex;
+    }
+
+    private void GmSO_TalkIndex(int obj)
+    {
+        indexToExclsuive = obj;
     }
 
     private void GmSO_InteractionEnded()
@@ -44,16 +54,33 @@ public class NPC : Interactive
 
     IEnumerator TextCorrutine()
     {
-        for(int i = 0; i < phraseList.Count; i++)
+        if(indexToExclsuive == exclusivePhraseIndex)
         {
-            canvasText.text = string.Empty;
-            char[] caracteresSeparados = phraseList[i].ToCharArray();
-            for(int j = 0; j < caracteresSeparados.Length; j++)
+            for (int i = 0; i < distinctPhraseList.Count; i++)
             {
-                canvasText.text += caracteresSeparados[j];
-                yield return new WaitForSeconds(textSpeed);
+                canvasText.text = string.Empty;
+                char[] caracteresSeparados = distinctPhraseList[i].ToCharArray();
+                for (int j = 0; j < caracteresSeparados.Length; j++)
+                {
+                    canvasText.text += caracteresSeparados[j];
+                    yield return new WaitForSeconds(textSpeed);
+                }
+                yield return new WaitForSeconds(timeToRead);
             }
-            yield return new WaitForSeconds(timeToRead);
+        }
+        else
+        {
+            for(int i = 0; i < phraseList.Count; i++)
+            {
+                canvasText.text = string.Empty;
+                char[] caracteresSeparados = phraseList[i].ToCharArray();
+                for(int j = 0; j < caracteresSeparados.Length; j++)
+                {
+                    canvasText.text += caracteresSeparados[j];
+                    yield return new WaitForSeconds(textSpeed);
+                }
+                yield return new WaitForSeconds(timeToRead);
+            }
         }
         textCanvas.SetActive(false);
         gmSO.EndOfInteraction();

@@ -8,9 +8,14 @@ public class SceneTransition : MonoBehaviour
     [SerializeField] private Animator animator;
 
     private string sceneToLoad;
+
+    private void Awake()
+    {
+        animator = GetComponent<Animator>();
+    }
     void Update()
     {
-        
+
     }
 
     public void FadeToScene(string sceneName)

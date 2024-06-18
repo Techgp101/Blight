@@ -25,11 +25,12 @@ MonoBehaviour:
   chargeAmount: 70
   showDamageNumbers: 1
   animtrigger: 1
-  prefabVFX: {fileID: 0}
+  prefabVFX: {fileID: 8129212358175373851, guid: 2d92818e74cadcf478442841413875bd,
+    type: 3}
   timeToStartVFX: 0
-  timeToDestroyVFX: 0
+  timeToDestroyVFX: 3
   areaBUT: 0
-  displacement: {x: 0, y: 0, z: 0}
+  displacement: {x: 0, y: -10, z: 0}
   rotation: {x: 0, y: 0, z: 0}
   isAnItem: 0
   healType: 0

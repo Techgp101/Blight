@@ -71,6 +71,7 @@ public class PlayerController : MonoBehaviour
             animOverrsIndex = animOverrides.Count - 1;
         }
         UpdateAnimator();
+        gmSO.IndexTalk(animOverrsIndex);
     }
 
     private void NextIndex_started(InputAction.CallbackContext obj)
@@ -81,6 +82,7 @@ public class PlayerController : MonoBehaviour
             animOverrsIndex = 0;
         }
         UpdateAnimator();
+        gmSO.IndexTalk(animOverrsIndex);
     }
 
     private void Move_performed(InputAction.CallbackContext ctx)

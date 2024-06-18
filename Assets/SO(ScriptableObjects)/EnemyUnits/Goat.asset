@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Goat
   m_EditorClassIdentifier: 
   unitName: Goat
-  sprite: {fileID: 21300000, guid: 65f658ed519e6d8439ea043cbae1660d, type: 3}
-  hudIcon: {fileID: 21300000, guid: 65f658ed519e6d8439ea043cbae1660d, type: 3}
+  sprite: {fileID: 21300000, guid: 9213f2cc02bf7cc4d97b3b594a5fbee0, type: 3}
+  hudIcon: {fileID: 21300000, guid: 9213f2cc02bf7cc4d97b3b594a5fbee0, type: 3}
   material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
   baseHealth: 3000
   baseAttack: 30

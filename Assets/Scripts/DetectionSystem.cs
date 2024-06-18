@@ -87,7 +87,7 @@ public class DetectionSystem : MonoBehaviour
         else if(currentInteractive != null)
         {
             currentInteractive.ChangeIconState(false);
-            //currentInteractive = null;
+            currentInteractive = null;
         }
     }
 

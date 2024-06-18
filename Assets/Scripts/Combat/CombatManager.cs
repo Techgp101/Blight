@@ -24,6 +24,7 @@ public class CombatManager : MonoBehaviour
 
     [SerializeField] List<EnemyUnitSO> enemiesList;
     [SerializeField] List<PlayableUnitSO> charactersList;
+    [SerializeField] List<PlayableUnitSO> permaCharactersList;
 
     [SerializeField] EnemyUnitSO rebirthUnit;
 
@@ -111,7 +112,7 @@ public class CombatManager : MonoBehaviour
         currentZone = 99;
 
         maxEnemyUnits = Random.Range(2, 5);
-        //maxEnemyUnits = 4;
+        //maxEnemyUnits = 1;
         maxPlayerUnits = 4;
 
         aliveUnits = maxEnemyUnits + maxPlayerUnits;
@@ -233,7 +234,8 @@ public class CombatManager : MonoBehaviour
         }
         if (combatEnded)
         {
-            ReturnToPrevScene();
+            
+            StartCoroutine(ReturnToPrevScene());
         }
     }
     private void MenuBack_started(InputAction.CallbackContext ctx)
@@ -526,7 +528,7 @@ public class CombatManager : MonoBehaviour
             playableUnits[i].UnitName = charactersList[i].UnitName;
 
             playableUnits[i].CurrentHP = charactersList[i].BaseHealth;
-            playableUnits[i].MaxHP = charactersList[i].BaseHealth;
+            playableUnits[i].MaxHP = permaCharactersList[i].BaseHealth;
 
             playableUnits[i].CurrentAttack = charactersList[i].BaseAttack;
             playableUnits[i].InitialAttack = charactersList[i].BaseAttack;
@@ -548,7 +550,7 @@ public class CombatManager : MonoBehaviour
             playableUnits[i].AbilitiesList = charactersList[i].AbilitiesList;
 
             playableUnits[i].CurrentUnitMana = charactersList[i].Mana;
-            playableUnits[i].InitialUnitMana = charactersList[i].Mana;
+            playableUnits[i].InitialUnitMana = permaCharactersList[i].Mana;
 
             playableUnits[i].UnitLevel = charactersList[i].CharacterLevel;
 
@@ -1663,12 +1665,16 @@ public class CombatManager : MonoBehaviour
         StartCoroutine(SetExperiencePanel());
     }
 
-    void ReturnToPrevScene()
+    IEnumerator ReturnToPrevScene()
     {
         //get previous scene and send the player
         //Scene auxScene = SceneManager.GetSceneByBuildIndex(currentZone);
         //auxScene.
         //SceneManager.LoadScene(currentZone);
+        CarryOnCharacterStats();
+        yield return new WaitForEndOfFrame();
+        yield return new WaitForEndOfFrame();
+        yield return new WaitForEndOfFrame();
         sceneTr.FadeToScene("SnowWorld");
     }
 
@@ -1681,6 +1687,17 @@ public class CombatManager : MonoBehaviour
             {
                 cameraRotationSpeed *= -1;
             }
+        }
+    }
+
+    void CarryOnCharacterStats()
+    {
+        for(int i = 0; i < charactersList.Count; i++)
+        {
+            //Debug.Log(i + " " + charactersList[i].BaseHealth);
+            charactersList[i].BaseHealth = playableUnits[i].CurrentHP;
+            charactersList[i].Mana = playableUnits[i].CurrentUnitMana;
+            //Debug.Log(i + " " + charactersList[i].BaseHealth);
         }
     }
 
@@ -2155,7 +2172,7 @@ public class CombatManager : MonoBehaviour
         {
             eventText.text = "You fled successfully";
             yield return new WaitForSeconds(3f);
-            ReturnToPrevScene();
+            StartCoroutine(ReturnToPrevScene());
         }
         else
         {

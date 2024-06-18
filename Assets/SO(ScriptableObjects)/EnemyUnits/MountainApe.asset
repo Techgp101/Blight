@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: MountainApe
   m_EditorClassIdentifier: 
   unitName: MountainApe
-  sprite: {fileID: 21300000, guid: e7845c27336729142b44bd552a546842, type: 3}
-  hudIcon: {fileID: 21300000, guid: e7845c27336729142b44bd552a546842, type: 3}
+  sprite: {fileID: 21300000, guid: 26ce1d4f2cffebc489cb8c1d9ae2b331, type: 3}
+  hudIcon: {fileID: 21300000, guid: 26ce1d4f2cffebc489cb8c1d9ae2b331, type: 3}
   material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
   baseHealth: 5000
   baseAttack: 20

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Ghoul
   m_EditorClassIdentifier: 
   unitName: Ghoul
-  sprite: {fileID: 21300000, guid: 7f758ef9e777498458b694c981999c3d, type: 3}
-  hudIcon: {fileID: 21300000, guid: 1c0f34f78e5985543b24b56edae95a5b, type: 3}
+  sprite: {fileID: 21300000, guid: 70aff9869f2114c4ca5c0623bf7c7611, type: 3}
+  hudIcon: {fileID: 21300000, guid: 70aff9869f2114c4ca5c0623bf7c7611, type: 3}
   material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
   baseHealth: 7000
   baseAttack: 10
