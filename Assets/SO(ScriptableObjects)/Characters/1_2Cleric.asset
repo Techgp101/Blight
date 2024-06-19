@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83111ffd5bcc00f4b9254382576f286f, type: 3}
   m_Name: 1_2Cleric
   m_EditorClassIdentifier: 
-  unitName: Cleric
+  unitName: Lotharel
   sprite: {fileID: 21300000, guid: 2bf76023d86a2174da6b77f16972201b, type: 3}
   hudIcon: {fileID: 21300000, guid: 2bf76023d86a2174da6b77f16972201b, type: 3}
   material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}

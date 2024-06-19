@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83111ffd5bcc00f4b9254382576f286f, type: 3}
   m_Name: 0_3Barbarian
   m_EditorClassIdentifier: 
-  unitName: Barbarian
+  unitName: Brenna
   sprite: {fileID: 21300000, guid: 32a1c86ece9aa3641be6247c3a4d6c50, type: 3}
   hudIcon: {fileID: 21300000, guid: 32a1c86ece9aa3641be6247c3a4d6c50, type: 3}
   material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}

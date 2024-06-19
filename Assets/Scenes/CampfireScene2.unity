@@ -2222,6 +2222,22 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 82e070e5ddccda146a7995dd42a289f2, type: 2}
     - {fileID: 11400000, guid: 3228b4613257af243b0e682bf1bd5a8e, type: 2}
     - {fileID: 11400000, guid: e6e2a0a0edba1da418bb29bffa97714d, type: 2}
+    - {fileID: 11400000, guid: a656979fd3f98de47ae83a47ae9c89f9, type: 2}
+    - {fileID: 11400000, guid: 51a780f1d9b968d499b330af010c956b, type: 2}
+    - {fileID: 11400000, guid: 74fbb871f1ebe5a45a426e2d1018da41, type: 2}
+    - {fileID: 11400000, guid: 9608423332ae55c4a9978245a310dcc3, type: 2}
+    - {fileID: 11400000, guid: 863734349bab6ad4fa4ed0a3ef224739, type: 2}
+    - {fileID: 11400000, guid: 1cca2d657e507f443a8062aac1bd7924, type: 2}
+    - {fileID: 11400000, guid: 448480b7aab86b345b689f3443a5979d, type: 2}
+    - {fileID: 11400000, guid: 1eff755b34ace5049933ea7e7bbf0605, type: 2}
+    - {fileID: 11400000, guid: ee13e1df6f795fd4189167149010d572, type: 2}
+    - {fileID: 11400000, guid: 366b009b9ffa9d9499531e0b70eb4173, type: 2}
+    - {fileID: 11400000, guid: 88751de34d9a8074bb904748af2881af, type: 2}
+    - {fileID: 11400000, guid: 728e87d69899e2245999fb30df44d919, type: 2}
+    - {fileID: 11400000, guid: 16b2557b87aec4d49b3b0d7ba37c62c0, type: 2}
+    - {fileID: 11400000, guid: c0e6a0cf2c9c41b42887fb0e629a0a3f, type: 2}
+    - {fileID: 11400000, guid: 737cc4b5ec9ef534d8f833b1b10411ca, type: 2}
+    - {fileID: 11400000, guid: 45d528ba8cf446c4ba1055b93800ef85, type: 2}
     m_Events:
     - m_PersistentCalls:
         m_Calls:
@@ -2645,6 +2661,234 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183966221}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeLongTextCheat
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: I told you guys, we can't be sleeping in the woods
+              like this
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183966221}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeLongTextCheat
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: One day I'm gonna wake up with one less leg...
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183966221}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeLongTextCheat
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: That can't be good for my back
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183966221}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeLongTextCheat
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Alright alright...
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183966221}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeLongTextCheat
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Let's move to the nearest town
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183966221}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeLongTextCheat
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Maybe they even have some job to offer us
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183966221}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeLongTextCheat
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Easy money, easy food
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183966221}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeLongTextCheat
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: In the night it is written that a detrimental fight
+              is upon us...
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183966221}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeLongTextCheat
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: ...
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183966221}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeLongTextCheat
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Anyways, I'll lead the way
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183966221}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeLongTextCheat
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Someone please keep Kelsian entertained. I'm in no
+              mood
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183966221}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeLongTextCheat
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Not me, bye!
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183966221}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeLongTextCheat
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Very well, let's go.
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183966221}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeLongTextCheat
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: The walk to the village is not very long
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183966221}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeLongTextCheat
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: ...buried in the ground we are stepping on and the
+              choices we made, the superior one has decided...
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 183966221}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeLongTextCheat
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Maybe the walk is gonna be longer than i first thought...
             m_BoolArgument: 0
           m_CallState: 2
 --- !u!114 &183966221
@@ -3276,6 +3520,7 @@ MonoBehaviour:
   m_Events:
     m_Signals:
     - {fileID: 11400000, guid: f623f3a93d0777740be9ab532acf7eb5, type: 2}
+    - {fileID: 11400000, guid: eb3ed96c43b65d349a039a9d5b394127, type: 2}
     m_Events:
     - m_PersistentCalls:
         m_Calls:
@@ -3289,6 +3534,20 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: CombatScene
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 260317647}
+          m_TargetAssemblyTypeName: SceneTransition, Assembly-CSharp
+          m_MethodName: FadeToScene
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: ForestWorld
             m_BoolArgument: 0
           m_CallState: 2
 --- !u!1001 &267362449
@@ -11801,6 +12060,10 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d2282ee4446aeb64a9f5714eb9887e1d, type: 2}
     - {fileID: 11400000, guid: 3d459b8f6acb52f499a06d5638923ca9, type: 2}
     - {fileID: 11400000, guid: 6bb8597f7076b9741930efcd9e03e864, type: 2}
+    - {fileID: 11400000, guid: dba44d335919fd447b2f67e45afb01fb, type: 2}
+    - {fileID: 11400000, guid: f946933106cfc284fbc926c4879a75c7, type: 2}
+    - {fileID: 11400000, guid: ae7931912abda5842ab2ec67bd86e0ff, type: 2}
+    - {fileID: 11400000, guid: 7b82bd7e4d5201341a16cbc730752dd9, type: 2}
     m_Events:
     - m_PersistentCalls:
         m_Calls:
@@ -11856,6 +12119,62 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: Brenna
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 955905252}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeNameText
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Lotharel
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 955905252}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeNameText
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Ballister
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 955905252}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeNameText
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Brenna
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 955905252}
+          m_TargetAssemblyTypeName: TimeLineTextScript, Assembly-CSharp
+          m_MethodName: ChangeNameText
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Kelsian
             m_BoolArgument: 0
           m_CallState: 2
 --- !u!114 &955905252
@@ -14516,6 +14835,14 @@ PlayableDirector:
     value: {fileID: 6706587283752686463}
   - key: {fileID: -6561924311718060677, guid: 79fa156c579bfb74c89a2b0adbebead3, type: 2}
     value: {fileID: 1120407989}
+  - key: {fileID: 7693858409213412543, guid: 79fa156c579bfb74c89a2b0adbebead3, type: 2}
+    value: {fileID: 183966220}
+  - key: {fileID: 6603817947225142363, guid: 79fa156c579bfb74c89a2b0adbebead3, type: 2}
+    value: {fileID: 955905251}
+  - key: {fileID: 1712730828968461004, guid: 79fa156c579bfb74c89a2b0adbebead3, type: 2}
+    value: {fileID: 929281177}
+  - key: {fileID: 5177197549037866231, guid: 79fa156c579bfb74c89a2b0adbebead3, type: 2}
+    value: {fileID: 260317650}
   m_ExposedReferences:
     m_References: []
 --- !u!4 &1167794003
@@ -14591,6 +14918,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 364cf621bf08b014e8a2d7cd0e85d03b, type: 2}
     - {fileID: 11400000, guid: 97963fea9c47feb4b950830c2bafd508, type: 2}
     - {fileID: 11400000, guid: 520d736189423fc488ed5e143f1ddbdb, type: 2}
+    - {fileID: 11400000, guid: 20ef1707affa8174fb70c829027836ed, type: 2}
+    - {fileID: 11400000, guid: af004b9fed4059c44bb4ae2badb46854, type: 2}
     m_Events:
     - m_PersistentCalls:
         m_Calls:
@@ -14786,6 +15115,58 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 6706587281708793938}
+          m_TargetAssemblyTypeName: UnityEngine.SpriteRenderer, UnityEngine
+          m_MethodName: set_flipX
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 6706587281708793949}
+          m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
+          m_MethodName: SetTrigger
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: goIdle
+            m_BoolArgument: 1
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 6706587281708793938}
+          m_TargetAssemblyTypeName: UnityEngine.SpriteRenderer, UnityEngine
+          m_MethodName: set_flipX
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 6706587281708793949}
+          m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
+          m_MethodName: SetTrigger
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: goLeft
             m_BoolArgument: 0
           m_CallState: 2
 --- !u!1001 &1182613357
@@ -24540,6 +24921,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 1ff93eaa54f93c84589aef2bde2451f9, type: 2}
     - {fileID: 11400000, guid: 97963fea9c47feb4b950830c2bafd508, type: 2}
     - {fileID: 11400000, guid: 520d736189423fc488ed5e143f1ddbdb, type: 2}
+    - {fileID: 11400000, guid: 20ef1707affa8174fb70c829027836ed, type: 2}
+    - {fileID: 11400000, guid: af004b9fed4059c44bb4ae2badb46854, type: 2}
     m_Events:
     - m_PersistentCalls:
         m_Calls:
@@ -24709,6 +25092,58 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 6706587282112756758}
+          m_TargetAssemblyTypeName: UnityEngine.SpriteRenderer, UnityEngine
+          m_MethodName: set_flipX
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 6706587282112756761}
+          m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
+          m_MethodName: SetTrigger
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: goIdle
+            m_BoolArgument: 1
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 6706587282112756758}
+          m_TargetAssemblyTypeName: UnityEngine.SpriteRenderer, UnityEngine
+          m_MethodName: set_flipX
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 6706587282112756761}
+          m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
+          m_MethodName: SetTrigger
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: goLeft
             m_BoolArgument: 0
           m_CallState: 2
 --- !u!114 &6706587283312448431
@@ -24955,6 +25390,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: e1a642113d6cfdf4e8bd109cb839313f, type: 2}
     - {fileID: 11400000, guid: 97963fea9c47feb4b950830c2bafd508, type: 2}
     - {fileID: 11400000, guid: 20ef1707affa8174fb70c829027836ed, type: 2}
+    - {fileID: 11400000, guid: 520d736189423fc488ed5e143f1ddbdb, type: 2}
     m_Events:
     - m_PersistentCalls:
         m_Calls:
@@ -25111,6 +25547,32 @@ MonoBehaviour:
             m_FloatArgument: 0
             m_StringArgument: goIdle
             m_BoolArgument: 1
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 6706587283312448439}
+          m_TargetAssemblyTypeName: UnityEngine.SpriteRenderer, UnityEngine
+          m_MethodName: set_flipX
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 6706587283312448440}
+          m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
+          m_MethodName: SetTrigger
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: goIdle
+            m_BoolArgument: 0
           m_CallState: 2
 --- !u!114 &6706587283752686440
 MonoBehaviour:
