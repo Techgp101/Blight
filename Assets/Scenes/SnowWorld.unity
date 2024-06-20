@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.6603774, g: 0.6603774, b: 0.6603774, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: d4e34faecb9b9564e941b0a4236003c7, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
+  m_IndirectSpecularColor: {r: 0.079334185, g: 0.13543162, b: 0.16916148, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -2973,7 +2973,8 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 95105585}
-  m_LocalRotation: {x: 0.15270522, y: -0.000000008495472, z: 0.0000000013126985, w: 0.9882718}
+  m_LocalRotation: {x: 0.15270524, y: 0.0000000074435946, z: -0.0000000011501652,
+    w: 0.9882718}
   m_LocalPosition: {x: -89.5, y: 13.852928, z: -52.9907}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -65468,17 +65469,17 @@ PrefabInstance:
     - target: {fileID: 383619958154833535, guid: e1cfeeb166792ea44997c42264c449b6,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0.000000014901161
       objectReference: {fileID: 0}
     - target: {fileID: 383619958154833535, guid: e1cfeeb166792ea44997c42264c449b6,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: 4.3236525e-12
+      value: -0.000000007025548
       objectReference: {fileID: 0}
     - target: {fileID: 383619958154833535, guid: e1cfeeb166792ea44997c42264c449b6,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: -1.3686829e-12
+      value: 0.0000000022242448
       objectReference: {fileID: 0}
     - target: {fileID: 383619958154833535, guid: e1cfeeb166792ea44997c42264c449b6,
         type: 3}
