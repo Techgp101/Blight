@@ -38,6 +38,10 @@ public class PlayerController : MonoBehaviour
 
     private MyControlls controlls;
 
+    [SerializeField] SceneTransition sceneTrans;
+
+    [SerializeField] private GameObject Cam1, Cam2;
+
     public DataControllerSO DataCtrlSO { get => dataCtrlSO; set => dataCtrlSO = value; }
     //public bool CanMove { get => canMove; set => canMove = value; }
 
@@ -173,7 +177,21 @@ public class PlayerController : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-
+        if(other.CompareTag("LoadCastle"))
+        {
+            sceneTrans.FadeToScene("CastleScene");
+        }
+        if(other.CompareTag("CameraChange"))
+        {
+            if(Cam2.activeSelf)
+            {
+                Cam2.SetActive(false);
+            }
+            else
+            {
+                Cam2.SetActive(true);
+            }
+        }
     }
 
     private void OnTriggerExit(Collider other)
@@ -204,5 +222,7 @@ public class PlayerController : MonoBehaviour
 
         controlls.GameplayOoCMenu.OpenMenu.started -= OpenMenu_started;
     }
+
+
 
 }
