@@ -20,11 +20,11 @@ RenderSettings:
   m_FogDensity: 0.005
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientSkyColor: {r: 0.5660378, g: 0.5171112, b: 0.47792813, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
-  m_AmbientMode: 0
+  m_AmbientMode: 3
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 2100000, guid: a59fe87939f259d40a7ee37624c9568b, type: 2}
   m_HaloStrength: 0.5
@@ -18314,7 +18314,7 @@ PlayableDirector:
   - key: {fileID: -8316848547382528113, guid: 6b6944f54dcab114798c3f3c6c3beb5c, type: 2}
     value: {fileID: 525215395}
   - key: {fileID: 2425884740996763444, guid: 6b6944f54dcab114798c3f3c6c3beb5c, type: 2}
-    value: {fileID: 1094053906}
+    value: {fileID: 1484010208}
   m_ExposedReferences:
     m_References: []
 --- !u!4 &1737931375 stripped

@@ -9,6 +9,7 @@ TagManager:
   - cameraCull
   - LoadCastle
   - CameraChange
+  - LoadWindmill
   layers:
   - Default
   - TransparentFX

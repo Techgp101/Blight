@@ -192,6 +192,10 @@ public class PlayerController : MonoBehaviour
                 Cam2.SetActive(true);
             }
         }
+        if (other.CompareTag("LoadWindmill"))
+        {
+            sceneTrans.FadeToScene("MolinoScene");
+        }
     }
 
     private void OnTriggerExit(Collider other)
