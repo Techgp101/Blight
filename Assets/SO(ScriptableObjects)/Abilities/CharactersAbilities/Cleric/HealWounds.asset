@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac725ccd6a613ec4d94fd218e442d65e, type: 3}
+  m_Name: HealWounds
+  m_EditorClassIdentifier: 
+  abilityType: 1
+  abilityName: Heal Wounds
+  abilityDescription: Heal a lot to one of the team members
+  abilityDataDescription: 'Heal Power : 100'
+  isTargetingEnemies: 0
+  isOnArea: 0
+  isSelfCast: 0
+  usesMana: 1
+  manaCost: 5
+  charges: 1
+  chargeAmount: 10
+  showDamageNumbers: 1
+  animtrigger: 1
+  prefabVFX: {fileID: 6885346218866637612, guid: a101987faed6b2c4aaa57a6e745632ff,
+    type: 3}
+  timeToStartVFX: 0.8
+  timeToDestroyVFX: 3
+  areaBUT: 0
+  displacement: {x: 0, y: 0, z: 0}
+  rotation: {x: 0, y: 0, z: 0}
+  isAnItem: 0
+  healType: 0
+  statusToHealType: 0
+  healingPower: 100

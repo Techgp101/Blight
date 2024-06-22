@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac725ccd6a613ec4d94fd218e442d65e, type: 3}
+  m_Name: GrantMana
+  m_EditorClassIdentifier: 
+  abilityType: 1
+  abilityName: Grant Mana
+  abilityDescription: Provide some extra mana to one of your team members.
+  abilityDataDescription: 'Mana : 20'
+  isTargetingEnemies: 0
+  isOnArea: 0
+  isSelfCast: 0
+  usesMana: 1
+  manaCost: 5
+  charges: 1
+  chargeAmount: 10
+  showDamageNumbers: 0
+  animtrigger: 1
+  prefabVFX: {fileID: 1108562662857959473, guid: 02c358d89441ff740acff379669dd32d,
+    type: 3}
+  timeToStartVFX: 0
+  timeToDestroyVFX: 3.5
+  areaBUT: 0
+  displacement: {x: 0, y: -6, z: 0}
+  rotation: {x: 0, y: 0, z: 0}
+  isAnItem: 0
+  healType: 1
+  statusToHealType: 0
+  healingPower: 20

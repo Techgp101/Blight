@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36cb058771941e84fa96bec79835c653, type: 3}
+  m_Name: WisdomImpulse
+  m_EditorClassIdentifier: 
+  abilityType: 3
+  abilityName: Wisdom Income
+  abilityDescription: Increase one of your team members Magic Power.
+  abilityDataDescription: +MagPow
+  isTargetingEnemies: 0
+  isOnArea: 0
+  isSelfCast: 0
+  usesMana: 1
+  manaCost: 5
+  charges: 1
+  chargeAmount: 10
+  showDamageNumbers: 0
+  animtrigger: 1
+  prefabVFX: {fileID: 4606296231680342098, guid: 54fbec9758f032c47974722d5cc3bb0b,
+    type: 3}
+  timeToStartVFX: 0
+  timeToDestroyVFX: 2.75
+  areaBUT: 0
+  displacement: {x: 0, y: -8, z: 0}
+  rotation: {x: 0, y: 0, z: 0}
+  changeAmount: 1.3
+  changingAttackStat: 0
+  changingMagicPowerStat: 1
+  changingDefenseStat: 0
+  changingSpeedStat: 0

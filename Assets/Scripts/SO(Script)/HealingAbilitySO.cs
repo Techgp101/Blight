@@ -88,7 +88,7 @@ public class HealingAbilitySO : AbilitySO
                     }
                     else
                     {
-                        targets[i].GetComponent<PlayableUnit>().CurrentUnitMana += (healingPower * caster.GetComponent<Unit>().CurrentMagicPower);
+                        targets[i].GetComponent<PlayableUnit>().CurrentUnitMana += (healingPower);
                     }
 
                     if (targets[i].GetComponent<PlayableUnit>().CurrentUnitMana > targets[i].GetComponent<PlayableUnit>().InitialUnitMana)

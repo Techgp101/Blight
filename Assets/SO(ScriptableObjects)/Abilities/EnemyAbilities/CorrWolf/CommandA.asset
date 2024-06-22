@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77b3937ad11f65548a82aa74695e098c, type: 3}
+  m_Name: CommandA
+  m_EditorClassIdentifier: 
+  abilityType: 0
+  abilityName: Command A
+  abilityDescription: Command A
+  abilityDataDescription: Command A
+  isTargetingEnemies: 1
+  isOnArea: 0
+  isSelfCast: 0
+  usesMana: 0
+  manaCost: 0
+  charges: 0
+  chargeAmount: 0
+  showDamageNumbers: 1
+  animtrigger: 0
+  prefabVFX: {fileID: 9089139556162913648, guid: ef197640b7ab37544b95975ae2c6f9eb,
+    type: 3}
+  timeToStartVFX: 0.75
+  timeToDestroyVFX: 3
+  areaBUT: 0
+  displacement: {x: 0, y: 0, z: -0.5}
+  rotation: {x: 0, y: 0, z: 0}
+  abilityDamage: 100
+  magicAttack: 1

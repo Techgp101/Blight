@@ -21,16 +21,16 @@ MonoBehaviour:
   baseMagicPower: 20
   baseDefense: 20
   baseMagicDefense: 20
-  baseSpeed: 30
+  baseSpeed: 200
   isPlayable: 0
   animOvController: {fileID: 22100000, guid: 66f8337e025df2e44bc1c1cd5df51809, type: 2}
   timerAnim1: 1
   timerAnim2: 1
   abilitiesList:
-  - {fileID: 11400000, guid: 2ed7136c66365df4996653a5182b966f, type: 2}
-  - {fileID: 11400000, guid: c5f99386ae803d24daa4a6ef3ec56a17, type: 2}
+  - {fileID: 11400000, guid: a9f7a263f8d8f6d499477b1628147e88, type: 2}
+  - {fileID: 11400000, guid: 8fc9b72f47c57c94fa9a776145f1c744, type: 2}
   scaleFactor: 1.237878
   reposicionamiento: {x: 0, y: 0.41, z: 0}
-  unitID: 98
+  unitID: 99
   description: Manki
   givenEXP: 10

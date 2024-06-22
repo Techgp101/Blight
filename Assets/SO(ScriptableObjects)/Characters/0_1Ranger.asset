@@ -21,7 +21,7 @@ MonoBehaviour:
   baseMagicPower: 20
   baseDefense: 100
   baseMagicDefense: 75
-  baseSpeed: 60
+  baseSpeed: 230
   isPlayable: 1
   animOvController: {fileID: 22100000, guid: 3b4c823b6d7a2b9449342b41c9015193, type: 2}
   timerAnim1: 1
