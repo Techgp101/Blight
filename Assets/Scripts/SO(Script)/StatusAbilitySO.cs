@@ -9,7 +9,7 @@ public class StatusAbilitySO : AbilitySO
     [Header("Status related :")]
     [SerializeField] private int addedTurns;
 
-    public enum StatusType { POISONED, MATA_TAX, MANA_FLOW, HOT, MOT, EXTRATURN, BLEED, OVERCHARGED, REBIRTH}
+    public enum StatusType { POISONED, MATA_TAX, MANA_FLOW, HOT, MOT, EXTRATURN, BLEED, OVERCHARGED, REBIRTH, REBIRTHBOSS}
     public StatusType statusName;
     public override void UseThisAbility(Unit caster, params Transform[] targets)
     {

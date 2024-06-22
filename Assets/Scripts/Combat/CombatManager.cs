@@ -27,6 +27,7 @@ public class CombatManager : MonoBehaviour
     [SerializeField] List<PlayableUnitSO> permaCharactersList;
 
     [SerializeField] EnemyUnitSO rebirthUnit;
+    [SerializeField] EnemyUnitSO rebirthBossUnit;
 
     [SerializeField] List<Unit> unitsList = new List<Unit>();
 
@@ -112,7 +113,7 @@ public class CombatManager : MonoBehaviour
         currentZone = 99;
 
         maxEnemyUnits = Random.Range(2, 5);
-        //maxEnemyUnits = 1;
+        maxEnemyUnits = 3;
         maxPlayerUnits = 4;
 
         aliveUnits = maxEnemyUnits + maxPlayerUnits;
@@ -240,6 +241,7 @@ public class CombatManager : MonoBehaviour
     }
     private void MenuBack_started(InputAction.CallbackContext ctx)
     {
+        usedAbilityIndex = 0;
         if (usingPlayerMenu2)
         {
             usingPlayerMenu1 = true;
@@ -443,6 +445,10 @@ public class CombatManager : MonoBehaviour
             if(maxEnemyUnits < 3)
             {
                 enemyTr3.gameObject.SetActive(false);
+                if(maxEnemyUnits < 2)
+                {
+                    enemyTr2.gameObject.SetActive(false);
+                }
             }
         }
 
@@ -517,6 +523,10 @@ public class CombatManager : MonoBehaviour
             if (enemyUnits[i].UnitName == "Skull Witch")
             {
                 enemyUnits[i].StatusList.Add(StatusAbilitySO.StatusType.REBIRTH);
+            }
+            if (enemyUnits[i].UnitName == "Corrupted Monstrosity")
+            {
+                enemyUnits[i].StatusList.Add(StatusAbilitySO.StatusType.REBIRTHBOSS);
             }
         }
     }
@@ -1385,7 +1395,7 @@ public class CombatManager : MonoBehaviour
                 bool witchRebirth = false;
                 for(int j = 0; j < enemyUnits[i].StatusList.Count; j++)
                 {
-                    Debug.Log("Entras");
+                    //Debug.Log("Entras");
                     if (enemyUnits[i].StatusList[j] == StatusAbilitySO.StatusType.REBIRTH)
                     {
                         witchRebirth = true;
@@ -1393,14 +1403,41 @@ public class CombatManager : MonoBehaviour
                     }
                 }
 
-                if(!witchRebirth)
+                bool bossRebirth = false;
+                for (int j = 0; j < enemyUnits[i].StatusList.Count; j++)
+                {
+                    //Debug.Log("Entras");
+                    if (enemyUnits[i].StatusList[j] == StatusAbilitySO.StatusType.REBIRTHBOSS)
+                    {
+                        bossRebirth = true;
+                        enemyUnits[i].StatusList.Remove(StatusAbilitySO.StatusType.REBIRTHBOSS);
+                    }
+                }
+
+
+                if (!witchRebirth && !bossRebirth)
                 {
                     enemyUnits[i].gameObject.SetActive(false);
                 }
                 else
                 {
-                    StartCoroutine(WitchRebirth(enemyUnits[i]));
-                    //WitchRebirth(enemyUnits[i]);
+                    if(witchRebirth)
+                    {
+                        StartCoroutine(WitchRebirth(enemyUnits[i]));
+                        //WitchRebirth(enemyUnits[i]);
+                    }
+                }
+
+                if(!bossRebirth && !witchRebirth)
+                {
+                    enemyUnits[i].gameObject.SetActive(false);
+                }
+                else
+                {
+                    if(bossRebirth)
+                    {
+                        StartCoroutine(BossRebirth(enemyUnits[i]));
+                    }
                 }
             }
         }
@@ -1456,6 +1493,63 @@ public class CombatManager : MonoBehaviour
 
         enemyUnit.transform.position -= enemyUnit.Reposition;
         enemyUnit.Reposition = rebirthUnit.Reposicionamiento;
+        enemyUnit.transform.position += enemyUnit.Reposition;
+
+        //enemyUnit.MyIndex = rebirthUnit.Index
+
+        enemyUnit.GetComponent<Animator>().runtimeAnimatorController = enemyUnit.AnimOverrideController;
+    }
+
+    IEnumerator BossRebirth(EnemyUnit enemyUnit)
+    {
+        enemyUnit.TriggerRebirthAnimation();
+
+
+        enemyUnit.UnitName = rebirthBossUnit.UnitName;
+
+        enemyUnit.CurrentHP = rebirthBossUnit.BaseHealth;
+        enemyUnit.MaxHP = rebirthBossUnit.BaseHealth;
+
+        enemyUnit.AbilitiesList = rebirthBossUnit.AbilitiesList;
+
+        enemyUnit.InitialAttack = rebirthBossUnit.BaseAttack;
+        enemyUnit.CurrentAttack = rebirthBossUnit.BaseAttack;
+
+        enemyUnit.InitialDefense = rebirthBossUnit.BaseDefense;
+        enemyUnit.CurrentDefense = rebirthBossUnit.BaseDefense;
+
+        enemyUnit.InitialMagicPower = rebirthBossUnit.BaseMagicPower;
+        enemyUnit.CurrentMagicPower = rebirthBossUnit.BaseMagicPower;
+
+        enemyUnit.CurrentMagicDefense = rebirthBossUnit.BaseMagicDefense;
+        enemyUnit.InitialMagicDefense = rebirthBossUnit.BaseMagicDefense;
+
+        enemyUnit.InitialSpeed = rebirthBossUnit.BaseSpeed;
+        enemyUnit.CurrentSpeed = rebirthBossUnit.BaseSpeed;
+
+        enemyUnit.IsPlayable = false;
+
+        enemyUnit.GivenExp = rebirthBossUnit.GivenEXP;
+
+
+        enemyUnit.GetComponent<SpriteRenderer>().material = rebirthBossUnit.Material;
+        enemyUnit.GetComponent<SpriteRenderer>().sprite = rebirthBossUnit.Sprite;
+
+        enemyUnit.UnitIcon = rebirthBossUnit.HudIcon;
+
+        yield return new WaitForSeconds(4f);
+
+        enemyUnit.AnimOverrideController = rebirthBossUnit.AnimOvController;
+
+        enemyUnit.Ability1AnimationTimer = rebirthBossUnit.TimerAnim1;
+        enemyUnit.Ability2AnimationTimer = rebirthBossUnit.TimerAnim2;
+
+        enemyUnit.transform.localScale /= enemyUnit.ScaleFact;
+        enemyUnit.ScaleFact = rebirthBossUnit.ScaleFactor;
+        enemyUnit.transform.localScale *= enemyUnit.ScaleFact;
+
+        enemyUnit.transform.position -= enemyUnit.Reposition;
+        enemyUnit.Reposition = rebirthBossUnit.Reposicionamiento;
         enemyUnit.transform.position += enemyUnit.Reposition;
 
         //enemyUnit.MyIndex = rebirthUnit.Index
@@ -2042,31 +2136,31 @@ public class CombatManager : MonoBehaviour
         yield return new WaitForEndOfFrame();
         switch (usedAbilityIndex)
             {
-                case 0:
+                case 4:
                 //Attack button
                 //targetIndex = 0;
                 selectingTarget = true;
                 usingPlayerMenu1 = false;                    
                     break;
-                case 1:
+                case 0:
                 //Abilities Button
                 usingItems = false;
                 usedAbilityIndex = 0;
                 usingPlayerMenu1 = false;
                 usingPlayerMenu2 = true;
                     break;
-                case 2:
+                case 1:
                 //Rest Button
                 StartCoroutine(RestCoroutine());
                     break;
-                case 3:
+                case 2:
                 //Items Button
                 usingItems = true;
                 usedAbilityIndex = 0;
                 usingPlayerMenu1 = false;
                 usingPlayerMenu2 = true;
                 break;
-                case 4:
+                case 3:
                 FleeButton();
                 break;
 

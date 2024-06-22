@@ -24,7 +24,7 @@ RenderSettings:
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
-  m_AmbientMode: 0
+  m_AmbientMode: 3
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
   m_HaloStrength: 0.5
@@ -1635,8 +1635,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.99999917, y: -16.914864}
-  m_SizeDelta: {x: 115.9582, y: 14.1397}
+  m_AnchoredPosition: {x: 0.99999917, y: -7.4}
+  m_SizeDelta: {x: 115.9582, y: 16.0288}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &122904402
 MonoBehaviour:
@@ -2622,8 +2622,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.99999917, y: 0.5081372}
-  m_SizeDelta: {x: 115.9582, y: 14.1397}
+  m_AnchoredPosition: {x: 0.99999917, y: 13.1}
+  m_SizeDelta: {x: 115.9582, y: 16.0288}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &221199597
 MonoBehaviour:
@@ -4282,7 +4282,7 @@ Animator:
   m_GameObject: {fileID: 358185274}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: e5dd03b56b7d1ff40add7a9fef5cb699, type: 2}
+  m_Controller: {fileID: 9100000, guid: 534fb479e747d53458fc4c79d15eaf4b, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -8612,8 +8612,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.99999917, y: -34.374363}
-  m_SizeDelta: {x: 115.9582, y: 14.1397}
+  m_AnchoredPosition: {x: 0.99999917, y: -29.1}
+  m_SizeDelta: {x: 115.9582, y: 16.0288}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &672790464
 MonoBehaviour:
@@ -13088,6 +13088,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2210367933ff60e4291ef96dcf72ff32, type: 2}
   - {fileID: 11400000, guid: 679922dabb5a04047961872db836f422, type: 2}
   - {fileID: 11400000, guid: fe398529a30803a47a8b90726a58e029, type: 2}
+  - {fileID: 11400000, guid: fe0aa37c18bec324c8271c6f97946062, type: 2}
+  - {fileID: 11400000, guid: 30837eecd361f704db85732f3f3f5742, type: 2}
   charactersList:
   - {fileID: 11400000, guid: 05061b3117987ea4b9ea0ec21c9b77c9, type: 2}
   - {fileID: 11400000, guid: ac89ac005ee0b0749b209da573bf20ac, type: 2}
@@ -13099,6 +13101,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f2539dc9606581e439b0f875dfef4f30, type: 2}
   - {fileID: 11400000, guid: c77c360cd1ef83a4a85cec2f69928517, type: 2}
   rebirthUnit: {fileID: 11400000, guid: 685ed934bdf80214180332f33550c39d, type: 2}
+  rebirthBossUnit: {fileID: 11400000, guid: 30837eecd361f704db85732f3f3f5742, type: 2}
   unitsList:
   - {fileID: 0}
   - {fileID: 0}
@@ -13169,7 +13172,6 @@ MonoBehaviour:
   - {fileID: 659343931}
   - {fileID: 531180710}
   menuPanel1Buttons:
-  - {fileID: 1486353330}
   - {fileID: 1182736573}
   - {fileID: 221199596}
   - {fileID: 122904401}
@@ -14317,8 +14319,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.99999917, y: 18.38105}
-  m_SizeDelta: {x: 115.9582, y: 14.1397}
+  m_AnchoredPosition: {x: 0.99999917, y: 33.75547}
+  m_SizeDelta: {x: 115.9582, y: 16.0288}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1182736574
 MonoBehaviour:
@@ -18018,7 +18020,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1486353330
 RectTransform:
   m_ObjectHideFlags: 0

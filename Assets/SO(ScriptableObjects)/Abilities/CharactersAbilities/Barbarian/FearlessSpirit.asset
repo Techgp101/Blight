@@ -13,26 +13,27 @@ MonoBehaviour:
   m_Name: FearlessSpirit
   m_EditorClassIdentifier: 
   abilityType: 2
-  abilityName: Scare the Enemy
+  abilityName: Fearless Spirit
   abilityDescription: Make your enemy drop both of their defenses with your spirit.
-  abilityDataDescription: 
-  isTargetingEnemies: 0
-  isOnArea: 0
+  abilityDataDescription: -Def / -MagDef
+  isTargetingEnemies: 1
+  isOnArea: 1
   isSelfCast: 0
-  usesMana: 0
-  manaCost: 0
-  charges: 0
-  chargeAmount: 0
+  usesMana: 1
+  manaCost: 5
+  charges: 1
+  chargeAmount: 10
   showDamageNumbers: 0
-  animtrigger: 0
-  prefabVFX: {fileID: 0}
-  timeToStartVFX: 0
-  timeToDestroyVFX: 0
+  animtrigger: 1
+  prefabVFX: {fileID: 500280915906451226, guid: b5d33ae9027f31a4287cce4101e6a87f,
+    type: 3}
+  timeToStartVFX: 0.5
+  timeToDestroyVFX: 3
   areaBUT: 0
   displacement: {x: 0, y: 0, z: 0}
   rotation: {x: 0, y: 0, z: 0}
-  changeAmount: 0
+  changeAmount: 0.85
   changingAttackStat: 0
   changingMagicPowerStat: 0
-  changingDefenseStat: 0
+  changingDefenseStat: 1
   changingSpeedStat: 0

@@ -28,7 +28,7 @@ MonoBehaviour:
   prefabVFX: {fileID: 458395544935092336, guid: c9e3b5586c5ee884eaaf02cf36391374,
     type: 3}
   timeToStartVFX: 0
-  timeToDestroyVFX: 2.25
+  timeToDestroyVFX: 2
   areaBUT: 0
   displacement: {x: -15, y: 0, z: 0}
   rotation: {x: 0, y: 0, z: 0}

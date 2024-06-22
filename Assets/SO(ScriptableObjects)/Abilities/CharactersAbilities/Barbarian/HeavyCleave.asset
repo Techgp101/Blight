@@ -13,23 +13,24 @@ MonoBehaviour:
   m_Name: HeavyCleave
   m_EditorClassIdentifier: 
   abilityType: 0
-  abilityName: 
-  abilityDescription: 
-  abilityDataDescription: 
-  isTargetingEnemies: 0
+  abilityName: Heavy Cleave
+  abilityDescription: Deal hard damage to one of your enemies.
+  abilityDataDescription: 'Damage : 100'
+  isTargetingEnemies: 1
   isOnArea: 0
   isSelfCast: 0
-  usesMana: 0
-  manaCost: 0
-  charges: 0
-  chargeAmount: 0
-  showDamageNumbers: 0
+  usesMana: 1
+  manaCost: 5
+  charges: 1
+  chargeAmount: 10
+  showDamageNumbers: 1
   animtrigger: 0
-  prefabVFX: {fileID: 0}
-  timeToStartVFX: 0
-  timeToDestroyVFX: 0
+  prefabVFX: {fileID: 5287192198052598361, guid: 0f8307c5abd32d04981c9f5c7c14193b,
+    type: 3}
+  timeToStartVFX: 0.25
+  timeToDestroyVFX: 2
   areaBUT: 0
-  displacement: {x: 0, y: 0, z: 0}
+  displacement: {x: -14, y: 0, z: 0}
   rotation: {x: 0, y: 0, z: 0}
-  abilityDamage: 0
+  abilityDamage: 100
   magicAttack: 0

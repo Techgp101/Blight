@@ -27,9 +27,11 @@ MonoBehaviour:
   timerAnim1: 0.5
   timerAnim2: 1
   abilitiesList:
-  - {fileID: 11400000, guid: 4becf8d0edb0cb941a5f0273c691ebae, type: 2}
-  - {fileID: 11400000, guid: c511787d973d2b4469502533a823b94f, type: 2}
+  - {fileID: 11400000, guid: ce2622bfc10d56541a321752072644b7, type: 2}
   - {fileID: 11400000, guid: 37b758360f1b54442a329f2e0efd7a6f, type: 2}
+  - {fileID: 11400000, guid: b123f1cfef67ba2469c2593ba9111b0f, type: 2}
+  - {fileID: 11400000, guid: d3403c6a4f0d7054b9fcd1d0f1f9623a, type: 2}
+  - {fileID: 11400000, guid: 45d7094255dbd3a4ab706ce73556ab4a, type: 2}
   scaleFactor: 1.11
   reposicionamiento: {x: 0, y: 1.14, z: 0}
   mana: 24

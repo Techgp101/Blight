@@ -12,27 +12,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36cb058771941e84fa96bec79835c653, type: 3}
   m_Name: CallOfTheWild
   m_EditorClassIdentifier: 
-  abilityType: 0
-  abilityName: 
-  abilityDescription: 
-  abilityDataDescription: 
+  abilityType: 2
+  abilityName: Call of the Wild
+  abilityDescription: Raise a lot your attack in exchange of some of your defense.
+  abilityDataDescription: +Atk / -Def
   isTargetingEnemies: 0
   isOnArea: 0
   isSelfCast: 0
-  usesMana: 0
-  manaCost: 0
-  charges: 0
-  chargeAmount: 0
+  usesMana: 1
+  manaCost: 5
+  charges: 1
+  chargeAmount: 10
   showDamageNumbers: 0
-  animtrigger: 0
-  prefabVFX: {fileID: 0}
+  animtrigger: 1
+  prefabVFX: {fileID: 7510560515153557543, guid: 7ebd247bffcb7b5498a4cbb4d1440458,
+    type: 3}
   timeToStartVFX: 0
-  timeToDestroyVFX: 0
+  timeToDestroyVFX: 3
   areaBUT: 0
-  displacement: {x: 0, y: 0, z: 0}
+  displacement: {x: 0, y: -8, z: 0}
   rotation: {x: 0, y: 0, z: 0}
-  changeAmount: 0
-  changingAttackStat: 0
+  changeAmount: 1.25
+  changingAttackStat: 1
   changingMagicPowerStat: 0
-  changingDefenseStat: 0
+  changingDefenseStat: 1
   changingSpeedStat: 0

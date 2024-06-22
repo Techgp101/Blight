@@ -13,23 +13,24 @@ MonoBehaviour:
   m_Name: FuryOfAttacks
   m_EditorClassIdentifier: 
   abilityType: 0
-  abilityName: 
-  abilityDescription: 
-  abilityDataDescription: 
-  isTargetingEnemies: 0
+  abilityName: Fury of Attacks
+  abilityDescription: Hit one of your enemies with lots of small hits.
+  abilityDataDescription: 'Damage : 50'
+  isTargetingEnemies: 1
   isOnArea: 0
   isSelfCast: 0
-  usesMana: 0
-  manaCost: 0
-  charges: 0
-  chargeAmount: 0
-  showDamageNumbers: 0
+  usesMana: 1
+  manaCost: 5
+  charges: 1
+  chargeAmount: 10
+  showDamageNumbers: 1
   animtrigger: 0
-  prefabVFX: {fileID: 0}
+  prefabVFX: {fileID: 2735230770122074347, guid: 8e97b51b920d50d49b2e8390449614b9,
+    type: 3}
   timeToStartVFX: 0
-  timeToDestroyVFX: 0
+  timeToDestroyVFX: 3
   areaBUT: 0
-  displacement: {x: 0, y: 0, z: 0}
+  displacement: {x: -2, y: -2, z: 0}
   rotation: {x: 0, y: 0, z: 0}
-  abilityDamage: 0
+  abilityDamage: 50
   magicAttack: 0
