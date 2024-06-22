@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd8bebb9df490c4c958f00879045e4e, type: 3}
+  m_Name: Crow2
+  m_EditorClassIdentifier: 
+  unitName: Crow
+  sprite: {fileID: 21300000, guid: c276329c1e511bc438ffcd4e8cbd1d5d, type: 3}
+  hudIcon: {fileID: 21300000, guid: c276329c1e511bc438ffcd4e8cbd1d5d, type: 3}
+  material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
+  baseHealth: 3000
+  baseAttack: 50
+  baseMagicPower: 50
+  baseDefense: 50
+  baseMagicDefense: 50
+  baseSpeed: 300
+  isPlayable: 0
+  animOvController: {fileID: 22100000, guid: 9f8afce3ba8be9f40a90537d717c831a, type: 2}
+  timerAnim1: 0.5
+  timerAnim2: 0.65
+  abilitiesList:
+  - {fileID: 11400000, guid: 7ecf179e33f3de84eab6a9a8fef6cdd0, type: 2}
+  - {fileID: 11400000, guid: 74829c806d00c4643be755eeb8747989, type: 2}
+  scaleFactor: 1.2
+  reposicionamiento: {x: 0, y: 0.75, z: 0}
+  unitID: 6
+  description: Cuervo negro
+  givenEXP: 50

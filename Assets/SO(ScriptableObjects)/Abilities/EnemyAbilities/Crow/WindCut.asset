@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77b3937ad11f65548a82aa74695e098c, type: 3}
+  m_Name: WindCut
+  m_EditorClassIdentifier: 
+  abilityType: 0
+  abilityName: Wind Cut
+  abilityDescription: .
+  abilityDataDescription: .
+  isTargetingEnemies: 1
+  isOnArea: 1
+  isSelfCast: 0
+  usesMana: 0
+  manaCost: 0
+  charges: 0
+  chargeAmount: 0
+  showDamageNumbers: 1
+  animtrigger: 1
+  prefabVFX: {fileID: 2448830053050833082, guid: 9bc7fd09517c420449690d637d2caf27,
+    type: 3}
+  timeToStartVFX: 0.5
+  timeToDestroyVFX: 2
+  areaBUT: 1
+  displacement: {x: -23, y: 0, z: 0}
+  rotation: {x: 0, y: 0, z: 0}
+  abilityDamage: 50
+  magicAttack: 0

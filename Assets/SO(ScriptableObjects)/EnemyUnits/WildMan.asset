@@ -32,6 +32,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4a3bfa5e6210ad043be2b48a34046f38, type: 2}
   scaleFactor: 1.275
   reposicionamiento: {x: 0, y: 0.6, z: 0}
-  unitID: 99
+  unitID: 6
   description: Wild man te raja
   givenEXP: 50

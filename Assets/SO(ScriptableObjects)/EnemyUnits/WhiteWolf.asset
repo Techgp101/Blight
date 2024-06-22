@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bd8bebb9df490c4c958f00879045e4e, type: 3}
   m_Name: WhiteWolf
   m_EditorClassIdentifier: 
-  unitName: White Wolf
+  unitName: Wolf
   sprite: {fileID: 21300000, guid: 3baf2416830509e4ea96ba0af26d5ac0, type: 3}
   hudIcon: {fileID: 21300000, guid: 3baf2416830509e4ea96ba0af26d5ac0, type: 3}
   material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
@@ -31,6 +31,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7b492f8be69b60f4e8674034f634c29b, type: 2}
   scaleFactor: 0
   reposicionamiento: {x: 0, y: 0, z: 0}
-  unitID: 98
+  unitID: 1
   description: Epicardo white wolf
   givenEXP: 50

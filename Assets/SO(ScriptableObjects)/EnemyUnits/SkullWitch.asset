@@ -32,6 +32,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 05406c8168e58a04a97d616e8f0b1c1e, type: 2}
   scaleFactor: 1.4
   reposicionamiento: {x: -3, y: 2.08, z: 0}
-  unitID: 98
+  unitID: 7
   description: Skull with
   givenEXP: 50

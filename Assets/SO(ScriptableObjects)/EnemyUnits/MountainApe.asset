@@ -30,7 +30,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a9f7a263f8d8f6d499477b1628147e88, type: 2}
   - {fileID: 11400000, guid: 8fc9b72f47c57c94fa9a776145f1c744, type: 2}
   scaleFactor: 1.237878
-  reposicionamiento: {x: 0, y: 0.41, z: 0}
-  unitID: 98
+  reposicionamiento: {x: 1.5, y: 0.41, z: 0}
+  unitID: 6
   description: Manki
   givenEXP: 10

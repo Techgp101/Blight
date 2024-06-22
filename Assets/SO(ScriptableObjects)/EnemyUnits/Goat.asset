@@ -21,16 +21,16 @@ MonoBehaviour:
   baseMagicPower: 30
   baseDefense: 30
   baseMagicDefense: 30
-  baseSpeed: 30
+  baseSpeed: 300
   isPlayable: 0
   animOvController: {fileID: 22100000, guid: 736366dcea769844b83bd01ac0433ea5, type: 2}
   timerAnim1: 1
   timerAnim2: 1
   abilitiesList:
-  - {fileID: 11400000, guid: ab71cf91203377a419f3910bb62bb558, type: 2}
-  - {fileID: 11400000, guid: 2ed7136c66365df4996653a5182b966f, type: 2}
+  - {fileID: 11400000, guid: 684476f1424d01d4fa7a7cd9ffff07db, type: 2}
+  - {fileID: 11400000, guid: 92198dd97c49a4b4a90bebd727ac95e5, type: 2}
   scaleFactor: 1.1258
   reposicionamiento: {x: -1, y: -0.7, z: 0}
-  unitID: 98
+  unitID: 3
   description: The goat
   givenEXP: 40

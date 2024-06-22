@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd8bebb9df490c4c958f00879045e4e, type: 3}
+  m_Name: CorrGhoul
+  m_EditorClassIdentifier: 
+  unitName: Corrupted Ghoul
+  sprite: {fileID: 21300000, guid: 140dda8cd9bec904893d0ea05f4713ec, type: 3}
+  hudIcon: {fileID: 21300000, guid: 0c0f9a0e8883e4f43bb94b5550a0fde8, type: 3}
+  material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
+  baseHealth: 5000
+  baseAttack: 5
+  baseMagicPower: 5
+  baseDefense: 50
+  baseMagicDefense: 50
+  baseSpeed: 200
+  isPlayable: 0
+  animOvController: {fileID: 22100000, guid: 8974c08164282b445b29f896827f3cad, type: 2}
+  timerAnim1: 1
+  timerAnim2: 1
+  abilitiesList:
+  - {fileID: 11400000, guid: 8c5d1dbc6b6bdae4fac00c2b21b0ce84, type: 2}
+  - {fileID: 11400000, guid: 406eaf04f78894449a8ba95357608873, type: 2}
+  - {fileID: 11400000, guid: cc9668b403ccf0b4ba37a953fd33db57, type: 2}
+  - {fileID: 11400000, guid: 1689354df6133704e9e6b9c5e72fe2da, type: 2}
+  scaleFactor: 1.1933
+  reposicionamiento: {x: 0, y: -0.04, z: 0}
+  unitID: 9
+  description: Ghould Corrupto
+  givenEXP: 100

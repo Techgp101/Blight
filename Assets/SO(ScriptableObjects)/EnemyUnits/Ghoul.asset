@@ -21,16 +21,17 @@ MonoBehaviour:
   baseMagicPower: 10
   baseDefense: 10
   baseMagicDefense: 10
-  baseSpeed: 75
+  baseSpeed: 300
   isPlayable: 0
   animOvController: {fileID: 22100000, guid: 358c60b277322bf4b860a1c3eee3eb55, type: 2}
   timerAnim1: 1
   timerAnim2: 1
   abilitiesList:
-  - {fileID: 11400000, guid: c511787d973d2b4469502533a823b94f, type: 2}
-  - {fileID: 11400000, guid: ab71cf91203377a419f3910bb62bb558, type: 2}
+  - {fileID: 11400000, guid: 447502b4087466043a8760c1320f1205, type: 2}
+  - {fileID: 11400000, guid: 6c3f5024526241344bea3ce3cc39fab7, type: 2}
+  - {fileID: 11400000, guid: f3322357acc2bbd4a8eeb1bd3cf8cda0, type: 2}
   scaleFactor: 1.3
   reposicionamiento: {x: 0, y: 1.3, z: 0}
-  unitID: 98
+  unitID: 3
   description: Ghould description
   givenEXP: 50

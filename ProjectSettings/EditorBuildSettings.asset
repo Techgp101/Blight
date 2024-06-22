@@ -33,11 +33,14 @@ EditorBuildSettings:
     path: Assets/Scenes/SnowWorldRed.unity
     guid: bb919ab112cbf1b469dcd3e5832ff97e
   - enabled: 1
-    path: Assets/Scenes/SnowWorldRed2.unity
-    guid: beba1dc05d7d32240b757db79de117d5
+    path: Assets/Scenes/SnowWorldRed_WEIRD.unity
+    guid: a1bce9a5945d50d498cadb6e3caf4c6f
   - enabled: 1
     path: Assets/Scenes/CastleScene.unity
     guid: 330a11876bff1ba458d909a41b835c43
+  - enabled: 1
+    path: Assets/Scenes/CastleScene2.unity
+    guid: 91f58a336a3d9004e980f99ec5bdecab
   - enabled: 1
     path: Assets/Scenes/CombatScene.unity
     guid: a148b9f3bdc733948bf288b23079e36e
@@ -47,6 +50,9 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 0
+    path: Assets/Scenes/SnowWorldRed2.unity
+    guid: beba1dc05d7d32240b757db79de117d5
   - enabled: 0
     path: Assets/Scenes/WorldMapScene.unity
     guid: d07d855b5ecd00542b121f751a8289e9

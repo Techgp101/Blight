@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3bd8bebb9df490c4c958f00879045e4e, type: 3}
-  m_Name: CorruptedWolf
+  m_Name: CorrWolf
   m_EditorClassIdentifier: 
   unitName: Corrupted Wolf
   sprite: {fileID: 21300000, guid: 11c37371407173a4a978f9cabf8a0cc7, type: 3}
-  hudIcon: {fileID: 21300000, guid: 11c37371407173a4a978f9cabf8a0cc7, type: 3}
+  hudIcon: {fileID: 21300000, guid: 430fc9f5bef3c2a4093c1f358f607063, type: 3}
   material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
   baseHealth: 6000
   baseAttack: 10
@@ -32,6 +32,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c728968aaeeaa554e9f7a4f693016225, type: 2}
   scaleFactor: 1.155
   reposicionamiento: {x: 0, y: -0.4, z: 0}
-  unitID: 98
+  unitID: 9
   description: Corrupted Perro
   givenEXP: 50

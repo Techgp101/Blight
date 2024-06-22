@@ -46,7 +46,7 @@ public class CombatManager : MonoBehaviour
 
     [SerializeField] private bool hasAttackedTwice = false;
 
-    [SerializeField] private bool combatEnded = false;
+    [SerializeField] private bool combatEnded = false, gameOver = false;
 
     [SerializeField] private TMP_Text eventText;
 
@@ -87,8 +87,20 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private float cameraRotationLimit;
 
     [SerializeField] private CameraShake shakeCam;
+    [Header("Status Icons HUD")]
+    [SerializeField] private List<GameObject> statusIcons1 = new List<GameObject>();
+    [SerializeField] private List<GameObject> statusIcons2 = new List<GameObject>();
+    [SerializeField] private List<GameObject> statusIcons3 = new List<GameObject>();
+    [SerializeField] private List<GameObject> statusIcons4 = new List<GameObject>();
+    [Header("Scenaries")]
+
+    [SerializeField] Material skyboxCampFire;
+    [SerializeField] Material skyboxTown, skyboxMolino, skyboxNive, skyboxCabin, skyboxRedNieve, skyboxCastle;
+    [SerializeField] GameObject campfireScenary, townScenary, molinoScenary, nieveScenary, cabinScenary, redNieveScenary, castleScenary;
+    [SerializeField] GameObject blueFires, redFires;
 
     [SerializeField] private DataControllerSO dataCtrlSO;
+    [SerializeField] private DataCombatSettings combatSettings;
 
     [SerializeField] private GameManagerSO gmSO;
 
@@ -110,15 +122,19 @@ public class CombatManager : MonoBehaviour
         //    currentZone = 2;
         //}
 
-        currentZone = 99;
+        currentZone = combatSettings.SceneIndex;
 
-        maxEnemyUnits = Random.Range(2, 5);
-        maxEnemyUnits = 3;
+        maxEnemyUnits = Random.Range(combatSettings.MinSpawn, combatSettings.MaxSpawn);
+        //maxEnemyUnits = 3;
         maxPlayerUnits = 4;
 
         aliveUnits = maxEnemyUnits + maxPlayerUnits;
 
         itemsList = dataCtrlSO.CombatItemsListData;
+
+        setCombatScenary();
+
+        //RenderSettings.skybox = skyboxMat1;
 
         DeactivateExtraUnits();
         //Hay que desactivar los huds de vida y mana de los personajes tambien
@@ -237,6 +253,10 @@ public class CombatManager : MonoBehaviour
         {
             
             StartCoroutine(ReturnToPrevScene());
+        }
+        if(gameOver)
+        {
+            PressSpaceGameOver();
         }
     }
     private void MenuBack_started(InputAction.CallbackContext ctx)
@@ -882,6 +902,7 @@ public class CombatManager : MonoBehaviour
         //    StartCoroutine(CharacterReturnFromCenter());
         //}
 
+        SettleStatusIconsInHUD();
 
         ManageUnitsHps();
         SetAliveUnits();
@@ -1504,6 +1525,7 @@ public class CombatManager : MonoBehaviour
     {
         enemyUnit.TriggerRebirthAnimation();
 
+        StartCoroutine(TurnOnOffFiresCastle());
 
         enemyUnit.UnitName = rebirthBossUnit.UnitName;
 
@@ -1747,6 +1769,12 @@ public class CombatManager : MonoBehaviour
     void GameOverScreen()
     {
         gameOverPanel.SetActive(true);
+        gameOver = true;
+    }
+
+    void PressSpaceGameOver()
+    {
+        sceneTr.FadeToScene("MainMenuScene");
     }
 
     void GameExperienceScreen()
@@ -1769,7 +1797,39 @@ public class CombatManager : MonoBehaviour
         yield return new WaitForEndOfFrame();
         yield return new WaitForEndOfFrame();
         yield return new WaitForEndOfFrame();
-        sceneTr.FadeToScene("SnowWorld");
+
+        if(currentZone == 1)
+        {
+            sceneTr.FadeToScene("CampfireScene2");
+        }
+        else if(currentZone == 3)
+        {
+            sceneTr.FadeToScene("ForestWorld");
+        }
+        else if(currentZone == 4)
+        {
+            sceneTr.FadeToScene("MolinoScene2");
+        }
+        else if(currentZone == 6)
+        {
+            sceneTr.FadeToScene("SnowWorld");
+        }
+        else if(currentZone == 7)
+        {
+            sceneTr.FadeToScene("SnowWorldRed");
+        }
+        else if(currentZone == 9)
+        {
+            sceneTr.FadeToScene("SnowWorldRed_WEIRD");
+        }
+        else if(currentZone == 10)
+        {
+            sceneTr.FadeToScene("CastleScene2");
+        }
+        else
+        {
+            sceneTr.FadeToScene("SnowWorld");
+        }
     }
 
     void CameraIdleMovement()
@@ -1792,6 +1852,419 @@ public class CombatManager : MonoBehaviour
             charactersList[i].BaseHealth = playableUnits[i].CurrentHP;
             charactersList[i].Mana = playableUnits[i].CurrentUnitMana;
             //Debug.Log(i + " " + charactersList[i].BaseHealth);
+        }
+    }
+
+    void setCombatScenary()
+    {
+        if (currentZone == 1)
+        {
+            campfireScenary.SetActive(true);
+            RenderSettings.skybox = skyboxCampFire;
+        }
+        else if (currentZone == 3)
+        {
+            townScenary.SetActive(true);
+            RenderSettings.skybox = skyboxTown;
+        }
+        else if (currentZone == 4)
+        {
+            molinoScenary.SetActive(true);
+            RenderSettings.skybox = skyboxMolino;
+        }
+        else if (currentZone == 6)
+        {
+            nieveScenary.SetActive(true);
+            RenderSettings.skybox = skyboxNive;
+        }
+        else if (currentZone == 7)
+        {
+            cabinScenary.SetActive(true);
+            RenderSettings.skybox = skyboxCabin;
+        }
+        else if (currentZone == 9)
+        {
+            redNieveScenary.SetActive(true);
+            RenderSettings.skybox = skyboxRedNieve;
+        }
+        else if (currentZone == 10)
+        {
+            castleScenary.SetActive(true);
+            RenderSettings.skybox = skyboxCastle;
+        }
+        else
+        {
+            campfireScenary.SetActive(true);
+            RenderSettings.skybox = skyboxCampFire;
+        }
+    }
+
+    void SettleStatusIconsInHUD()
+    {
+        //for(int i = 0; i < 1; i++)
+        for(int i = 0; i < maxPlayerUnits; i++)
+        {
+            bool hasExtraTurnn = false, hasPoison = false, hasBleed = false, hasHOT = false, hasMOT = false, hasManaFLOW = false, hasManaTAX = false;
+            if(i == 0)
+            {
+                for(int j = 0; j < playableUnits[i].StatusList.Count; j++)
+                {
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.EXTRATURN)
+                    {
+                        hasExtraTurnn = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.POISONED)
+                    {
+                        hasPoison = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.BLEED)
+                    {
+                        hasBleed = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.HOT)
+                    {
+                        hasHOT = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.MOT)
+                    {
+                        hasMOT = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.MANA_FLOW)
+                    {
+                        hasManaFLOW = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.MATA_TAX)
+                    {
+                        hasManaTAX = true;
+                    }
+                }
+                if(hasExtraTurnn)
+                {
+                    statusIcons1[0].SetActive(true);
+                }
+                else
+                {
+                    statusIcons1[0].SetActive(false);
+                }
+                if (hasPoison)
+                {
+                    statusIcons1[1].SetActive(true);
+                }
+                else
+                {
+                    statusIcons1[1].SetActive(false);
+                }
+                if (hasBleed)
+                {
+                    statusIcons1[2].SetActive(true);
+                }
+                else
+                {
+                    statusIcons1[2].SetActive(false);
+                }
+                if (hasHOT)
+                {
+                    statusIcons1[3].SetActive(true);
+                }
+                else
+                {
+                    statusIcons1[3].SetActive(false);
+                }
+                if (hasMOT)
+                {
+                    statusIcons1[4].SetActive(true);
+                }
+                else
+                {
+                    statusIcons1[4].SetActive(false);
+                }
+                if (hasManaFLOW)
+                {
+                    statusIcons1[5].SetActive(true);
+                }
+                else
+                {
+                    statusIcons1[5].SetActive(false);
+                }
+                if (hasManaTAX)
+                {
+                    statusIcons1[6].SetActive(true);
+                }
+                else
+                {
+                    statusIcons1[6].SetActive(false);
+                }
+            }
+            else if(i == 1)
+            {
+                for (int j = 0; j < playableUnits[i].StatusList.Count; j++)
+                {
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.EXTRATURN)
+                    {
+                        hasExtraTurnn = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.POISONED)
+                    {
+                        hasPoison = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.BLEED)
+                    {
+                        hasBleed = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.HOT)
+                    {
+                        hasHOT = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.MOT)
+                    {
+                        hasMOT = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.MANA_FLOW)
+                    {
+                        hasManaFLOW = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.MATA_TAX)
+                    {
+                        hasManaTAX = true;
+                    }
+                }
+                if (hasExtraTurnn)
+                {
+                    statusIcons2[0].SetActive(true);
+                }
+                else
+                {
+                    statusIcons2[0].SetActive(false);
+                }
+                if (hasPoison)
+                {
+                    statusIcons2[1].SetActive(true);
+                }
+                else
+                {
+                    statusIcons2[1].SetActive(false);
+                }
+                if (hasBleed)
+                {
+                    statusIcons2[2].SetActive(true);
+                }
+                else
+                {
+                    statusIcons2[2].SetActive(false);
+                }
+                if (hasHOT)
+                {
+                    statusIcons2[3].SetActive(true);
+                }
+                else
+                {
+                    statusIcons2[3].SetActive(false);
+                }
+                if (hasMOT)
+                {
+                    statusIcons2[4].SetActive(true);
+                }
+                else
+                {
+                    statusIcons2[4].SetActive(false);
+                }
+                if (hasManaFLOW)
+                {
+                    statusIcons2[5].SetActive(true);
+                }
+                else
+                {
+                    statusIcons2[5].SetActive(false);
+                }
+                if (hasManaTAX)
+                {
+                    statusIcons2[6].SetActive(true);
+                }
+                else
+                {
+                    statusIcons2[6].SetActive(false);
+                }
+            }
+            else if (i == 2)
+            {
+                for (int j = 0; j < playableUnits[i].StatusList.Count; j++)
+                {
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.EXTRATURN)
+                    {
+                        hasExtraTurnn = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.POISONED)
+                    {
+                        hasPoison = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.BLEED)
+                    {
+                        hasBleed = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.HOT)
+                    {
+                        hasHOT = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.MOT)
+                    {
+                        hasMOT = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.MANA_FLOW)
+                    {
+                        hasManaFLOW = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.MATA_TAX)
+                    {
+                        hasManaTAX = true;
+                    }
+                }
+                if (hasExtraTurnn)
+                {
+                    statusIcons3[0].SetActive(true);
+                }
+                else
+                {
+                    statusIcons3[0].SetActive(false);
+                }
+                if (hasPoison)
+                {
+                    statusIcons3[1].SetActive(true);
+                }
+                else
+                {
+                    statusIcons3[1].SetActive(false);
+                }
+                if (hasBleed)
+                {
+                    statusIcons3[2].SetActive(true);
+                }
+                else
+                {
+                    statusIcons3[2].SetActive(false);
+                }
+                if (hasHOT)
+                {
+                    statusIcons3[3].SetActive(true);
+                }
+                else
+                {
+                    statusIcons3[3].SetActive(false);
+                }
+                if (hasMOT)
+                {
+                    statusIcons3[4].SetActive(true);
+                }
+                else
+                {
+                    statusIcons3[4].SetActive(false);
+                }
+                if (hasManaFLOW)
+                {
+                    statusIcons3[5].SetActive(true);
+                }
+                else
+                {
+                    statusIcons3[5].SetActive(false);
+                }
+                if (hasManaTAX)
+                {
+                    statusIcons3[6].SetActive(true);
+                }
+                else
+                {
+                    statusIcons3[6].SetActive(false);
+                }
+            }
+            else if (i == 3)
+            {
+                for (int j = 0; j < playableUnits[i].StatusList.Count; j++)
+                {
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.EXTRATURN)
+                    {
+                        hasExtraTurnn = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.POISONED)
+                    {
+                        hasPoison = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.BLEED)
+                    {
+                        hasBleed = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.HOT)
+                    {
+                        hasHOT = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.MOT)
+                    {
+                        hasMOT = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.MANA_FLOW)
+                    {
+                        hasManaFLOW = true;
+                    }
+                    if (playableUnits[i].StatusList[j] == StatusAbilitySO.StatusType.MATA_TAX)
+                    {
+                        hasManaTAX = true;
+                    }
+                }
+                if (hasExtraTurnn)
+                {
+                    statusIcons4[0].SetActive(true);
+                }
+                else
+                {
+                    statusIcons4[0].SetActive(false);
+                }
+                if (hasPoison)
+                {
+                    statusIcons4[1].SetActive(true);
+                }
+                else
+                {
+                    statusIcons4[1].SetActive(false);
+                }
+                if (hasBleed)
+                {
+                    statusIcons4[2].SetActive(true);
+                }
+                else
+                {
+                    statusIcons4[2].SetActive(false);
+                }
+                if (hasHOT)
+                {
+                    statusIcons4[3].SetActive(true);
+                }
+                else
+                {
+                    statusIcons4[3].SetActive(false);
+                }
+                if (hasMOT)
+                {
+                    statusIcons4[4].SetActive(true);
+                }
+                else
+                {
+                    statusIcons4[4].SetActive(false);
+                }
+                if (hasManaFLOW)
+                {
+                    statusIcons4[5].SetActive(true);
+                }
+                else
+                {
+                    statusIcons4[5].SetActive(false);
+                }
+                if (hasManaTAX)
+                {
+                    statusIcons4[6].SetActive(true);
+                }
+                else
+                {
+                    statusIcons4[6].SetActive(false);
+                }
+            }
         }
     }
 
@@ -2311,6 +2784,14 @@ public class CombatManager : MonoBehaviour
         }
 
         OnActionEnded();
+    }
+
+    IEnumerator TurnOnOffFiresCastle()
+    {
+        yield return new WaitForSeconds(2.5f);
+        redFires.SetActive(true);
+        yield return new WaitForSeconds(1.5f);
+        blueFires.SetActive(false);
     }
 
     #endregion
