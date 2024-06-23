@@ -12,11 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c397b1095c93d1343b3337529829b281, type: 3}
   m_Name: DataController
   m_EditorClassIdentifier: 
-  playerPositionInitial: {x: -90, y: 10.175, z: -42}
-  gotKeyInitial: 0
-  currentPlayerZoneInitial: 0
-  playerPosition: {x: -90, y: 10.175, z: -42}
+  playerPosition: {x: -89.220055, y: 10.615, z: -22.995722}
   gotKey: 0
-  currentPlayerZone: 0
+  currentPlayerZone: 3
+  haveBeenInForest: 1
+  haveBeenInSnow: 0
+  haveBeenInRedSnow: 0
+  ogPositionForest: {x: -88.6, y: 11.5, z: -65}
+  ogPositionSnow: {x: -126.25, y: 11, z: -52.4}
+  ogPositionRedSnow: {x: 41.35, y: 16, z: 7.36}
   combatItemsListData:
   - {fileID: 11400000, guid: 60d8cfa40c1c00843974433ff9dc1fd4, type: 2}

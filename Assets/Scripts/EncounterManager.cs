@@ -5,49 +5,63 @@ using UnityEngine.SceneManagement;
 
 public class EncounterManager : MonoBehaviour
 {
-    //[SerializeField] private float encounterTimer = 0;
+    [SerializeField] private float encounterTimer = 0;
+    [SerializeField] private float encounterTimer2 = 0;
+    [SerializeField] private float rbVelocity = 0;
     [SerializeField] private SceneTransition sceneTr;
     [SerializeField] private PlayerController player;
+
+    [Header("ForceEncounter")]
+    [SerializeField] private int failedEncountersCount;
+    [SerializeField] private int maxFailedEncounters;
+
+    Rigidbody rb;
+    CharacterController cC;
 
     [SerializeField] private GameManagerSO gmSO;
     private void Awake()
     {
         player = GetComponent<PlayerController>();
+        rb = GetComponent<Rigidbody>();
+        cC = GetComponent<CharacterController>();
     }
 
     void Start()
     {
-        //encounterTimer = 0;
+
     }
 
+    private void FixedUpdate()
+    {
+
+    }
 
     void Update()
     {
-        //encounterTimer += Time.deltaTime;
-        //if(encounterTimer >= 7)
-        //{
-        //    int random = Random.Range(0, 3);
-        //    if(random == 0)
-        //    {
-        //        GetComponentInParent<PlayerController>().CanMove = false;
-
-        //        GetComponentInParent<PlayerController>().DataCtrlSO.PlayerPosition = GetComponentInParent<PlayerController>().transform.position;
-
-        //        sceneTr.FadeToScene("CombatScene");
-        //    }
-        //    encounterTimer = 0;
-        //}
-        if(Input.GetKeyDown(KeyCode.J))
+        rbVelocity = player.Input.magnitude;
+        encounterTimer += Time.deltaTime;
+        if (encounterTimer >= encounterTimer2)
         {
-            //GetComponentInParent<PlayerController>().CanMove = false;
+            if(Mathf.Abs(rbVelocity) > 0)
+            {
+                int random = Random.Range(0, 4);
+                if (random == 0)
+                {
+                    //player.SaveMapLocation();
+                    sceneTr.FadeToScene("CombatScene");
+                }
+                else
+                {
+                    failedEncountersCount++;
+                }
 
-            GetComponentInParent<PlayerController>().DataCtrlSO.PlayerPosition = GetComponentInParent<PlayerController>().transform.position;
-
-            List<ItemSO> auxList = GetComponent<InventorySistem>().CombatItems;
-
-            player.DataCtrlSO.CombatItemsListData = auxList;
-
-            sceneTr.FadeToScene("CombatScene");
+                if(failedEncountersCount >= maxFailedEncounters)
+                {
+                    //player.SaveMapLocation();
+                    sceneTr.FadeToScene("CombatScene");
+                }
+            }
+            encounterTimer = 0;
         }
     }
 }

@@ -23,6 +23,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private List<AnimatorOverrideController> animOverrides = new List<AnimatorOverrideController>();
     [SerializeField] private int animOverrsIndex = 0;
 
+    [SerializeField] private int currentZone;
+
     //[SerializeField] private bool canMove = true;
     [SerializeField] private GameObject menuPanel; 
     //[SerializeField] private GameObject eCanvas, panelBossFight;
@@ -43,12 +45,15 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private GameObject Cam1, Cam2;
 
     public DataControllerSO DataCtrlSO { get => dataCtrlSO; set => dataCtrlSO = value; }
+    public Vector3 Input { get => input; set => input = value; }
+
     //public bool CanMove { get => canMove; set => canMove = value; }
 
     private void Awake()
     {
         chController= GetComponent<CharacterController>();
         sr = GetComponent<SpriteRenderer>();
+        
     }
 
     private void OnEnable()
@@ -116,8 +121,10 @@ public class PlayerController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        dataCtrlSO.CurrentPlayerZone = 1;
-        transform.position = dataCtrlSO.PlayerPosition + new Vector3(0, 0.5f,0);
+        //dataCtrlSO.CurrentPlayerZone = 1;
+        //LoadBackInTheMap();
+        //StartCoroutine(LoadBackInTheMap());
+        LoadBackInTheMap();
     }
 
     // Update is called once per frame
@@ -129,6 +136,11 @@ public class PlayerController : MonoBehaviour
         ApplyGravity();
 
         SetAnimantor();
+    }
+
+    private void FixedUpdate()
+    {
+        dataCtrlSO.PlayerPosition = transform.position;
     }
 
     void UpdateAnimator()
@@ -227,6 +239,48 @@ public class PlayerController : MonoBehaviour
         controlls.GameplayOoCMenu.OpenMenu.started -= OpenMenu_started;
     }
 
+    public void SaveMapLocation()
+    {
+        dataCtrlSO.PlayerPosition = transform.position;
+    }
 
-
+    private void LoadBackInTheMap()
+    {
+        if(currentZone == 3)
+        {
+            if(dataCtrlSO.HaveBeenInForest)
+            {
+                transform.position = dataCtrlSO.PlayerPosition + new Vector3(0, 1, 0);
+            }
+            else
+            {
+                transform.position = dataCtrlSO.ogPositionForest;
+                dataCtrlSO.HaveBeenInForest = true;
+            }
+        }
+        else if(currentZone == 6)
+        {
+            if (dataCtrlSO.HaveBeenInSnow)
+            {
+                transform.position = dataCtrlSO.PlayerPosition + new Vector3(0, 1, 0);
+            }
+            else
+            {
+                transform.position = dataCtrlSO.ogPositionSnow;
+                dataCtrlSO.HaveBeenInSnow = true;
+            }
+        }
+        else if(currentZone == 9)
+        {
+            if (dataCtrlSO.HaveBeenInRedSnow)
+            {
+                transform.position = dataCtrlSO.PlayerPosition + new Vector3(0, 1, 0);
+            }
+            else
+            {
+                transform.position = dataCtrlSO.ogPositionRedSnow;
+                dataCtrlSO.HaveBeenInRedSnow = true;
+            }
+        }
+    }
 }

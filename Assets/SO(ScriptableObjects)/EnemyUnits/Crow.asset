@@ -16,12 +16,12 @@ MonoBehaviour:
   sprite: {fileID: 21300000, guid: c276329c1e511bc438ffcd4e8cbd1d5d, type: 3}
   hudIcon: {fileID: 21300000, guid: c276329c1e511bc438ffcd4e8cbd1d5d, type: 3}
   material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
-  baseHealth: 3000
-  baseAttack: 50
-  baseMagicPower: 50
-  baseDefense: 50
-  baseMagicDefense: 50
-  baseSpeed: 300
+  baseHealth: 6000
+  baseAttack: 5000
+  baseMagicPower: 100
+  baseDefense: 550
+  baseMagicDefense: 550
+  baseSpeed: 74
   isPlayable: 0
   animOvController: {fileID: 22100000, guid: 9f8afce3ba8be9f40a90537d717c831a, type: 2}
   timerAnim1: 0.5

@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem.XR;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using System.Reflection;
 
 public class MenuController : MonoBehaviour
 {
@@ -16,6 +17,9 @@ public class MenuController : MonoBehaviour
 
     [SerializeField] private Image pointerImage;
 
+    [SerializeField] private ControladorDatosJuego controladorDatosJuego;
+    [SerializeField] private SceneTransition st;
+
     private void OnEnable()
     {
         controlls = new MyControlls();
@@ -25,15 +29,27 @@ public class MenuController : MonoBehaviour
         controlls.GameplayOoCMenu.MenuSelection.started += MenuSelection_started;
         controlls.GameplayOoCMenu.MoveMenuUp.performed += MoveMenuUp_performed;
         controlls.GameplayOoCMenu.MoveMenuDown.performed += MoveMenuDown_performed;
-
         menuOptionIndex = 0;
+
+        pointerImage.rectTransform.position = menuButtons[menuOptionIndex].transform.position + new Vector3(1, 0, 0) * -200;
     }
 
 
 
     private void MenuSelection_started(InputAction.CallbackContext obj)
     {
-        
+        if(menuOptionIndex == 0)
+        {
+            controladorDatosJuego.GuardarDatos();
+        }
+        else if(menuOptionIndex == 1)
+        {
+            st.FadeToScene("MainMenuScene");
+        }
+        else
+        {
+            Application.Quit();
+        }
     }
     private void MoveMenuUp_performed(InputAction.CallbackContext obj)
     {
@@ -65,7 +81,7 @@ public class MenuController : MonoBehaviour
             menuOptionIndex = buttons.Length - 1;
         }
 
-        pointer.rectTransform.position = buttons[menuOptionIndex].transform.position + new Vector3(1, 0, 0) * -100;
+        pointer.rectTransform.position = buttons[menuOptionIndex].transform.position + new Vector3(1, 0, 0) * -200;
     }
 
     void MovePointerDown(Image pointer, RectTransform[] buttons)
@@ -77,7 +93,7 @@ public class MenuController : MonoBehaviour
             menuOptionIndex = 0;
         }
 
-        pointer.rectTransform.position = buttons[menuOptionIndex].transform.position + new Vector3(1, 0, 0) * -100;
+        pointer.rectTransform.position = buttons[menuOptionIndex].transform.position + new Vector3(1, 0, 0) * -200;
     }
 
     private void OnDisable()

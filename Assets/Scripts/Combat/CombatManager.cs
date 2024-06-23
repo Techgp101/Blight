@@ -28,6 +28,8 @@ public class CombatManager : MonoBehaviour
 
     [SerializeField] EnemyUnitSO rebirthUnit;
     [SerializeField] EnemyUnitSO rebirthBossUnit;
+    [SerializeField] EnemyUnitSO forcedCorruptedGhoul;
+    [SerializeField] EnemyUnitSO forcedCorruptedWolf;
 
     [SerializeField] List<Unit> unitsList = new List<Unit>();
 
@@ -128,18 +130,29 @@ public class CombatManager : MonoBehaviour
         //maxEnemyUnits = 3;
         maxPlayerUnits = 4;
 
+        if(currentZone == 4)
+        {
+            maxEnemyUnits = 3;
+        }
+
         aliveUnits = maxEnemyUnits + maxPlayerUnits;
 
         itemsList = dataCtrlSO.CombatItemsListData;
-
         setCombatScenary();
 
         //RenderSettings.skybox = skyboxMat1;
 
         DeactivateExtraUnits();
         //Hay que desactivar los huds de vida y mana de los personajes tambien
-        InitializeEnemies();
-        InitializeCharacters();      
+        if(currentZone != 4)
+        {
+            InitializeEnemies();
+        }
+        else
+        {
+            InitializeMolinoEnemies();
+        }
+        InitializeCharacters();
 
     }
 
@@ -539,6 +552,109 @@ public class CombatManager : MonoBehaviour
             enemyUnits[i].Reposition = enemiesList[unitIndex].Reposicionamiento;
 
             enemyUnits[i].MyIndex = i;
+
+            if (enemyUnits[i].UnitName == "Skull Witch")
+            {
+                enemyUnits[i].StatusList.Add(StatusAbilitySO.StatusType.REBIRTH);
+            }
+            if (enemyUnits[i].UnitName == "Corrupted Monstrosity")
+            {
+                enemyUnits[i].StatusList.Add(StatusAbilitySO.StatusType.REBIRTHBOSS);
+            }
+        }
+    }
+
+    void InitializeMolinoEnemies()
+    {
+        //int unitIndex = 0;
+        for (int i = 0; i < maxEnemyUnits; i++)
+        {
+            if(i == 0 || i == 2)
+            {
+                enemyUnits[i].UnitName = forcedCorruptedGhoul.UnitName;
+
+                enemyUnits[i].CurrentHP = forcedCorruptedGhoul.BaseHealth;
+                enemyUnits[i].MaxHP = forcedCorruptedGhoul.BaseHealth;
+
+                enemyUnits[i].InitialAttack = forcedCorruptedGhoul.BaseAttack;
+                enemyUnits[i].CurrentAttack = forcedCorruptedGhoul.BaseAttack;
+
+                enemyUnits[i].InitialMagicPower = forcedCorruptedGhoul.BaseMagicPower;
+                enemyUnits[i].CurrentMagicPower = forcedCorruptedGhoul.BaseMagicPower;
+
+                enemyUnits[i].InitialDefense = forcedCorruptedGhoul.BaseDefense;
+                enemyUnits[i].CurrentDefense = forcedCorruptedGhoul.BaseDefense;
+
+                enemyUnits[i].InitialMagicDefense = forcedCorruptedGhoul.BaseMagicDefense;
+                enemyUnits[i].CurrentMagicDefense = forcedCorruptedGhoul.BaseMagicDefense;
+
+                enemyUnits[i].InitialSpeed = forcedCorruptedGhoul.BaseSpeed;
+                enemyUnits[i].CurrentSpeed = forcedCorruptedGhoul.BaseSpeed;
+
+                enemyUnits[i].IsPlayable = false;
+
+                enemyUnits[i].GivenExp = forcedCorruptedGhoul.GivenEXP;
+
+                enemyUnits[i].AbilitiesList = forcedCorruptedGhoul.AbilitiesList;
+
+                enemyUnits[i].GetComponent<SpriteRenderer>().sprite = forcedCorruptedGhoul.Sprite;
+                enemyUnits[i].GetComponent<SpriteRenderer>().material = forcedCorruptedGhoul.Material;
+
+                enemyUnits[i].UnitIcon = forcedCorruptedGhoul.HudIcon;
+
+                enemyUnits[i].AnimOverrideController = forcedCorruptedGhoul.AnimOvController;
+
+                enemyUnits[i].Ability1AnimationTimer = forcedCorruptedGhoul.TimerAnim1;
+                enemyUnits[i].Ability2AnimationTimer = forcedCorruptedGhoul.TimerAnim2;
+
+                enemyUnits[i].ScaleFact = forcedCorruptedGhoul.ScaleFactor;
+                enemyUnits[i].Reposition = forcedCorruptedGhoul.Reposicionamiento;
+
+                enemyUnits[i].MyIndex = i;
+            }
+            else
+            {
+                enemyUnits[i].UnitName = forcedCorruptedWolf.UnitName;
+
+                enemyUnits[i].CurrentHP = forcedCorruptedWolf.BaseHealth;
+                enemyUnits[i].MaxHP = forcedCorruptedWolf.BaseHealth;
+
+                enemyUnits[i].InitialAttack = forcedCorruptedWolf.BaseAttack;
+                enemyUnits[i].CurrentAttack = forcedCorruptedWolf.BaseAttack;
+
+                enemyUnits[i].InitialMagicPower = forcedCorruptedWolf.BaseMagicPower;
+                enemyUnits[i].CurrentMagicPower = forcedCorruptedWolf.BaseMagicPower;
+
+                enemyUnits[i].InitialDefense = forcedCorruptedWolf.BaseDefense;
+                enemyUnits[i].CurrentDefense = forcedCorruptedWolf.BaseDefense;
+
+                enemyUnits[i].InitialMagicDefense = forcedCorruptedWolf.BaseMagicDefense;
+                enemyUnits[i].CurrentMagicDefense = forcedCorruptedWolf.BaseMagicDefense;
+
+                enemyUnits[i].InitialSpeed = forcedCorruptedWolf.BaseSpeed;
+                enemyUnits[i].CurrentSpeed = forcedCorruptedWolf.BaseSpeed;
+
+                enemyUnits[i].IsPlayable = false;
+
+                enemyUnits[i].GivenExp = forcedCorruptedWolf.GivenEXP;
+
+                enemyUnits[i].AbilitiesList = forcedCorruptedWolf.AbilitiesList;
+
+                enemyUnits[i].GetComponent<SpriteRenderer>().sprite = forcedCorruptedWolf.Sprite;
+                enemyUnits[i].GetComponent<SpriteRenderer>().material = forcedCorruptedWolf.Material;
+
+                enemyUnits[i].UnitIcon = forcedCorruptedWolf.HudIcon;
+
+                enemyUnits[i].AnimOverrideController = forcedCorruptedWolf.AnimOvController;
+
+                enemyUnits[i].Ability1AnimationTimer = forcedCorruptedWolf.TimerAnim1;
+                enemyUnits[i].Ability2AnimationTimer = forcedCorruptedWolf.TimerAnim2;
+
+                enemyUnits[i].ScaleFact = forcedCorruptedWolf.ScaleFactor;
+                enemyUnits[i].Reposition = forcedCorruptedWolf.Reposicionamiento;
+
+                enemyUnits[i].MyIndex = i;
+            }
 
             if (enemyUnits[i].UnitName == "Skull Witch")
             {
@@ -963,11 +1079,11 @@ public class CombatManager : MonoBehaviour
 
     void MoveSelectionArrow(RectTransform[] arrayButtons, Image menuArrow, int buttonsAvaiable)
     {
-        menuArrow.rectTransform.position = arrayButtons[usedAbilityIndex].position + new Vector3 (-150, -5, 0);
+        menuArrow.rectTransform.position = arrayButtons[usedAbilityIndex].position + new Vector3 (-190, -5, 0);
     }
     void MoveSelectionArrowDown(RectTransform[] arrayButtons, Image menuArrow, int buttonsAvaiable)
     {
-        menuArrow.rectTransform.position = arrayButtons[usedAbilityIndex].position + new Vector3(-150, -5, 0);
+        menuArrow.rectTransform.position = arrayButtons[usedAbilityIndex].position + new Vector3(-190, -5, 0);
 
         if(buttonsAvaiable > 0)
         {

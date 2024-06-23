@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6565664e3301f37459aa6cd9c868c269, type: 3}
   m_Name: CombatSettings
   m_EditorClassIdentifier: 
-  sceneIndex: 10
-  minSpawn: 1
-  maxSpawn: 2
+  sceneIndex: 9
+  minSpawn: 2
+  maxSpawn: 5

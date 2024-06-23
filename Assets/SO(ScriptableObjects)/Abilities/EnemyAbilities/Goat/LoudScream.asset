@@ -32,7 +32,7 @@ MonoBehaviour:
   areaBUT: 0
   displacement: {x: 0, y: -10, z: 0}
   rotation: {x: 0, y: 0, z: 0}
-  changeAmount: 1.2
+  changeAmount: 1.1
   changingAttackStat: 0
   changingMagicPowerStat: 0
   changingDefenseStat: 1

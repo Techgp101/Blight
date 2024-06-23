@@ -32,5 +32,5 @@ MonoBehaviour:
   areaBUT: 1
   displacement: {x: -40, y: 0, z: 0}
   rotation: {x: 0, y: 0, z: 0}
-  abilityDamage: 100
+  abilityDamage: 120
   magicAttack: 1

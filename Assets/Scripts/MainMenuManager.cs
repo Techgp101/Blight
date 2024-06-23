@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MainMenuManager : MonoBehaviour
 {
@@ -12,6 +13,11 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] private bool inMenu1 = false;
 
     [SerializeField] private GameObject[] arrayButtonsMainMenu = new GameObject[5];
+    [SerializeField] private Image menuPointer;
+
+    [SerializeField] private SceneTransition sT;
+    [SerializeField] private DataControllerSO dataCtrl;
+    [SerializeField] private ControladorDatosJuego ctrlDatosJuego;
     private void OnEnable()
     {
         controlls = new MyControlls();
@@ -27,6 +33,7 @@ public class MainMenuManager : MonoBehaviour
     private void Start()
     {
         inMenu1 = true;
+        MovePointer();
     }
 
     private void Interact_started(InputAction.CallbackContext obj)
@@ -41,6 +48,7 @@ public class MainMenuManager : MonoBehaviour
         {
             index1 = arrayButtonsMainMenu.Length - 1;
         }
+        MovePointer();
     }
 
     private void MoveDown_started(InputAction.CallbackContext obj)
@@ -50,6 +58,7 @@ public class MainMenuManager : MonoBehaviour
         {
             index1 = 0;
         }
+        MovePointer();
     }
 
     private void GoBack_started(InputAction.CallbackContext obj)
@@ -65,21 +74,17 @@ public class MainMenuManager : MonoBehaviour
             {
                 case 0:
                     //New Game Button
+                    NewGameReset();
+                    sT.FadeToScene("CampfireScene");
                     break;
 
                 case 1:
                     // Load Game Button
+                    ctrlDatosJuego.CargarDatos();
+                    StartCoroutine(LoadGameFunciton());
                     break;
 
                 case 2:
-                    //Settings Button
-                    break;
-
-                case 3:
-                    //Credits Button
-                    break;
-
-                case 4:
                     //Exit Game Button
                     Application.Quit();
                     break;
@@ -89,6 +94,36 @@ public class MainMenuManager : MonoBehaviour
         }
     }
 
+    void MovePointer()
+    {
+        menuPointer.rectTransform.position = arrayButtonsMainMenu[index1].transform.position + new Vector3(-300, -5, 0);
+    }
+
+    void NewGameReset()
+    {
+        dataCtrl.HaveBeenInForest = false;
+        dataCtrl.HaveBeenInSnow = false;
+        dataCtrl.HaveBeenInRedSnow = false;
+    }
+
+    IEnumerator LoadGameFunciton()
+    {
+        yield return new WaitForEndOfFrame();
+        yield return new WaitForEndOfFrame();
+        yield return new WaitForEndOfFrame();
+        if(dataCtrl.CurrentPlayerZone == 3)
+        {
+            sT.FadeToScene("ForestWorld");
+        }
+        else if(dataCtrl.CurrentPlayerZone == 6)
+        {
+            sT.FadeToScene("SnowWorld");
+        }
+        else if(dataCtrl.CurrentPlayerZone == 9)
+        {
+            sT.FadeToScene("SnowWorldRed_WEIRD");
+        }
+    }
 
     private void OnDisable()
     {

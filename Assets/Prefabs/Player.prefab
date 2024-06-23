@@ -70,6 +70,9 @@ MonoBehaviour:
   sceneTr: {fileID: 0}
   gmSO: {fileID: 11400000, guid: 96dafd3bb4e0b3640a0ae6ab6a41e365, type: 2}
   dataCtrlSO: {fileID: 11400000, guid: c89c4a5f915e43849a962e0d48f54458, type: 2}
+  sceneTrans: {fileID: 0}
+  Cam1: {fileID: 0}
+  Cam2: {fileID: 0}
 --- !u!114 &6706587283068702924
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -117,8 +120,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 425cc300a73d5cf49a548a324b6505d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  encounterTimer: 0
+  encounterTimer2: 0
+  rbVelocity: 0
   sceneTr: {fileID: 0}
   player: {fileID: 0}
+  failedEncountersCount: 0
+  maxFailedEncounters: 0
   gmSO: {fileID: 11400000, guid: 96dafd3bb4e0b3640a0ae6ab6a41e365, type: 2}
 --- !u!212 &6706587283068702922
 SpriteRenderer:
@@ -221,7 +229,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 112
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
 --- !u!143 &6706587283068702927
 CharacterController:
   m_ObjectHideFlags: 0

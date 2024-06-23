@@ -47,4 +47,5 @@ MonoBehaviour:
   setToSceneIndex: 3
   setToMinSpawn: 2
   setToMaxSpawn: 5
+  dataController: {fileID: 11400000, guid: c89c4a5f915e43849a962e0d48f54458, type: 2}
   dataCombatSetts: {fileID: 11400000, guid: 8972e3fa0c77014468b4e816a2c32bdc, type: 2}

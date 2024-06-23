@@ -32,5 +32,5 @@ MonoBehaviour:
   areaBUT: 0
   displacement: {x: 0, y: 0, z: 0}
   rotation: {x: 0, y: 0, z: 0}
-  addedTurns: 3
+  addedTurns: 2
   statusName: 6

@@ -22,7 +22,7 @@ MonoBehaviour:
   usesMana: 1
   manaCost: 200
   charges: 1
-  chargeAmount: 10
+  chargeAmount: 22
   showDamageNumbers: 0
   animtrigger: 1
   prefabVFX: {fileID: 4136231620218066985, guid: e65b53e07ef6a1e4b9144dc1fa0c9729,
