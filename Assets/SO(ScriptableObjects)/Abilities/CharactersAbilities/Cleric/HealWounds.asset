@@ -15,12 +15,12 @@ MonoBehaviour:
   abilityType: 1
   abilityName: Heal Wounds
   abilityDescription: Heal a lot to one of the team members
-  abilityDataDescription: 'Heal Power : 100'
+  abilityDataDescription: 'Heal Power : 200'
   isTargetingEnemies: 0
   isOnArea: 0
   isSelfCast: 0
   usesMana: 1
-  manaCost: 5
+  manaCost: 400
   charges: 1
   chargeAmount: 10
   showDamageNumbers: 1
@@ -35,4 +35,4 @@ MonoBehaviour:
   isAnItem: 0
   healType: 0
   statusToHealType: 0
-  healingPower: 100
+  healingPower: 200

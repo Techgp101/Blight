@@ -15,12 +15,12 @@ MonoBehaviour:
   abilityType: 0
   abilityName: Holy Light
   abilityDescription: Hit your opponents with holy magic.
-  abilityDataDescription: 'DAMAGE : 50'
+  abilityDataDescription: 'DAMAGE : 25'
   isTargetingEnemies: 1
   isOnArea: 1
   isSelfCast: 0
   usesMana: 1
-  manaCost: 5
+  manaCost: 250
   charges: 1
   chargeAmount: 10
   showDamageNumbers: 1
@@ -32,5 +32,5 @@ MonoBehaviour:
   areaBUT: 0
   displacement: {x: 0, y: 0, z: 0}
   rotation: {x: 0, y: 0, z: 0}
-  abilityDamage: 50
+  abilityDamage: 25
   magicAttack: 1

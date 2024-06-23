@@ -16,12 +16,12 @@ MonoBehaviour:
   sprite: {fileID: 21300000, guid: 32a1c86ece9aa3641be6247c3a4d6c50, type: 3}
   hudIcon: {fileID: 21300000, guid: 32a1c86ece9aa3641be6247c3a4d6c50, type: 3}
   material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
-  baseHealth: 1562
-  baseAttack: 100
-  baseMagicPower: 50
-  baseDefense: 60
-  baseMagicDefense: 60
-  baseSpeed: 225
+  baseHealth: 45000
+  baseAttack: 10000
+  baseMagicPower: 1000
+  baseDefense: 450
+  baseMagicDefense: 400
+  baseSpeed: 50
   isPlayable: 1
   animOvController: {fileID: 22100000, guid: 5c6fc5074b776644db59a8484376b33b, type: 2}
   timerAnim1: 0.5
@@ -34,8 +34,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 45d7094255dbd3a4ab706ce73556ab4a, type: 2}
   scaleFactor: 1.11
   reposicionamiento: {x: 0, y: 1.14, z: 0}
-  mana: 24
-  aggroValue: 8
+  mana: 1000
+  aggroValue: 12
   characterIndex: 1
   characterLevel: 1
   currentEXP: 20

@@ -15,12 +15,12 @@ MonoBehaviour:
   abilityType: 0
   abilityName: Meteor Rain
   abilityDescription: Throw meteors to your enemies, dealing damage to all of them.
-  abilityDataDescription: 'DAMAGE : 40'
+  abilityDataDescription: 'DAMAGE : 85'
   isTargetingEnemies: 1
   isOnArea: 1
   isSelfCast: 0
   usesMana: 1
-  manaCost: 5
+  manaCost: 200
   charges: 1
   chargeAmount: 10
   showDamageNumbers: 1
@@ -32,5 +32,5 @@ MonoBehaviour:
   areaBUT: 1
   displacement: {x: 25, y: -7, z: 0}
   rotation: {x: 0, y: 0, z: 0}
-  abilityDamage: 100000
+  abilityDamage: 85
   magicAttack: 1

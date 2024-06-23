@@ -20,7 +20,7 @@ MonoBehaviour:
   isOnArea: 0
   isSelfCast: 0
   usesMana: 1
-  manaCost: 10
+  manaCost: 550
   charges: 1
   chargeAmount: 15
   showDamageNumbers: 0

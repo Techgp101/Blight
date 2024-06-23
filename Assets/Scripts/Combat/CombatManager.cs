@@ -815,7 +815,7 @@ public class CombatManager : MonoBehaviour
         {
             if (unitsList[unitsListIndex].StatusList[i] == StatusAbilitySO.StatusType.POISONED)
             {
-                unitsList[unitsListIndex].CurrentHP -= 100;
+                unitsList[unitsListIndex].CurrentHP = unitsList[unitsListIndex].CurrentHP - (unitsList[unitsListIndex].CurrentHP * 6 / 100);
                 unitsList[unitsListIndex].StatusList.Remove(StatusAbilitySO.StatusType.POISONED);
                 i = unitsList[unitsListIndex].StatusList.Count;
             }
@@ -844,7 +844,7 @@ public class CombatManager : MonoBehaviour
         {
             if (unitsList[unitsListIndex].StatusList[i] == StatusAbilitySO.StatusType.HOT)
             {
-                int auxHP = unitsList[unitsListIndex].MaxHP * 10 / 100;
+                int auxHP = unitsList[unitsListIndex].MaxHP * 6 / 100;
                 unitsList[unitsListIndex].CurrentHP += auxHP;
                 unitsList[unitsListIndex].StatusList.Remove(StatusAbilitySO.StatusType.HOT);
                 i = unitsList[unitsListIndex].StatusList.Count;
@@ -854,7 +854,7 @@ public class CombatManager : MonoBehaviour
         {
             if (unitsList[unitsListIndex].StatusList[i] == StatusAbilitySO.StatusType.MOT)
             {
-                int auxMana = unitsList[unitsListIndex].GetComponent<PlayableUnit>().InitialUnitMana * 15 / 100;
+                int auxMana = unitsList[unitsListIndex].GetComponent<PlayableUnit>().InitialUnitMana * 6 / 100;
                 unitsList[unitsListIndex].GetComponent<PlayableUnit>().CurrentUnitMana += auxMana;
                 unitsList[unitsListIndex].StatusList.Remove(StatusAbilitySO.StatusType.MOT);
                 i = unitsList[unitsListIndex].StatusList.Count;
@@ -883,7 +883,7 @@ public class CombatManager : MonoBehaviour
         {
             if (unitsList[unitsListIndex].StatusList[i] == StatusAbilitySO.StatusType.BLEED)
             {
-                bleedPorcetange += 5;
+                bleedPorcetange += 3;
                 isBleeding = true;
             }
         }

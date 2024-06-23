@@ -15,12 +15,12 @@ MonoBehaviour:
   abilityType: 1
   abilityName: Luminescence
   abilityDescription: Heal a small amount all of your team members.
-  abilityDataDescription: 'Heal Power : 50'
+  abilityDataDescription: 'Heal Power : 120'
   isTargetingEnemies: 0
   isOnArea: 1
   isSelfCast: 0
   usesMana: 1
-  manaCost: 5
+  manaCost: 750
   charges: 1
   chargeAmount: 10
   showDamageNumbers: 1
@@ -35,4 +35,4 @@ MonoBehaviour:
   isAnItem: 0
   healType: 0
   statusToHealType: 0
-  healingPower: 50
+  healingPower: 120

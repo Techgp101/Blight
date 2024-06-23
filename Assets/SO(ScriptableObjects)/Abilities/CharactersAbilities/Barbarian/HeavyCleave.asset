@@ -15,12 +15,12 @@ MonoBehaviour:
   abilityType: 0
   abilityName: Heavy Cleave
   abilityDescription: Deal hard damage to one of your enemies.
-  abilityDataDescription: 'Damage : 100'
+  abilityDataDescription: 'Damage : 150'
   isTargetingEnemies: 1
   isOnArea: 0
   isSelfCast: 0
   usesMana: 1
-  manaCost: 5
+  manaCost: 120
   charges: 1
   chargeAmount: 10
   showDamageNumbers: 1
@@ -32,5 +32,5 @@ MonoBehaviour:
   areaBUT: 0
   displacement: {x: -14, y: 0, z: 0}
   rotation: {x: 0, y: 0, z: 0}
-  abilityDamage: 100
+  abilityDamage: 150
   magicAttack: 0

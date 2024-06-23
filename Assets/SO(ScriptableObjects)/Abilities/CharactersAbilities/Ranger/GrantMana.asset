@@ -15,12 +15,12 @@ MonoBehaviour:
   abilityType: 1
   abilityName: Grant Mana
   abilityDescription: Provide some extra mana to one of your team members.
-  abilityDataDescription: 'Mana : 20'
+  abilityDataDescription: 'Healing Mana  : 900'
   isTargetingEnemies: 0
   isOnArea: 0
   isSelfCast: 0
   usesMana: 1
-  manaCost: 5
+  manaCost: 100
   charges: 1
   chargeAmount: 10
   showDamageNumbers: 0
@@ -35,4 +35,4 @@ MonoBehaviour:
   isAnItem: 0
   healType: 1
   statusToHealType: 0
-  healingPower: 20
+  healingPower: 900

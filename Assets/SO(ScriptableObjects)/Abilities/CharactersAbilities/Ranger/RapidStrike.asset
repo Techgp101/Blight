@@ -15,12 +15,12 @@ MonoBehaviour:
   abilityType: 0
   abilityName: Rapid Strike
   abilityDescription: A quick and strong blow to hurt one of your enemies.
-  abilityDataDescription: 'Damage : '
+  abilityDataDescription: 'Damage : 125'
   isTargetingEnemies: 1
   isOnArea: 0
   isSelfCast: 0
   usesMana: 0
-  manaCost: 5
+  manaCost: 200
   charges: 1
   chargeAmount: 10
   showDamageNumbers: 1
@@ -32,5 +32,5 @@ MonoBehaviour:
   areaBUT: 0
   displacement: {x: -15, y: 0, z: 0}
   rotation: {x: 0, y: 0, z: 0}
-  abilityDamage: 90
+  abilityDamage: 125
   magicAttack: 0

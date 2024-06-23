@@ -36,7 +36,7 @@ public class OffensiveAblitySO : AbilitySO
             }
             if (hasManaTax)
             {
-                manaAUX = manaAUX * 125 / 100;
+                manaAUX = manaAUX * 110 / 100;
             }
 
             bool hasManaFlow = false;
@@ -49,7 +49,7 @@ public class OffensiveAblitySO : AbilitySO
             }
             if (hasManaFlow)
             {
-                manaAUX = manaAUX * 75 / 100;
+                manaAUX = manaAUX * 90 / 100;
             }
             caster.GetComponent<PlayableUnit>().CurrentUnitMana -= manaAUX;
         }

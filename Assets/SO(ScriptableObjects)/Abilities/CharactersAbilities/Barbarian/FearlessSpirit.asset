@@ -20,7 +20,7 @@ MonoBehaviour:
   isOnArea: 1
   isSelfCast: 0
   usesMana: 1
-  manaCost: 5
+  manaCost: 100
   charges: 1
   chargeAmount: 10
   showDamageNumbers: 0
@@ -32,7 +32,7 @@ MonoBehaviour:
   areaBUT: 0
   displacement: {x: 0, y: 0, z: 0}
   rotation: {x: 0, y: 0, z: 0}
-  changeAmount: 0.85
+  changeAmount: 0.9
   changingAttackStat: 0
   changingMagicPowerStat: 0
   changingDefenseStat: 1

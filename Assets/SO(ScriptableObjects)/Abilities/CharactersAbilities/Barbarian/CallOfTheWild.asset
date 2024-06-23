@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: CallOfTheWild
   m_EditorClassIdentifier: 
   abilityType: 2
-  abilityName: Call of the Wild
+  abilityName: Wild Call
   abilityDescription: Raise a lot your attack in exchange of some of your defense.
   abilityDataDescription: +Atk / -Def
   isTargetingEnemies: 0
   isOnArea: 0
   isSelfCast: 0
   usesMana: 1
-  manaCost: 5
+  manaCost: 50
   charges: 1
   chargeAmount: 10
   showDamageNumbers: 0
@@ -32,7 +32,7 @@ MonoBehaviour:
   areaBUT: 0
   displacement: {x: 0, y: -8, z: 0}
   rotation: {x: 0, y: 0, z: 0}
-  changeAmount: 1.25
+  changeAmount: 1.1
   changingAttackStat: 1
   changingMagicPowerStat: 0
   changingDefenseStat: 1
