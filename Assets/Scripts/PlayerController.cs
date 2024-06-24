@@ -208,6 +208,10 @@ public class PlayerController : MonoBehaviour
         {
             sceneTrans.FadeToScene("MolinoScene");
         }
+        if (other.CompareTag("LoadCabin"))
+        {
+            sceneTrans.FadeToScene("CabinScene");
+        }
     }
 
     private void OnTriggerExit(Collider other)

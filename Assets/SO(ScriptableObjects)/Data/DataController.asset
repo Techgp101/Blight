@@ -12,14 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c397b1095c93d1343b3337529829b281, type: 3}
   m_Name: DataController
   m_EditorClassIdentifier: 
-  playerPosition: {x: -89.220055, y: 10.615, z: -22.995722}
+  playerPosition: {x: -88.6, y: 12, z: -65}
   gotKey: 0
   currentPlayerZone: 3
-  haveBeenInForest: 1
+  haveBeenInForest: 0
   haveBeenInSnow: 0
   haveBeenInRedSnow: 0
   ogPositionForest: {x: -88.6, y: 11.5, z: -65}
   ogPositionSnow: {x: -126.25, y: 11, z: -52.4}
   ogPositionRedSnow: {x: 41.35, y: 16, z: 7.36}
   combatItemsListData:
+  - {fileID: 11400000, guid: e8a82e2e7bc8ad14faa687f411658d87, type: 2}
+  - {fileID: 11400000, guid: 190bd5e93e0743245bd8c13f08180dd0, type: 2}
+  - {fileID: 11400000, guid: a22c25f05234de44583727acfd514923, type: 2}
   - {fileID: 11400000, guid: 60d8cfa40c1c00843974433ff9dc1fd4, type: 2}
+  - {fileID: 11400000, guid: f6198861fc7bacf44992defbacbfce69, type: 2}

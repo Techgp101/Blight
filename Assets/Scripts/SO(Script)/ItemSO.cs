@@ -6,7 +6,7 @@ using UnityEngine;
 public class ItemSO : ScriptableObject
 {
     //[SerializeField] private string itemName; //Probablemente esto debería ser un enum
-    public enum ItemType { POCION, HIPERPOCION, MANAPOTION, REVIVIR, MAXREVIVIR, ANTIDOTO }
+    public enum ItemType { POCION, HIPERPOCION, MANAPOTION, REVIVIR, MAXREVIVIR, ANTIDOTO , ELIXIR, BANDAGE, POTION, REVIVE, LARGEREVIVE }
     [SerializeField] ItemType itemType;
     [SerializeField] private int itemAmount;
     [SerializeField] private bool usableInCombat;

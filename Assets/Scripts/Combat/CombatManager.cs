@@ -54,7 +54,7 @@ public class CombatManager : MonoBehaviour
 
     [SerializeField] private TMP_Text abDescriptionText, abDamageText, abChargeNumberText;
 
-    [SerializeField] private GameObject menuPanel1, menuPanel2, menuPanel3, gameOverPanel, experiencePanel;
+    [SerializeField] private GameObject menuPanel1, menuPanel2, menuPanel3, gameOverPanel, experiencePanel, eventTextPanel, TurnOrderBarPanel;
     [SerializeField] private Image menuArrow1, menuArrow2;
 
     [SerializeField] private CharacterHUD[] chHUDs = new CharacterHUD[4];
@@ -137,7 +137,7 @@ public class CombatManager : MonoBehaviour
 
         aliveUnits = maxEnemyUnits + maxPlayerUnits;
 
-        itemsList = dataCtrlSO.CombatItemsListData;
+        //itemsList = dataCtrlSO.CombatItemsListData;
         setCombatScenary();
 
         //RenderSettings.skybox = skyboxMat1;
@@ -728,13 +728,13 @@ public class CombatManager : MonoBehaviour
         }
 
         // ES BASTANTE POSIBLE QUE ESTO NO HAGA FALTA CUANDO LA CARGA ENTRE ESCENAS Y SECUENCIACION FUNCIONE BIEN
-        for(int i = 0; i < itemsList.Count; i++)
-        {
-            if (itemsList[i].ItemAmount <= 0)
-            {
-                itemsList.Remove(itemsList[i]);
-            }
-        }
+        //for(int i = 0; i < itemsList.Count; i++)
+        //{
+        //    if (itemsList[i].ItemAmount <= 0)
+        //    {
+        //        itemsList.Remove(itemsList[i]);
+        //    }
+        //}
 
         UpdateItemsListOnUnits();
     }
@@ -1430,11 +1430,11 @@ public class CombatManager : MonoBehaviour
 
         eventText.text = unitsList[unitsListIndex].UnitName + " used " + unitsList[unitsListIndex].UnitItemsList[usedAbilityIndex].ItemAbility.AbilityName;
 
-        itemsList[usedAbilityIndex].ItemAmount--;
-        if (itemsList[usedAbilityIndex].ItemAmount <= 0)
-        {
-            itemsList.Remove(itemsList[usedAbilityIndex]);
-        }
+        //itemsList[usedAbilityIndex].ItemAmount--;
+        //if (itemsList[usedAbilityIndex].ItemAmount <= 0)
+        //{
+        //    itemsList.Remove(itemsList[usedAbilityIndex]);
+        //}
 
         UpdateItemsListOnUnits();
 
@@ -1471,7 +1471,7 @@ public class CombatManager : MonoBehaviour
             menuPanel2Buttons[i].gameObject.SetActive(true);
             TextMeshProUGUI[] arrayTextsButtons = menuPanel2Buttons[i].GetComponentsInChildren<TextMeshProUGUI>();
             arrayTextsButtons[0].text = itemsList[i].ItemType1.ToString();
-            arrayTextsButtons[1].text = "x" + itemsList[i].ItemAmount;
+            arrayTextsButtons[1].text = "";
         }
     }
 
@@ -1768,11 +1768,11 @@ public class CombatManager : MonoBehaviour
                 }
                 else if(unitsList[i].GetComponent<PlayableUnit>().ChgeState == PlayableUnit.ChargeState.MEDIUM)
                 {
-                    unitsList[i].CurrentSpeed = (int)Mathf.Round(unitsList[i].InitialSpeed * 1.5f);
+                    unitsList[i].CurrentSpeed = (int)Mathf.Round(unitsList[i].InitialSpeed * 1.1f);
                 }
                 else if(unitsList[i].GetComponent<PlayableUnit>().ChgeState == PlayableUnit.ChargeState.HIGH)
                 {
-                    unitsList[i].CurrentSpeed = (int)Mathf.Round(unitsList[i].InitialSpeed * 2f);
+                    unitsList[i].CurrentSpeed = (int)Mathf.Round(unitsList[i].InitialSpeed * 1.2f);
                 }
                 else if(unitsList[i].GetComponent<PlayableUnit>().ChgeState == PlayableUnit.ChargeState.OVERCHARGE)
                 {
@@ -1899,6 +1899,8 @@ public class CombatManager : MonoBehaviour
         for(int i = 0; i < maxPlayerUnits; i++)
         {
             chHUDs[i].gameObject.SetActive(false);
+            eventTextPanel.gameObject.SetActive(false);
+            TurnOrderBarPanel.gameObject.SetActive(false);
         }
         StartCoroutine(SetExperiencePanel());
     }
@@ -2830,7 +2832,7 @@ public class CombatManager : MonoBehaviour
             chEXPHUDs[i].SetCharacterEXPHUD(playableUnits[i]);
         }
 
-        yield return new WaitForSeconds(4f);
+        yield return new WaitForSeconds(1.5f);
 
 
         for (int i = 0; i < maxPlayerUnits; i++)
@@ -2883,17 +2885,17 @@ public class CombatManager : MonoBehaviour
 
         yield return new WaitForSeconds(3f);
 
-        unitsList[unitsListIndex].GetComponent<PlayableUnit>().ChargeAmount -= (int)Mathf.Round(unitsList[unitsListIndex].GetComponent<PlayableUnit>().ChargeAmount * 0.75f);
+        unitsList[unitsListIndex].GetComponent<PlayableUnit>().ChargeAmount -= (int)Mathf.Round(unitsList[unitsListIndex].GetComponent<PlayableUnit>().ChargeAmount * 0.80f);
         if(unitsList[unitsListIndex].GetComponent<PlayableUnit>().ChargeAmount < 0)
         {
             unitsList[unitsListIndex].GetComponent<PlayableUnit>().ChargeAmount = 0;
         }
-        unitsList[unitsListIndex].CurrentHP += (int)Mathf.Round(unitsList[unitsListIndex].MaxHP * 0.2f);
+        unitsList[unitsListIndex].CurrentHP += (int)Mathf.Round(unitsList[unitsListIndex].MaxHP * 0.1f);
         if(unitsList[unitsListIndex].CurrentHP > unitsList[unitsListIndex].MaxHP)
         {
             unitsList[unitsListIndex].CurrentHP = unitsList[unitsListIndex].MaxHP;
         }
-        unitsList[unitsListIndex].GetComponent<PlayableUnit>().CurrentUnitMana += (int)Mathf.Round(unitsList[unitsListIndex].GetComponent<PlayableUnit>().InitialUnitMana * 0.15f);
+        unitsList[unitsListIndex].GetComponent<PlayableUnit>().CurrentUnitMana += (int)Mathf.Round(unitsList[unitsListIndex].GetComponent<PlayableUnit>().InitialUnitMana * 0.1f);
         if(unitsList[unitsListIndex].GetComponent<PlayableUnit>().CurrentUnitMana > unitsList[unitsListIndex].GetComponent<PlayableUnit>().InitialUnitMana)
         {
             unitsList[unitsListIndex].GetComponent<PlayableUnit>().CurrentUnitMana = unitsList[unitsListIndex].GetComponent<PlayableUnit>().InitialUnitMana;

@@ -10,17 +10,28 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ac725ccd6a613ec4d94fd218e442d65e, type: 3}
-  m_Name: PocionAbility
+  m_Name: ElixirAbility
   m_EditorClassIdentifier: 
-  abilityName: Pocion
-  abilityDescription: Cura 200 mi rey
-  abilityDataDescription: 'Heal : 200'
+  abilityType: 1
+  abilityName: Elixir
+  abilityDescription: Cures Posion.
+  abilityDataDescription: 
   isTargetingEnemies: 0
-  isOnArea: 1
+  isOnArea: 0
+  isSelfCast: 0
   usesMana: 0
   manaCost: 0
   charges: 0
   chargeAmount: 0
+  showDamageNumbers: 0
+  animtrigger: 1
+  prefabVFX: {fileID: 0}
+  timeToStartVFX: 0
+  timeToDestroyVFX: 0
+  areaBUT: 0
+  displacement: {x: 0, y: 0, z: 0}
+  rotation: {x: 0, y: 0, z: 0}
   isAnItem: 1
-  healType: 0
-  healingPower: 200
+  healType: 3
+  statusToHealType: 0
+  healingPower: 0

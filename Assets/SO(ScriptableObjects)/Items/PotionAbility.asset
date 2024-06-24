@@ -10,17 +10,28 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ac725ccd6a613ec4d94fd218e442d65e, type: 3}
-  m_Name: RevivirAbility
+  m_Name: PotionAbility
   m_EditorClassIdentifier: 
-  abilityName: Revivir
-  abilityDescription: Te revivi a los panas muertos
-  abilityDataDescription: 'Heal : 150'
+  abilityType: 1
+  abilityName: Potion
+  abilityDescription: Cures Mana Tax.
+  abilityDataDescription: 
   isTargetingEnemies: 0
   isOnArea: 0
+  isSelfCast: 0
   usesMana: 0
   manaCost: 0
   charges: 0
   chargeAmount: 0
+  showDamageNumbers: 0
+  animtrigger: 1
+  prefabVFX: {fileID: 0}
+  timeToStartVFX: 0
+  timeToDestroyVFX: 0
+  areaBUT: 0
+  displacement: {x: 0, y: 0, z: 0}
+  rotation: {x: 0, y: 0, z: 0}
   isAnItem: 1
-  healType: 2
-  healingPower: 150
+  healType: 3
+  statusToHealType: 1
+  healingPower: 0

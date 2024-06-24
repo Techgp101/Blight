@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5102e767539972b4fbc0f29be1eda956, type: 3}
-  m_Name: Antidoto
+  m_Name: 0_Potion
   m_EditorClassIdentifier: 
-  itemType: 5
-  itemAmount: 3
+  itemType: 8
+  itemAmount: 1
   usableInCombat: 1
-  indexOrder: 5
-  itemAbility: {fileID: 11400000, guid: 6f2ade4d9c7418b4b829380c8f21a2e2, type: 2}
+  indexOrder: 2
+  itemAbility: {fileID: 11400000, guid: bf11b46130adbfa418f5b744cb4ee68c, type: 2}
