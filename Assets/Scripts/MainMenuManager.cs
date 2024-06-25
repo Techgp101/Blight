@@ -81,7 +81,10 @@ public class MainMenuManager : MonoBehaviour
                 case 1:
                     // Load Game Button
                     ctrlDatosJuego.CargarDatos();
-                    StartCoroutine(LoadGameFunciton());
+                    if(ctrlDatosJuego.ExtraBool)
+                    {
+                        StartCoroutine(LoadGameFunciton());
+                    }
                     break;
 
                 case 2:

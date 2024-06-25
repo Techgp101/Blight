@@ -35,4 +35,4 @@ MonoBehaviour:
   isAnItem: 0
   healType: 0
   statusToHealType: 0
-  healingPower: 1
+  healingPower: 120

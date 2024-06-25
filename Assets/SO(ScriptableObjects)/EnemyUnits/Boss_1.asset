@@ -17,8 +17,8 @@ MonoBehaviour:
   hudIcon: {fileID: 21300000, guid: 6829a80066cc29749853b0815d40cb7b, type: 3}
   material: {fileID: 2100000, guid: 89ac0c653809d854488b6bf11357364a, type: 2}
   baseHealth: 75000
-  baseAttack: 10000
-  baseMagicPower: 10000
+  baseAttack: 16000
+  baseMagicPower: 16000
   baseDefense: 850
   baseMagicDefense: 850
   baseSpeed: 65

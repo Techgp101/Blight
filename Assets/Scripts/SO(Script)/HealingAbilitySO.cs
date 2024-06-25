@@ -69,7 +69,7 @@ public class HealingAbilitySO : AbilitySO
                     }
                     else
                     {
-                        targets[i].GetComponent<Unit>().CurrentHP += (healingPower * caster.GetComponent<Unit>().CurrentMagicPower);
+                        targets[i].GetComponent<Unit>().CurrentHP += (healingPower * caster.GetComponent<Unit>().CurrentMagicPower / 100);
                     }
 
                     if (targets[i].GetComponent<Unit>().CurrentHP > targets[i].GetComponent<Unit>().MaxHP)

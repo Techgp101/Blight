@@ -32,18 +32,21 @@ public class DetectionSystem : MonoBehaviour
 
     private void Interact_started(InputAction.CallbackContext obj)
     {
-        if(currentInteractive != null)
+        if(!myPlayerController.MenuOpened)
         {
-            //myPlayerController.enabled = false;
-            //controlls.GameplayOoC.Disable();
-            //controlls.GameplayOoCMenu.Disable();
-            myPlayerController.EnabledDisabledControlls(false);
-            currentInteractive.Interact(this);
-            //currentInteractive.ChangeIconState(false);
-            interacting = true;
-            currentInteractive.ChangeIconState(false);
+            if(currentInteractive != null)
+            {
+                //myPlayerController.enabled = false;
+                //controlls.GameplayOoC.Disable();
+                //controlls.GameplayOoCMenu.Disable();
+                myPlayerController.EnabledDisabledControlls(false);
+                currentInteractive.Interact(this);
+                //currentInteractive.ChangeIconState(false);
+                interacting = true;
+                currentInteractive.ChangeIconState(false);
 
-            controlls.GameplayOoCInteract.Disable();
+                controlls.GameplayOoCInteract.Disable();
+            }
         }
     }
 

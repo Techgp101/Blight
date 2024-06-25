@@ -434,6 +434,10 @@ public class CombatManager : MonoBehaviour
                 SetItemsDrescription();
             }
         }
+        if(!usingPlayerMenu2)
+        {
+            menuPanel3.SetActive(false);
+        }
         if (selectingTarget)
         {
             menuPanel1.SetActive(false);
@@ -962,6 +966,10 @@ public class CombatManager : MonoBehaviour
             {
                 int auxHP = unitsList[unitsListIndex].MaxHP * 6 / 100;
                 unitsList[unitsListIndex].CurrentHP += auxHP;
+                if (unitsList[unitsListIndex].CurrentHP > unitsList[unitsListIndex].MaxHP)
+                {
+                    unitsList[unitsListIndex].CurrentHP = unitsList[unitsListIndex].MaxHP;
+                }
                 unitsList[unitsListIndex].StatusList.Remove(StatusAbilitySO.StatusType.HOT);
                 i = unitsList[unitsListIndex].StatusList.Count;
             }
@@ -972,6 +980,10 @@ public class CombatManager : MonoBehaviour
             {
                 int auxMana = unitsList[unitsListIndex].GetComponent<PlayableUnit>().InitialUnitMana * 6 / 100;
                 unitsList[unitsListIndex].GetComponent<PlayableUnit>().CurrentUnitMana += auxMana;
+                if(unitsList[unitsListIndex].GetComponent<PlayableUnit>().CurrentUnitMana > unitsList[unitsListIndex].GetComponent<PlayableUnit>().InitialUnitMana)
+                {
+                    unitsList[unitsListIndex].GetComponent<PlayableUnit>().CurrentUnitMana = unitsList[unitsListIndex].GetComponent<PlayableUnit>().InitialUnitMana;
+                }
                 unitsList[unitsListIndex].StatusList.Remove(StatusAbilitySO.StatusType.MOT);
                 i = unitsList[unitsListIndex].StatusList.Count;
             }
@@ -2848,21 +2860,31 @@ public class CombatManager : MonoBehaviour
 
     IEnumerator FleeCoroutine()
     {
-        eventText.text = "Trying to flee...";
-        int random = Random.Range(0, 2);
-
-        yield return new WaitForSeconds(3f);
-
-        if(random == 0)
+        if(currentZone != 1 && currentZone != 4 && currentZone != 7 && currentZone != 10)
         {
-            eventText.text = "You fled successfully";
+            eventText.text = "Trying to flee...";
+            int random = Random.Range(0, 2);
+
             yield return new WaitForSeconds(3f);
-            StartCoroutine(ReturnToPrevScene());
+
+            if(random == 0)
+            {
+                eventText.text = "You escaped successfully...";
+                yield return new WaitForSeconds(3f);
+                StartCoroutine(ReturnToPrevScene());
+            }
+            else
+            {
+                eventText.text = "You couldn't escape.";
+                yield return new WaitForSeconds(3f);           
+                OnActionEnded();
+            }
         }
         else
         {
-            eventText.text = "You failed your flee attempt";
-            yield return new WaitForSeconds(3f);           
+            eventText.text = "You can't Escape!";
+
+            yield return new WaitForSeconds(3f);
             OnActionEnded();
         }
     }

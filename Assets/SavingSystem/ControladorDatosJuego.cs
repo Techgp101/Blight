@@ -10,9 +10,15 @@ public class ControladorDatosJuego : MonoBehaviour
     public string archivoGuardado;
     public DatosJuego datosJuego = new DatosJuego();
 
+    [SerializeField] bool extraBool = false;
+    //[SerializeField] SceneTransition st;
+
+    public bool ExtraBool { get => extraBool; set => extraBool = value; }
+
     private void Awake()
     {
         archivoGuardado = Application.dataPath + "/datosJuego.json";
+        extraBool = File.Exists(archivoGuardado);
     }
 
     private void Update()

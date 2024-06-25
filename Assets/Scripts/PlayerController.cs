@@ -35,6 +35,7 @@ public class PlayerController : MonoBehaviour
     //erializeField] private InventorySO itemsInventory;
 
     [SerializeField] private DataControllerSO dataCtrlSO;
+    [SerializeField] private float contadorFake = 0;
 
     CharacterController chController;
 
@@ -46,6 +47,7 @@ public class PlayerController : MonoBehaviour
 
     public DataControllerSO DataCtrlSO { get => dataCtrlSO; set => dataCtrlSO = value; }
     public Vector3 Input { get => input; set => input = value; }
+    public bool MenuOpened { get => menuOpened; set => menuOpened = value; }
 
     //public bool CanMove { get => canMove; set => canMove = value; }
 
@@ -108,12 +110,14 @@ public class PlayerController : MonoBehaviour
         if (menuOpened == false)
         {
             controlls.GameplayOoC.Disable();
+            //controlls.GameplayOoCInteract.Disable();
             menuOpened = true;
             menuPanel.SetActive(true);
         }
         else
         {
             controlls.GameplayOoC.Enable();
+            //controlls.GameplayOoCInteract.Enable();
             menuOpened = false;
             menuPanel.SetActive(false);
         }
@@ -136,11 +140,20 @@ public class PlayerController : MonoBehaviour
         ApplyGravity();
 
         SetAnimantor();
+        contadorFake += Time.deltaTime;
+        if(contadorFake > 11)
+        {
+            contadorFake = 4.5f;
+        }
     }
 
     private void FixedUpdate()
     {
-        dataCtrlSO.PlayerPosition = transform.position;
+        if(contadorFake > 5 && contadorFake < 10)
+        {
+            dataCtrlSO.PlayerPosition = transform.localPosition;
+            //dataCtrlSO.PlayerPosition.y = transform.position.x;
+        }
     }
 
     void UpdateAnimator()
@@ -243,10 +256,10 @@ public class PlayerController : MonoBehaviour
         controlls.GameplayOoCMenu.OpenMenu.started -= OpenMenu_started;
     }
 
-    public void SaveMapLocation()
-    {
-        dataCtrlSO.PlayerPosition = transform.position;
-    }
+    //public void SaveMapLocation()
+    //{
+    //    dataCtrlSO.PlayerPosition = transform.position;
+    //}
 
     private void LoadBackInTheMap()
     {
@@ -254,7 +267,7 @@ public class PlayerController : MonoBehaviour
         {
             if(dataCtrlSO.HaveBeenInForest)
             {
-                transform.position = dataCtrlSO.PlayerPosition + new Vector3(0, 1, 0);
+                transform.position = dataCtrlSO.PlayerPosition + new Vector3(0, 2, 0);
             }
             else
             {
@@ -266,7 +279,7 @@ public class PlayerController : MonoBehaviour
         {
             if (dataCtrlSO.HaveBeenInSnow)
             {
-                transform.position = dataCtrlSO.PlayerPosition + new Vector3(0, 1, 0);
+                transform.position = dataCtrlSO.PlayerPosition + new Vector3(0, 2, 0);
             }
             else
             {
@@ -278,7 +291,7 @@ public class PlayerController : MonoBehaviour
         {
             if (dataCtrlSO.HaveBeenInRedSnow)
             {
-                transform.position = dataCtrlSO.PlayerPosition + new Vector3(0, 1, 0);
+                transform.position = dataCtrlSO.PlayerPosition + new Vector3(0, 2, 0);
             }
             else
             {
