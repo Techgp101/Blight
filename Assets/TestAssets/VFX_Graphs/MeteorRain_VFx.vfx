@@ -173,12 +173,6 @@ MonoBehaviour:
     - model: {fileID: 8926484042661615028}
       id: 0
       isStickyNote: 0
-    - model: {fileID: 8926484042661615011}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615014}
-      id: 0
-      isStickyNote: 0
   stickyNoteInfos: []
   categories: []
   uiBounds:
@@ -10023,7 +10017,7 @@ MonoBehaviour:
   - {fileID: 8926484042661615023}
   m_ExposedName: TrailBackGradiant
   m_Exposed: 1
-  m_Order: 9
+  m_Order: 8
   m_Category: 
   m_Min:
     m_Type:
@@ -10103,7 +10097,7 @@ MonoBehaviour:
   - {fileID: 8926484042661615025}
   m_ExposedName: TrailFrontGradiant
   m_Exposed: 1
-  m_Order: 10
+  m_Order: 9
   m_Category: 
   m_Min:
     m_Type:
@@ -10183,7 +10177,7 @@ MonoBehaviour:
   - {fileID: 8926484042661615027}
   m_ExposedName: SparksGradiant
   m_Exposed: 1
-  m_Order: 11
+  m_Order: 10
   m_Category: 
   m_Min:
     m_Type:
@@ -10263,7 +10257,7 @@ MonoBehaviour:
   - {fileID: 8926484042661615029}
   m_ExposedName: ImpactDecalGradiant
   m_Exposed: 1
-  m_Order: 12
+  m_Order: 11
   m_Category: 
   m_Min:
     m_Type:

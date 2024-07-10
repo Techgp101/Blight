@@ -28,12 +28,15 @@ public class EncounterManager : MonoBehaviour
 
     void Start()
     {
-
+        
     }
 
     private void FixedUpdate()
     {
-
+        if (Input.GetKeyDown(KeyCode.J))
+        {
+            sceneTr.FadeToScene("CombatScene");
+        }
     }
 
     void Update()
@@ -42,7 +45,7 @@ public class EncounterManager : MonoBehaviour
         encounterTimer += Time.deltaTime;
         if (encounterTimer >= encounterTimer2)
         {
-            if(Mathf.Abs(rbVelocity) > 0)
+            if (Mathf.Abs(rbVelocity) > 0)
             {
                 int random = Random.Range(0, 4);
                 if (random == 0)
@@ -55,7 +58,7 @@ public class EncounterManager : MonoBehaviour
                     failedEncountersCount++;
                 }
 
-                if(failedEncountersCount >= maxFailedEncounters)
+                if (failedEncountersCount >= maxFailedEncounters)
                 {
                     //player.SaveMapLocation();
                     sceneTr.FadeToScene("CombatScene");

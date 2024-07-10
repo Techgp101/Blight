@@ -750,6 +750,24 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MoveRight"",
+                    ""type"": ""Button"",
+                    ""id"": ""66308ab1-a19a-44b3-ad13-dd644ebadff9"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MoveLeft"",
+                    ""type"": ""Button"",
+                    ""id"": ""6a24a80c-5816-4335-8aaf-31a43c0414fe"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -906,6 +924,94 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
                     ""action"": ""GoBack"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1fac5445-828e-4666-b551-f715bf073a93"",
+                    ""path"": ""<Keyboard>/d"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveRight"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""52f25ec6-ed18-46a7-9a57-305d81ef2dae"",
+                    ""path"": ""<Gamepad>/dpad/right"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveRight"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d882e22f-8c25-45a7-adb3-224ce38b23db"",
+                    ""path"": ""<Gamepad>/leftStick/right"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveRight"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""80fb2a6a-014c-4032-9920-9f49c09cb023"",
+                    ""path"": ""<Keyboard>/rightArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveRight"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a2865b21-2dde-4aa6-9e71-0ccbd7f053ef"",
+                    ""path"": ""<Keyboard>/a"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveLeft"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""43707b61-79b3-4c06-89b3-6f9da23466c4"",
+                    ""path"": ""<Gamepad>/leftStick/left"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveLeft"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""3c9ee1ca-80d1-49e8-8fd8-24e3aa25f373"",
+                    ""path"": ""<Gamepad>/dpad/left"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveLeft"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4587c6e5-2897-492c-a7fe-0b1efb20afaf"",
+                    ""path"": ""<Keyboard>/leftArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MoveLeft"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -945,6 +1051,8 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
         m_MainMenuControlls_MoveUp = m_MainMenuControlls.FindAction("MoveUp", throwIfNotFound: true);
         m_MainMenuControlls_MoveDown = m_MainMenuControlls.FindAction("MoveDown", throwIfNotFound: true);
         m_MainMenuControlls_GoBack = m_MainMenuControlls.FindAction("GoBack", throwIfNotFound: true);
+        m_MainMenuControlls_MoveRight = m_MainMenuControlls.FindAction("MoveRight", throwIfNotFound: true);
+        m_MainMenuControlls_MoveLeft = m_MainMenuControlls.FindAction("MoveLeft", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -1212,6 +1320,8 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
     private readonly InputAction m_MainMenuControlls_MoveUp;
     private readonly InputAction m_MainMenuControlls_MoveDown;
     private readonly InputAction m_MainMenuControlls_GoBack;
+    private readonly InputAction m_MainMenuControlls_MoveRight;
+    private readonly InputAction m_MainMenuControlls_MoveLeft;
     public struct MainMenuControllsActions
     {
         private @MyControlls m_Wrapper;
@@ -1220,6 +1330,8 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
         public InputAction @MoveUp => m_Wrapper.m_MainMenuControlls_MoveUp;
         public InputAction @MoveDown => m_Wrapper.m_MainMenuControlls_MoveDown;
         public InputAction @GoBack => m_Wrapper.m_MainMenuControlls_GoBack;
+        public InputAction @MoveRight => m_Wrapper.m_MainMenuControlls_MoveRight;
+        public InputAction @MoveLeft => m_Wrapper.m_MainMenuControlls_MoveLeft;
         public InputActionMap Get() { return m_Wrapper.m_MainMenuControlls; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -1241,6 +1353,12 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
                 @GoBack.started -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnGoBack;
                 @GoBack.performed -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnGoBack;
                 @GoBack.canceled -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnGoBack;
+                @MoveRight.started -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnMoveRight;
+                @MoveRight.performed -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnMoveRight;
+                @MoveRight.canceled -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnMoveRight;
+                @MoveLeft.started -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnMoveLeft;
+                @MoveLeft.performed -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnMoveLeft;
+                @MoveLeft.canceled -= m_Wrapper.m_MainMenuControllsActionsCallbackInterface.OnMoveLeft;
             }
             m_Wrapper.m_MainMenuControllsActionsCallbackInterface = instance;
             if (instance != null)
@@ -1257,6 +1375,12 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
                 @GoBack.started += instance.OnGoBack;
                 @GoBack.performed += instance.OnGoBack;
                 @GoBack.canceled += instance.OnGoBack;
+                @MoveRight.started += instance.OnMoveRight;
+                @MoveRight.performed += instance.OnMoveRight;
+                @MoveRight.canceled += instance.OnMoveRight;
+                @MoveLeft.started += instance.OnMoveLeft;
+                @MoveLeft.performed += instance.OnMoveLeft;
+                @MoveLeft.canceled += instance.OnMoveLeft;
             }
         }
     }
@@ -1301,5 +1425,7 @@ public partial class @MyControlls : IInputActionCollection2, IDisposable
         void OnMoveUp(InputAction.CallbackContext context);
         void OnMoveDown(InputAction.CallbackContext context);
         void OnGoBack(InputAction.CallbackContext context);
+        void OnMoveRight(InputAction.CallbackContext context);
+        void OnMoveLeft(InputAction.CallbackContext context);
     }
 }

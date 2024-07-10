@@ -2462,7 +2462,7 @@ MonoBehaviour:
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
-            m_StringArgument: Easy Lotharel, don't get to upset.
+            m_StringArgument: Easy Lotharel, don't get too upset.
             m_BoolArgument: 0
           m_CallState: 2
     - m_PersistentCalls:
@@ -2562,7 +2562,7 @@ MonoBehaviour:
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
-            m_StringArgument: We were all searching for adventures
+            m_StringArgument: We were all searching for adventures.
             m_BoolArgument: 0
           m_CallState: 2
     - m_PersistentCalls:
@@ -2576,7 +2576,7 @@ MonoBehaviour:
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
-            m_StringArgument: Together we can make it happen
+            m_StringArgument: Together we can make it happen.
             m_BoolArgument: 0
           m_CallState: 2
     - m_PersistentCalls:
@@ -2590,7 +2590,7 @@ MonoBehaviour:
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
-            m_StringArgument: You are the ones looking to get killed
+            m_StringArgument: You are the ones looking to get killed.
             m_BoolArgument: 0
           m_CallState: 2
     - m_PersistentCalls:
@@ -2605,7 +2605,7 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: I just want a comfortable bed so my old and curved
-              back can rest
+              back can rest.
             m_BoolArgument: 0
           m_CallState: 2
     - m_PersistentCalls:
@@ -2620,7 +2620,7 @@ MonoBehaviour:
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: It is written that the four of us are destined to be
-              together
+              together.
             m_BoolArgument: 0
           m_CallState: 2
     - m_PersistentCalls:
@@ -2648,7 +2648,7 @@ MonoBehaviour:
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
-            m_StringArgument: This guy freaks me out
+            m_StringArgument: This guy freaks me out.
             m_BoolArgument: 0
           m_CallState: 2
     - m_PersistentCalls:
@@ -2676,7 +2676,7 @@ MonoBehaviour:
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
-            m_StringArgument: Dinner gave me a hard time gettin' it tonight
+            m_StringArgument: Dinner gave me a hard time gettin' it tonight.
             m_BoolArgument: 0
           m_CallState: 2
     - m_PersistentCalls:
@@ -2746,7 +2746,7 @@ MonoBehaviour:
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
-            m_StringArgument: ENOUGH! Be quiet you two
+            m_StringArgument: ENOUGH! Be quiet you two...
             m_BoolArgument: 0
           m_CallState: 2
     - m_PersistentCalls:
@@ -2760,7 +2760,7 @@ MonoBehaviour:
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
-            m_StringArgument: We're not alone
+            m_StringArgument: We're not alone.
             m_BoolArgument: 0
           m_CallState: 2
     - m_PersistentCalls:
@@ -2774,7 +2774,7 @@ MonoBehaviour:
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
-            m_StringArgument: I hear howling, you've been followed
+            m_StringArgument: I hear howling, you've been followed.
             m_BoolArgument: 0
           m_CallState: 2
     - m_PersistentCalls:
@@ -2802,7 +2802,7 @@ MonoBehaviour:
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
-            m_StringArgument: Wolves, of course
+            m_StringArgument: Wolves, of course.
             m_BoolArgument: 0
           m_CallState: 2
     - m_PersistentCalls:
@@ -26232,6 +26232,7 @@ MonoBehaviour:
   sceneTr: {fileID: 0}
   gmSO: {fileID: 11400000, guid: 96dafd3bb4e0b3640a0ae6ab6a41e365, type: 2}
   dataCtrlSO: {fileID: 11400000, guid: c89c4a5f915e43849a962e0d48f54458, type: 2}
+  contadorFake: 0
   sceneTrans: {fileID: 0}
   Cam1: {fileID: 0}
   Cam2: {fileID: 0}
@@ -26494,6 +26495,7 @@ MonoBehaviour:
   sceneTr: {fileID: 0}
   gmSO: {fileID: 11400000, guid: 96dafd3bb4e0b3640a0ae6ab6a41e365, type: 2}
   dataCtrlSO: {fileID: 11400000, guid: c89c4a5f915e43849a962e0d48f54458, type: 2}
+  contadorFake: 0
   sceneTrans: {fileID: 0}
   Cam1: {fileID: 0}
   Cam2: {fileID: 0}
@@ -26865,6 +26867,7 @@ MonoBehaviour:
   sceneTr: {fileID: 0}
   gmSO: {fileID: 11400000, guid: 96dafd3bb4e0b3640a0ae6ab6a41e365, type: 2}
   dataCtrlSO: {fileID: 11400000, guid: c89c4a5f915e43849a962e0d48f54458, type: 2}
+  contadorFake: 0
   sceneTrans: {fileID: 0}
   Cam1: {fileID: 0}
   Cam2: {fileID: 0}
@@ -27221,6 +27224,7 @@ MonoBehaviour:
   sceneTr: {fileID: 0}
   gmSO: {fileID: 11400000, guid: 96dafd3bb4e0b3640a0ae6ab6a41e365, type: 2}
   dataCtrlSO: {fileID: 11400000, guid: c89c4a5f915e43849a962e0d48f54458, type: 2}
+  contadorFake: 0
   sceneTrans: {fileID: 0}
   Cam1: {fileID: 0}
   Cam2: {fileID: 0}
